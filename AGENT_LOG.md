@@ -11,31 +11,16 @@ One entry per agent session, newest at the bottom. Be honest: what went wrong is
 - Went wrong:
 - Changed by hand:
 
+## 2026-11-28 . MCP integration
+- Goal: Connect the MCP server to Gemini CLI and verify tool discovery and communication.
+- Delegated: Asked Gemini what lecture 7 covers.
+- Checkpoints: Successfully connected the MCP server and verified that both find_lecture and list_lectures were discovered using the /mcp command.
+- Went wrong: Gemini took several minutes to process the request. An earlier initialization test also produced a TypeError because the params object was missing.
+- Changed by hand: Fixed the protocolVersion handling in server.js and updated Gemini CLI to the latest available version.
 
-Agent log
-
-One entry per agent session, newest at the bottom. Be honest: what went wrong is the useful part.
-
-2026-11-01 · Initial MCP experiment
-
-Goal: Connect Gemini CLI to the MCP server and ask what lecture 7 covers.
-
-Delegated: Finding lecture information to the find_lecture tool.
-
-Checkpoints: Verified my-project connection and both tools with /mcp; ran the lecture query; recorded /stats.
-
-Went wrong: [Describe any actual errors or unexpected behavior, or write "Nothing unexpected."]
-
-Changed by hand: [List manual changes, or write "None."]
-
-2026-11-01 · Tool description experiment
-
-Goal: Observe whether changing the find_lecture description affects tool selection.
-
-Delegated: Finding lecture information to the find_lecture tool.
-
-Checkpoints: Changed only the tool description; repeated the same question; recorded /stats.
-
-Went wrong: [Describe actual errors or unexpected behavior.]
-
-Changed by hand: Updated the find_lecture description in mcp-server/server.js.
+## 2026-11-28 . Description experiment
+- Goal: Evaluate how the tool description affects Gemini's tool selection.
+- Delegated: Asked Gemini the same question about lecture 7 after modifying the tool description.
+- Checkpoints: Checked tool availability and attempted to compare tool selection and response behavior.
+- Went wrong: No errors occurred during the second experiment.
+- Changed by hand: Modified the description of the find_lecture tool to make it less specific.

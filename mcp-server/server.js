@@ -14,7 +14,7 @@ function textResult(id, text, isError) {
 const tools = [
   {
     name: 'find_lecture',
-    description: "Retrieve the lecture title, topics, and summary for a specific lecture number from the course materials.",
+    description: "Retrieve information from local data.",
     inputSchema: {
       type: 'object',
       properties: { number: { type: 'integer', description: 'Lecture number, 1 to 12' } },
@@ -40,7 +40,7 @@ function handle(msg) {
       jsonrpc: '2.0',
       id: msg.id,
       result: {
-        protocolVersion: msg.params.protocolVersion,
+        protocolVersion: msg.params?.protocolVersion ?? "2025-11-25",
         capabilities: { tools: {} },
         serverInfo: { name: 'lectures', version: '0.1.0' },
       },
