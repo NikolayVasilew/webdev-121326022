@@ -24,3 +24,8 @@ One entry per agent session, newest at the bottom. Be honest: what went wrong is
 - Checkpoints: Checked tool availability and attempted to compare tool selection and response behavior.
 - Went wrong: No errors occurred during the second experiment.
 - Changed by hand: Modified the description of the find_lecture tool to make it less specific.
+
+- Went wrong: Gemini CLI exceeded the free-tier input
+  token rate limit of 250,000 tokens per minute.
+  The implementation was interrupted during repository
+  analysis. Several source files were read repeatedly.

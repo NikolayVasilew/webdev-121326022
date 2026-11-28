@@ -12,3 +12,17 @@ Pricing source: https://ai.google.dev/gemini-api/docs/pricing (Standard paid-tie
 - gemini-3.5-flash-lite: $0.30/1M input tokens, $2.50/1M output tokens.
 
 Total estimated list-price cost: $0.00073309.
+
+ Model            Reqs  Input    Cache   Output  │
+│                         Tokens   Reads   Tokens  │
+│  ──────────────────────────────────────────────  │
+│  gemini-3.5-flas…    3  26,729  10,153      116  │
+│    ↳ main            2  26,418  10,153      109  │
+│    ↳ utility_sum…    1     311       0        7
+
+Model            Reqs  Input    Cache   Output  │
+│                         Tokens   Reads   Tokens  │
+│  ──────────────────────────────────────────────  │
+│  gemini-3.5-flas…   22 490,568 391,777    3,626  │
+│    ↳ main           21 490,181 391,777    3,613  │
+│    ↳ utility_sum…    1     387       0       13

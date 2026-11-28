@@ -1,63 +1,53 @@
 # Instructions for the agent
-
-Read this file at the start of every session. Keep it short and correct; update it when the project changes.
+Read this file at the start of every session.
+Keep it short and correct; update it when the project changes.
 
 ## Project
 <!-- One or two sentences: what the app does and for whom. Link SPEC.md. -->
+- EventHub is a web application for student clubs that allows members
+to discover upcoming events and register for available places.
+- Organizers manage club events and their registrations.
 - See `SPEC.md` for goals, non-goals and acceptance criteria.
-- Club Events is a responsive web application for university students to discover upcoming club events and register for them. Club administrators can create, edit, publish, and cancel events and view registered participants.
-- The project must follow the requirements and acceptance criteria in SPEC.md.
 
 ## Commands
 <!-- How to install, run, test. Keep these exact and working. -->
-- Install dependencies:
-npm install
-- Initialize and seed the database:
-npm run db:seed
-- Start the application:
-npm start
-- Run tests:
-npm test
-- Run the MCP server:
-npm run --silent mcp
-- Run the Exercise 2 self-check:
-node checks/ex2.mjs
+- Install: `npm install`
+- Database migration: `npm run db:migrate`
+- Database seed: `npm run db:seed`
+- Run: `npm start`
+- Test: `npm test`
+- Coverage: `npm run coverage`
+- MCP server: `npm run --silent mcp`
 
 ## Conventions
 <!-- Folder layout, naming, where business rules live, how errors are returned to the client. -->
-- Use Node.js 22, Express, SQLite, plain HTML, CSS, and JavaScript.
-- Keep HTTP routes in src/routes/.
-- Keep business logic in src/services/.
-- Keep database access in src/data/.
-- Keep authentication and authorization middleware in src/middleware/.
-- Keep HTML templates in src/views/.
-- Keep frontend styles in public/css/ and client-side JavaScript in public/js/.
-- Define database tables and constraints in src/data/schema.sql.
-- Use parameterized SQL queries for all database operations.
-- Store passwords as bcrypt hashes. Never store plaintext passwords.
-- Store secrets and API keys in environment variables. Never commit credentials.
-- Validate user input on the server.
-- Enforce authentication and authorization on the server, not only in the user interface.
-- Prevent duplicate registrations and enforce event capacity using database constraints and  transactions where appropriate.
-- Keep route handlers thin: they must call service functions rather than execute SQL directly.
-- Use clear, descriptive names and consistent formatting.
-- Write automated tests for business rules and acceptance criteria.
-- Name acceptance-criterion tests using their IDs, for example test('AC-5 full event rejects registration', ...).
-- Update SPEC.md only when implementation reveals a genuine requirement change. Record changes in the Spec vs result section.
-- Implement only the requested slice. Do not build future features before the current slice is tested.
+- Application source code is located in `src/`.
+- Frontend files are located in `public/`.
+- Database migrations and seed scripts are located in `db/`.
+- Tests are located in `tests/`.
+- Business rules belong in the service layer.
+- Database queries belong in the repository layer.
+- Routes and controllers handle HTTP requests and responses.
+- All SQL queries must use parameterized values.
+- Secrets must never be committed.
+- Preserve the existing `mcp-server/` directory.
+- Use SQLite with better-sqlite3 for persistent storage.
+- Database access belongs in the data layer.
+- Database schema is defined in src/data/schema.sql.
+- Database migrations are executed through npm run db:migrate.
+- Initial test data is created through npm run db:seed.
+- The database location is configured through DATABASE_PATH.
+- Never commit database files, passwords or API keys.
+- Use parameterized SQL statements to prevent SQL injection.
 
 ## Layers
 <!-- Fill in the file or folder for each layer. -->
-- Requests arrive two ways and both end in the same place:
-- HTTP route handler → service → data access → database
-- MCP tool → the same service → data access → database
-- A route handler reads the request and turns a result into a status code. A service holds the rules and knows nothing about HTTP or MCP. Only the data layer writes SQL. An MCP tool that talks to the database directly is a second, unguarded way into your data: never add one.
-- HTTP routes: src/routes/
-- Services: src/services/
-- Data access: src/data/
-- Database schema: src/data/schema.sql
-- Authentication middleware: src/middleware/
-- MCP server: mcp-server/
+- Routes: HTTP endpoint definitions.
+- Controllers: request validation and responses.
+- Services: business logic and authorization.
+- Repositories: database access.
+- Database: PostgreSQL tables and relationships.
+- Frontend: user interface and API communication.
 
 ## The model feature
 <!-- Provider, env var, and the call site. -->

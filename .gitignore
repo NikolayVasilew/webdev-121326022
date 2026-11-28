@@ -11,6 +11,9 @@ __pycache__/
 
 # local databases and build output
 *.db
+*.db-shm
+*.db-wal
+*.db-journal
 *.sqlite
 *.sqlite3
 dist/
@@ -19,3 +22,5 @@ coverage/
 
 # editor and OS files
 .DS_Store
+
+*.log

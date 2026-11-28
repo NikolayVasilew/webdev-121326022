@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upcoming Events - EventHub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Upcoming Events</h1>
+      <div>
+        <span id="user-greeting" style="margin-right: 1rem;"></span>
+        <button id="logout-btn" class="logout-btn">Sign Out</button>
+      </div>
+    </header>
+    <div id="events-container">
+      <p>Loading events...</p>
+    </div>
+  </div>
+  <script>
+    async function loadUserData() {
+      try {
+        const res = await fetch('/api/me');
+        if (res.ok) {
+          const data = await res.json();
+          document.getElementById('user-greeting').textContent = `Hello, ${data.user.name}`;
+        }
+      } catch (err) {
+        console.error('Failed to load user info', err);
+      }
+    }
+
+    async function loadEvents() {
+      const container = document.getElementById('events-container');
+      try {
+        const res = await fetch('/api/events');
+        if (res.status === 401) {
+          window.location.href = '/login';
+          return;
+        }
+        const data = await res.json();
+        if (data.events && data.events.length > 0) {
+          container.innerHTML = data.events.map(event => `
+            <div class="event-card">
+              <h3>${escapeHtml(event.title)}</h3>
+              <div class="event-meta">
+                📅 ${escapeHtml(event.event_date)} at ${escapeHtml(event.event_time)} | 📍 ${escapeHtml(event.location)} | 👥 Capacity: ${event.max_capacity}
+              </div>
+              <p>${escapeHtml(event.description)}</p>
+            </div>
+          `).join('');
+        } else {
+          container.innerHTML = '<p>No upcoming events found.</p>';
+        }
+      } catch (err) {
+        container.innerHTML = '<p class="error-message">Failed to load events.</p>';
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>'"]/g, 
+        tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+      );
+    }
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      try {
+        const res = await fetch('/api/logout', { method: 'POST' });
+        if (res.ok) {
+          window.location.href = '/login';
+        }
+      } catch (err) {
+        console.error('Logout failed', err);
+      }
+    });
+
+    loadUserData();
+    loadEvents();
+  </script>
+</body>
+</html>
