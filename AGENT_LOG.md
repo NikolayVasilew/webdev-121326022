@@ -206,3 +206,44 @@ AC-20: PASS — Signing out redirects the user to /login and prevents subsequent
   - Corrected legacy integration test initialization.
   - Preserved existing test assertions.
   - Verified all 23 tests successfully.
+
+  ## 2026-11-29 · Slice 2 REST API implementation
+- Goal:
+  - Connect registration business logic to REST endpoints.
+- Delegated:
+  - ChatGPT assisted with REST API implementation
+    and HTTP integration test design.
+  - Code was applied manually in VS Code.
+- Checkpoints:
+  - Implemented POST /api/events/:id/registrations.
+  - Implemented DELETE /api/registrations/:id.
+  - Implemented GET /api/my-registrations.
+  - Reused existing service layer functions.
+  - Protected all new endpoints with requireAuth.
+  - Added input validation and HTTP error mapping.
+  - Added 15 HTTP integration tests.
+- Went wrong:
+  - Pending test execution and review.
+- Changed by hand:
+  - Updated src/routes/events.js.
+  - Created test/slice2_api.test.js.
+  - Preserved existing service business rules.
+  - Used isolated temporary SQLite database for tests.
+
+  - Verification:
+  - All 15 REST API integration tests passed.
+  - All 38 automated tests passed.
+  - Line coverage: 95.10%.
+  - Branch coverage: 88.89%.
+  - Function coverage: 93.79%.
+  - Exercise 3 self-check: 9/18 checks passed.
+  - git diff --check passed.
+
+- Remaining work:
+  - Acceptance criteria traceability.
+  - Authorization review.
+  - Registration user interface.
+  - AI recommendation service.
+  - Model timeout and fallback.
+  - Fake model client tests.
+  - Authenticated project MCP tools.
