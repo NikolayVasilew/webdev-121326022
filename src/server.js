@@ -4,6 +4,7 @@ const session = require('express-session');
 const path = require('path');
 const authRoutes = require('./routes/auth');
 const eventRoutes = require('./routes/events');
+const organizerRoutes = require('./routes/organizer');
 const { migrateDatabase } = require('./data/migrate');
 
 const app = express();
@@ -25,6 +26,7 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 
 app.use(authRoutes);
 app.use(eventRoutes);
+app.use(organizerRoutes);
 
 app.get('/login', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'public', 'login.html'));

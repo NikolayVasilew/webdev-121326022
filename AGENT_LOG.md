@@ -247,3 +247,70 @@ AC-20: PASS — Signing out redirects the user to /login and prevents subsequent
   - Model timeout and fallback.
   - Fake model client tests.
   - Authenticated project MCP tools.
+
+  - Went wrong:
+  - The migration idempotency test expected two migrations.
+  - Adding migration 004 increased the number to three.
+  - Initial test result: 37 passed, 1 failed.
+
+- Changed by hand:
+  - Updated the expected migration count from two to three.
+  - Preserved all migration idempotency assertions.
+
+  - Checkpoints:
+  - All 38 existing automated tests passed.
+  - Migration 004 was applied successfully.
+  - Repeated migration execution remained idempotent.
+  - AC-17 was added to the existing relevant test.
+  - Added 15 organizer integration tests.
+  - Added event ownership and authorization tests.
+  - Added invalid input and capacity protection tests.
+  - Added session invalidation testing.
+
+- Changed by hand:
+  - Created test/organizer.test.js.
+  - Used real HTTP requests and isolated SQLite data.
+  - Tested two independent organizer accounts.
+  - Preserved existing tests and business rules.
+
+- Verification:
+  - New organizer test results: pending.
+  - Full test suite results: pending.
+  - Coverage results: pending.
+
+  - Checkpoints:
+  - All 38 existing tests passed.
+  - Added 16 organizer integration tests.
+  - All 16 organizer integration tests passed.
+  - Full automated test suite: 54/54 passed.
+  - Migration 004 applied successfully.
+  - Migration idempotency verified.
+  - AC-8, AC-9, AC-10 and AC-11 verified.
+  - Organizer ownership restrictions verified.
+  - Authentication and authorization verified.
+  - Line coverage: 96.03%.
+  - Branch coverage: 88.62%.
+  - Function coverage: 96.63%.
+  - Exercise 3 structural checks: 9/18 passed.
+  - git diff --check completed without errors.
+
+- Went wrong:
+  - Migration idempotency test initially expected
+    two migrations instead of three.
+  - Initial test result was 37/38.
+  - Corrected the expected migration count.
+  - Remaining AC-12, AC-13, AC-14 and AC-15
+    require additional implementation.
+
+- Changed by hand:
+  - Added migration 004 for event ownership.
+  - Implemented organizer repository.
+  - Implemented organizer service.
+  - Implemented organizer REST API.
+  - Updated authentication middleware.
+  - Added ownership and role-based authorization.
+  - Added capacity protection.
+  - Added 16 organizer integration tests.
+  - Corrected migration idempotency assertions.
+  - Updated AC-17 test name.
+  - Updated acceptance criteria traceability.

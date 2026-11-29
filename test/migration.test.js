@@ -92,7 +92,7 @@ test('migration preserves existing users and events', () => {
   const temp = temporaryDatabase();
   const db = openDatabase(temp.databasePath);
   seedDatabase(db);
-  
+
   const usersBefore = db.prepare('SELECT * FROM users').all();
   const eventsBefore = db.prepare('SELECT id, title, description, event_date, event_time, location, max_capacity, published FROM events').all();
 
@@ -148,7 +148,7 @@ test('repeated migration execution is safe and idempotent', () => {
   });
 
   const migrations = db.prepare('SELECT * FROM schema_migrations').all();
-  assert.equal(migrations.length, 2);
+  assert.equal(migrations.length, 3);
   assert.ok(migrations.some(m => m.name === '002_create_registrations.sql'));
   assert.ok(migrations.some(m => m.name === '003_add_event_cancelled.sql'));
 

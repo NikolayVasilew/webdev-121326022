@@ -141,40 +141,38 @@ Potential layering violation to check: route handlers must not execute SQL queri
 
 ## Traceability
 <!-- Filled in from Exercise 3 onward: each AC id, and the test that names it. -->
-- Criterion
-- Test
-- AC-1
-- test('AC-1 upcoming published events are listed', ...)
-- AC-2
-- test('AC-2 event details show complete information', ...)
-- AC-3
-- test('AC-3 valid credentials allow sign-in', ...)
-- AC-4
-- test('AC-4 registration reduces available places', ...)
-- AC-5
-- test('AC-5 full event rejects registration', ...)
-- AC-6
-- test('AC-6 cancellation restores available places', ...)
-- AC-7
-- test('AC-7 administrator event changes appear in list', ...)
-- AC-8
-- test('AC-8 administrator can view participants', ...)
-- AC-9
-- test('AC-9 duplicate registration is prevented', ...)
-- AC-10
-- test('AC-10 non-administrator event management is denied', ...)
-- AC-11
-- test('AC-11 poster assistance suggests event details', ...)
-- AC-12
-- test('AC-12 model failure allows manual event creation', ...)
-- AC-13
-- test('AC-13 unauthenticated visitor is redirected', ...)
-- AC-14
-- test('AC-14 seeded user sees three upcoming events', ...)
-- AC-15
-- test('AC-15 seeded administrator sees upcoming events', ...)
-- AC-16
-- test('AC-16 deleted event disappears after reload', ...)
+| Acceptance criterion | Automated test file | Status |
+|---|---|---|
+| AC-1 | test/slice1.test.js | PASS |
+| AC-2 | test/slice1.test.js | PASS |
+| AC-3 | test/slice1.test.js | PASS |
+| AC-4 | test/slice2_api.test.js | PASS |
+| AC-5 | test/slice2_api.test.js | PASS |
+| AC-6 | test/slice2_api.test.js | PASS |
+| AC-7 | test/slice2_api.test.js | PASS |
+| AC-8 | test/organizer.test.js | PASS |
+| AC-9 | test/organizer.test.js | PASS |
+| AC-10 | test/organizer.test.js | PASS |
+| AC-11 | test/organizer.test.js | PASS |
+| AC-12 | Not implemented yet | PENDING |
+| AC-13 | Not implemented yet | PENDING |
+| AC-14 | Not implemented yet | PENDING |
+| AC-15 | Not implemented yet | PENDING |
+| AC-16 | test/slice1.test.js | PASS |
+| AC-17 | test/slice1.test.js | PASS |
+| AC-18 | test/slice1.test.js | PASS |
+| AC-19 | test/slice1.test.js | PASS |
+| AC-20 | test/slice1.test.js | PASS |
+| AC-21 | test/slice2_service.test.js, test/slice2_api.test.js | PASS |
+| AC-22 | test/slice2_service.test.js, test/slice2_api.test.js | PASS |
+| AC-23 | test/slice2_service.test.js, test/slice2_api.test.js | PASS |
+| AC-24 | test/slice2_service.test.js, test/slice2_api.test.js | PASS |
+| AC-25 | test/slice2_service.test.js, test/slice2_api.test.js | PASS |
+| AC-26 | test/slice2_api.test.js | PASS |
+| AC-27 | test/slice2_service.test.js, test/slice2_api.test.js | PASS |
+| AC-28 | test/slice2_api.test.js | PASS |
+| AC-29 | test/slice2_service.test.js, test/slice2_api.test.js | PASS |
+| AC-30 | test/slice2_service.test.js | PASS |
 
 ## Spec vs result
 <!-- After the agent builds the slice: which criteria passed, which it missed or reinterpreted, and what you changed in this spec because of it. -->

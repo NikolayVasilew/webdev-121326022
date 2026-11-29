@@ -92,9 +92,7 @@ test(
   }
 );
 
-test(
-  'AC-1 & AC-3 valid credentials allow sign-in and redirect to events / API success',
-  async () => {
+test('AC-1 AC-3 AC-17 valid credentials allow sign-in and display three seeded events', async () => {
     const loginRes = await fetch(`${baseUrl}/api/login`, {
       method: 'POST',
       headers: {
