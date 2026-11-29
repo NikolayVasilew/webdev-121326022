@@ -314,3 +314,106 @@ AC-20: PASS — Signing out redirects the user to /login and prevents subsequent
   - Corrected migration idempotency assertions.
   - Updated AC-17 test name.
   - Updated acceptance criteria traceability.
+
+  ## 2026-11-29 · Slice 2 UI integration tests
+- Goal:
+  - Verify protected HTML pages and public CSS access.
+- Delegated:
+  - ChatGPT assisted with HTTP integration test design.
+- Checkpoints:
+  - Unauthenticated page access redirects to login.
+  - Authenticated members can access My Registrations.
+  - Direct HTML access cannot bypass authentication.
+  - Public CSS remains accessible.
+- Went wrong:
+  - Record any actual test failures here.
+- Changed by hand:
+  - Added five integration tests to test/slice2_api.test.js.
+  - Preserved all existing registration API tests.
+  - Reused the existing temporary database and sessions.
+- Verification:
+  - Slice 2 API and UI tests: 20/20 passed.
+  - Full test suite: 59/59 passed.
+  - Failed tests: 0.
+  - Line coverage: 96.28%.
+  - Branch coverage: 89.12%.
+  - Function coverage: 96.73%.
+  - Exercise 3 structural checks: 9/18 passed.
+  - Git diff check: no errors.
+
+- Remaining work:
+  - Organizer user interface.
+  - Manual browser verification.
+  - Google OAuth integration (AC-12).
+  - AI recommendations (AC-13).
+  - AI timeout and fallback (AC-14).
+  - Authenticated MCP project tools (AC-15).
+  - Acceptance criteria traceability.
+
+  ## 2026-11-29 · Organizer user interface
+- Goal:
+  - Implement the organizer dashboard.
+  - Support event creation, editing, publication and cancellation.
+- Delegated:
+  - ChatGPT assisted with frontend implementation
+    and HTTP integration test design.
+- Checkpoints:
+  - Reused existing organizer REST endpoints.
+  - Protected the organizer page with requireOrganizer.
+  - Added loading, empty, error and success states.
+  - Added draft, published and cancelled statuses.
+  - Preserved existing service-layer business rules.
+  - Added six automated integration tests.
+- Went wrong:
+  - Record actual errors encountered during implementation.
+- Changed by hand:
+  - Created public/organizer-events.html.
+  - Updated src/routes/organizer.js.
+  - Updated public/css/style.css.
+  - Updated member navigation.
+  - Extended test/organizer.test.js.
+- Verification:
+  - Organizer tests: 22/22 passed.
+  - Full test suite: 65/65 passed.
+  - Failed tests: 0.
+  - Skipped tests: 0.
+  - Line coverage: 96.40%.
+  - Branch coverage: 89.40%.
+  - Function coverage: 96.86%.
+  - Authentication middleware coverage: 100%.
+  - Exercise 3 structural checks: 9/18 passed.
+  - Git diff check: passed.
+  - Application startup: successful on port 3000.
+  - Manual browser verification: pending confirmation.
+- Went wrong:
+  - No automated test failures were observed.
+  - AC-12, AC-13, AC-14 and AC-15 remain
+    unimplemented.
+  - Service-layer coverage is not yet 100%.
+  - Google OAuth, Gemini AI and authenticated
+    project MCP tools remain to be implemented.
+
+### Google OAuth - database and repository
+- Goal: Implement persistent Google account linking.
+- Delegated: ChatGPT-assisted manual implementation.
+- Checkpoints:
+  - Created migration 005_create_oauth_accounts.sql.
+  - Implemented oauthRepository.js.
+  - Added nine isolated repository tests.
+  - Verified account ownership and unique constraints.
+- Went wrong:
+  - No automated test failures were observed.
+  - Google identity verification is not implemented yet.
+- Changed by hand:
+  - Added the OAuth migration and repository.
+  - Added OAuth repository tests.
+  - Updated the expected migration count.
+- Verification:
+  - OAuth repository tests: 9/9 passed.
+  - Full test suite: 74/74 passed.
+  - Line coverage: 96.65%.
+  - Branch coverage: 90.05%.
+  - Function coverage: 97.12%.
+  - OAuth repository coverage: 100%.
+  - Exercise 3 checks: 9/18 passed.
+  - Git diff check: passed.

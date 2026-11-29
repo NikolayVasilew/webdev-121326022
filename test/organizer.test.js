@@ -705,3 +705,170 @@ test(
     assert.equal(eventCount(), before);
   }
 );
+
+// Organizer UI integration tests
+
+test(
+  'Organizer page redirects unauthenticated visitors to login',
+  async () => {
+    const response = await fetch(
+      `${baseUrl}/organizer/events`,
+      {
+        redirect: 'manual',
+      }
+    );
+
+    assert.equal(response.status, 302);
+
+    assert.equal(
+      response.headers.get('location'),
+      '/login'
+    );
+  }
+);
+
+test(
+  'AC-10 Regular member cannot access organizer dashboard',
+  async () => {
+    const response = await fetch(
+      `${baseUrl}/organizer/events`,
+      {
+        headers: {
+          Cookie: studentCookie,
+        },
+        redirect: 'manual',
+      }
+    );
+
+    assert.equal(response.status, 403);
+  }
+);
+
+test(
+  'Authenticated organizer can access the organizer dashboard',
+  async () => {
+    const response = await fetch(
+      `${baseUrl}/organizer/events`,
+      {
+        headers: {
+          Cookie: adminCookie,
+        },
+        redirect: 'manual',
+      }
+    );
+
+    assert.equal(response.status, 200);
+
+    assert.match(
+      response.headers.get('content-type'),
+      /text\/html/i
+    );
+
+    const html = await response.text();
+
+    assert.match(html, /Organizer Dashboard/i);
+    assert.match(html, /Create Event/i);
+    assert.match(html, /My Events/i);
+
+    assert.ok(
+      html.includes('/api/organizer/events')
+    );
+  }
+);
+
+test(
+  'Second organizer can access the organizer dashboard',
+  async () => {
+    const response = await fetch(
+      `${baseUrl}/organizer/events`,
+      {
+        headers: {
+          Cookie: secondAdminCookie,
+        },
+        redirect: 'manual',
+      }
+    );
+
+    assert.equal(response.status, 200);
+  }
+);
+
+test(
+  'Direct organizer HTML access cannot bypass authentication',
+  async () => {
+    const response = await fetch(
+      `${baseUrl}/organizer-events.html`,
+      {
+        redirect: 'manual',
+      }
+    );
+
+    assert.equal(response.status, 404);
+  }
+);
+
+test(
+  'AC-8 AC-9 Organizer can publish a draft event',
+  async () => {
+    const draft = await createEvent(
+      adminCookie,
+      {
+        ...validEvent,
+        title: 'Draft publication test',
+        published: 0,
+      }
+    );
+
+    assert.equal(draft.published, 0);
+
+    const before = await request(
+      'GET',
+      '/api/events',
+      studentCookie
+    );
+
+    assert.equal(before.status, 200);
+
+    const beforeData = await before.json();
+
+    assert.ok(
+      !beforeData.events.some(
+        event => event.id === draft.id
+      )
+    );
+
+    const publication = await request(
+      'PUT',
+      `${endpoint}/${draft.id}`,
+      adminCookie,
+      {
+        ...validEvent,
+        title: draft.title,
+        published: 1,
+      }
+    );
+
+    assert.equal(publication.status, 200);
+
+    const updated = await publication.json();
+
+    assert.equal(updated.event.published, 1);
+    assert.equal(findEvent(draft.id).published, 1);
+
+    const after = await request(
+      'GET',
+      '/api/events',
+      studentCookie
+    );
+
+    assert.equal(after.status, 200);
+
+    const afterData = await after.json();
+
+    assert.ok(
+      afterData.events.some(
+        event => event.id === draft.id
+      )
+    );
+  }
+);

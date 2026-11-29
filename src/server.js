@@ -22,7 +22,12 @@ app.use(
   })
 );
 
-app.use(express.static(path.join(__dirname, '..', 'public')));
+app.use(
+  '/css',
+  express.static(
+    path.join(__dirname, '..', 'public', 'css')
+  )
+);
 
 app.use(authRoutes);
 app.use(eventRoutes);

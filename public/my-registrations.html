@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Registrations - EventHub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>EventHub</h1>
+      <button id="logout-btn" class="logout-btn">
+        Sign Out
+      </button>
+    </header>
+
+    <nav class="navigation">
+      <a href="/events" class="nav-link">
+        Upcoming Events
+      </a>
+      <a href="/my-registrations" class="nav-link active">
+        My Registrations
+      </a>
+      <a
+  href="/organizer/events"
+  class="nav-link"
+  id="organizer-link"
+  hidden
+>
+  Manage Events
+</a>
+    </nav>
+
+    <h2>My Registrations</h2>
+
+    <div id="message" role="status" aria-live="polite"></div>
+
+    <section id="registrations">
+      <p>Loading registrations...</p>
+    </section>
+  </main>
+
+  <script>
+    const container = document.getElementById('registrations');
+    const message = document.getElementById('message');
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>'"]/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      })[char]);
+    }
+
+    async function request(url, options = {}) {
+      const response = await fetch(url, options);
+
+      if (response.status === 401) {
+        window.location.href = '/login';
+        throw new Error('Authentication required');
+      }
+
+      const data = response.status === 204
+        ? null
+        : await response.json();
+
+      if (!response.ok) {
+        throw new Error(data?.error || 'Request failed');
+      }
+
+      return data;
+    }
+
+    function showMessage(text, success = false) {
+      message.textContent = text;
+      message.className = success
+        ? 'success-message'
+        : 'error-message';
+    }
+
+    async function loadUserData() {
+  try {
+    const { user } = await request('/api/me');
+
+    document.getElementById('organizer-link').hidden =
+      user.role !== 'admin';
+
+  } catch (error) {
+    showMessage(error.message);
+  }
+}
+
+    async function loadRegistrations() {
+      container.textContent = 'Loading registrations...';
+
+      try {
+        const data = await request('/api/my-registrations');
+
+        if (!data.registrations.length) {
+          container.textContent =
+            'You have no event registrations.';
+          return;
+        }
+
+        container.innerHTML = data.registrations.map(item => `
+          <article class="event-card">
+            <h3>${escapeHtml(item.title)}</h3>
+
+            <div class="event-meta">
+              Date: ${escapeHtml(item.event_date)}
+              at ${escapeHtml(item.event_time)}
+            </div>
+
+            <div class="event-meta">
+              Location: ${escapeHtml(item.location)}
+            </div>
+
+            <p>${escapeHtml(item.description)}</p>
+
+            <p>
+              Status: ${item.cancelled === 1
+                ? 'Event Cancelled'
+                : 'Registered'}
+            </p>
+
+            <button
+              class="danger-btn"
+              data-registration-id="${escapeHtml(item.id)}"
+            >
+              Cancel Registration
+            </button>
+          </article>
+        `).join('');
+      } catch (error) {
+        container.textContent = 'Failed to load registrations.';
+        showMessage(error.message);
+      }
+    }
+
+    container.addEventListener('click', async event => {
+      const button = event.target.closest(
+        'button[data-registration-id]'
+      );
+
+      if (!button || button.disabled) {
+        return;
+      }
+
+      if (!window.confirm('Cancel this registration?')) {
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'Cancelling...';
+
+      try {
+        await request(
+          `/api/registrations/${button.dataset.registrationId}`,
+          { method: 'DELETE' }
+        );
+
+        showMessage('Registration cancelled successfully.', true);
+        await loadRegistrations();
+      } catch (error) {
+        showMessage(error.message);
+        button.disabled = false;
+        button.textContent = 'Cancel Registration';
+      }
+    });
+
+    document.getElementById('logout-btn')
+      .addEventListener('click', async () => {
+        try {
+          await request('/api/logout', { method: 'POST' });
+          window.location.href = '/login';
+        } catch (error) {
+          showMessage(error.message);
+        }
+      });
+
+    loadUserData();
+    loadRegistrations();
+  </script>
+</body>
+</html>
