@@ -57,3 +57,61 @@ AC-19: PASS — Unauthenticated access to /api/events returns HTTP 401 without e
 AC-20: PASS — Signing out redirects the user to /login and prevents subsequent access to the protected events page.
 - Went wrong: No remaining functional failures were identified during the final manual verification of Slice 1.
 - Changed by hand: Corrected AC-18 in SPEC.md to reference SQLite instead of PostgreSQL. Completed the Spec vs result section using the actual manual verification results. Executed node checks/ex2.mjs and confirmed that all 32 automated checks passed.
+
+## 2026-11-29 · Exercise 3 – Slice 2 analysis
+- Goal: Implement event registration and cancellation according to AC-21 through AC-30.
+- Delegated: Repository inspection, identification of missing refusal cases and preparation of an implementation plan.
+- Autonomy: Restricted. No implementation before human approval.
+- Checkpoints:
+  - Acceptance criteria review.
+  - Agent permission verification.
+  - Written implementation plan review.
+  - Database migration review.
+  - Service and API tests.
+  - Authorization verification.
+  - Frontend verification.
+  - Git diff review before every commit.
+- Went wrong: To be completed after the session.
+- Changed by hand: To be completed with the actual manual changes.
+- Permission checkpoint:
+  - Requested operation: Install the package dayjs.
+  - Agent proposed: npm install dayjs.
+  - Human decision: Denied.
+  - Result: Request cancelled.
+  - Reason: The dependency is not required for the project.
+- Inspection findings:
+  - The registrations table is missing.
+  - The traceability matrix contains incorrect AC mappings.
+  - The architecture description does not match the actual frontend structure.
+  - Plan review:
+  - Reviewed the proposed five-commit implementation plan.
+  - Required a separate numbered database migration.
+  - Required migration verification on a fresh and existing database.
+  - Required atomic capacity checking and registration insertion.
+  - Required an explicit concurrency test for AC-30.
+  - Required authentication before service execution.
+  - Required ownership enforcement in the service layer.
+  - Required correction of the existing traceability mappings.
+  - Required explicit implementation steps for AI recommendations and MCP tools.
+  - Implementation approval withheld until the plan is corrected.
+  - Corrected plan review:
+  - Approved the corrected five-commit implementation plan.
+  - Approved a separate numbered database migration.
+  - Required foreign key enforcement and migration tracking.
+  - Required migration tests using temporary databases.
+  - Required preservation of existing data.
+  - Restricted implementation to Commit 1 only.
+  - Required additional approval for changes outside the approved scope.
+  - Checkpoint 1: Database migration
+  - Created src/data/migrations/002_create_registrations.sql.
+  - Updated src/data/migrate.js.
+  - Created test/migration.test.js.
+  - Added unique constraints, foreign keys and an event index.
+  - Verified preservation of existing data.
+  - Verified migration idempotency.
+  - Tests: 13 passed, 0 failed.
+  - Line coverage: 89.72%.
+  - Branch coverage: 82.35%.
+  - Function coverage: 83.02%.
+  - Agent reported no implementation problems.
+  - Remaining limitation: registration business logic is not implemented yet.

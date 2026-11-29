@@ -126,6 +126,19 @@ Potential layering violation to check: route handlers must not execute SQL queri
 - [AC-19] A visitor who requests /api/events without a session receives HTTP 401 and no event data.
 - [AC-20] A member who signs out is redirected to /login and cannot reopen the protected events page.
 
+### Slice 2: Event registration and cancellation
+
+- [AC-21] An authenticated member can register for an existing published event with available places. The API returns HTTP 201 and exactly one registration is created in the database.
+- [AC-22] A member who attempts to register for a full event receives HTTP 409. No additional registration is created.
+- [AC-23] A member who attempts to register twice for the same event receives HTTP 409. The original registration remains unchanged.
+- [AC-24] A member can cancel their own registration. The API returns HTTP 204, the registration is removed and one place becomes available.
+- [AC-25] A member who attempts to cancel another member's registration receives HTTP 403. The registration remains unchanged.
+- [AC-26] An unauthenticated visitor who attempts to register or cancel a registration receives HTTP 401. The database remains unchanged.
+- [AC-27] A request for a nonexistent event or registration returns HTTP 404. The database remains unchanged.
+- [AC-28] Invalid registration input returns HTTP 422. No registration is created.
+- [AC-29] Registration for a cancelled or unpublished event is refused with HTTP 409. No registration is created.
+- [AC-30] When two members simultaneously request the last available place, only one registration succeeds. The other request returns HTTP 409 and the event capacity is not exceeded.
+
 ## Traceability
 <!-- Filled in from Exercise 3 onward: each AC id, and the test that names it. -->
 - Criterion

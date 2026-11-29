@@ -23,8 +23,8 @@ to discover upcoming events and register for available places.
 <!-- Folder layout, naming, where business rules live, how errors are returned to the client. -->
 - Application source code is located in `src/`.
 - Frontend files are located in `public/`.
-- Database migrations and seed scripts are located in `db/`.
-- Tests are located in `tests/`.
+- Database migration and seed scripts are located in `src/data/`.
+- Tests are located in `test/`.
 - Business rules belong in the service layer.
 - Database queries belong in the repository layer.
 - Routes and controllers handle HTTP requests and responses.
@@ -40,22 +40,20 @@ to discover upcoming events and register for available places.
 - Never commit database files, passwords or API keys.
 - Use parameterized SQL statements to prevent SQL injection.
 
-## Layers
-<!-- Fill in the file or folder for each layer. -->
-- Routes: HTTP endpoint definitions.
-- Controllers: request validation and responses.
-- Services: business logic and authorization.
-- Repositories: database access.
-- Database: PostgreSQL tables and relationships.
-- Frontend: user interface and API communication.
-
 ## The model feature
 <!-- Provider, env var, and the call site. -->
-- The provider is Gemini 2.5 Flash with vision, implemented in src/services/posterAssistanceService.js.
-- The key comes from the GEMINI_API_KEY environment variable and is never committed or logged.
-- Every call has a timeout and a deterministic fallback, so the app still works when the provider is down or rate-limited.
-- The model's suggested event details are validated and reviewed by an administrator before saving.
-- Tests never call the provider: they pass in a fake client.
+
+- Planned feature: AI-powered event recommendations.
+- Provider: Google Gemini Flash with a configurable model ID.
+- API key: GEMINI_API_KEY.
+- Input: User interests and available upcoming events.
+- Output: Up to three valid event IDs with short explanations.
+- Every model call must have a timeout.
+- Invalid responses must trigger a deterministic fallback.
+- The fallback returns the next three available upcoming events.
+- Model calls belong in the service layer.
+- Tests must use a fake model client.
+- Secrets and personal data must never be logged.
 
 ## The MCP server
 <!-- Where it lives and how it authenticates. -->
@@ -80,6 +78,9 @@ to discover upcoming events and register for available places.
 - adding, renaming, or removing an MCP tool
 - changing a coverage threshold
 - sending user data to a third-party model
+- changing event capacity or registration business rules
+- running destructive database or Git commands
+- modifying acceptance criteria in SPEC.md
 
 ## Never
 - commit secrets, passwords, API keys, or an OAuth client secret
