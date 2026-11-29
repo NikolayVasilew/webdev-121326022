@@ -25,7 +25,35 @@ One entry per agent session, newest at the bottom. Be honest: what went wrong is
 - Went wrong: No errors occurred during the second experiment.
 - Changed by hand: Modified the description of the find_lecture tool to make it less specific.
 
-- Went wrong: Gemini CLI exceeded the free-tier input
-  token rate limit of 250,000 tokens per minute.
-  The implementation was interrupted during repository
-  analysis. Several source files were read repeatedly.
+## 2026-11-28 · Exercise 2 – Project specification and setup
+- Goal: Define the requirements, architecture and acceptance criteria for the Club Events application (EventHub).
+- Delegated: Asked Gemini CLI to review SPEC.md and AGENTS.md, inspect the existing project structure and prepare an implementation plan for Slice 1.
+- Checkpoints: Reviewed the project goals, non-goals, constraints, acceptance criteria, authentication requirements, model feature, MCP tools and environment configuration.
+- Went wrong: Gemini CLI repeatedly inspected the same source files and exceeded the free-tier input token rate limit of 250,000 tokens per minute. The implementation was interrupted. The initial project structure also lacked the src/server.js entry point, which prevented the application from starting.
+- Changed by hand: Reviewed the specification and project configuration, identified the missing server entry point and resolved the mismatch between the planned PostgreSQL database and the existing SQLite implementation.
+
+## 2026-11-29 · Exercise 2 – Slice 1 implementation
+- Goal: Complete the first functional slice of EventHub, including local sign-in and the protected upcoming events list.
+- Delegated: Requested the implementation of session-based authentication, password verification, protected routes, database integration, the upcoming events page, API access control and sign-out functionality.
+- Checkpoints: Verified that the Express server starts successfully on port 3000, the SQLite database is accessible and seeded users and events are available.
+- Went wrong: The original specification referenced PostgreSQL, while the actual implementation used SQLite with the better-sqlite3 library. The database configuration and documentation were inconsistent.
+- Changed by hand: Updated SPEC.md and AGENTS.md to reflect the SQLite implementation and reviewed the database configuration and environment variables.
+
+## 2026-11-29 · Exercise 2 – Database recovery and seed data
+- Goal: Verify that the upcoming events page retrieves real data from the database and restore the initial test data after deleting an event.
+- Delegated: Requested assistance in diagnosing the database recovery error and improving the database seeding logic.
+- Checkpoints: Inspected the SQLite database, reviewed src/data/seed.js and verified the initial event records.
+- Went wrong: Restoring the database failed with the SQLITE_CANTOPEN error because the temporary backup file did not exist. The original seed script inserted events only when the events table was completely empty, preventing individual deleted events from being restored.
+- Changed by hand: Updated the database seeding logic to restore missing seeded events without creating duplicates or overwriting existing user accounts. Introduced a database transaction and used a backup location outside the Git repository.
+
+## 2026-11-29 · Exercise 2 – Manual verification and specification review
+- Goal: Manually verify all five acceptance criteria defined for Slice 1 and compare the implemented functionality with the project specification.
+- Delegated: Requested assistance in preparing verification commands, interpreting HTTP responses and documenting the test results.
+- Checkpoints:
+AC-16: PASS — Unauthenticated access to /events returns HTTP 302 and redirects to /login.
+AC-17: PASS — A seeded member can sign in and view three upcoming events with title, date, location and capacity.
+AC-18: PASS — Deleting a seeded event from SQLite removes it from the displayed list after reloading the page.
+AC-19: PASS — Unauthenticated access to /api/events returns HTTP 401 without exposing event data.
+AC-20: PASS — Signing out redirects the user to /login and prevents subsequent access to the protected events page.
+- Went wrong: No remaining functional failures were identified during the final manual verification of Slice 1.
+- Changed by hand: Corrected AC-18 in SPEC.md to reference SQLite instead of PostgreSQL. Completed the Spec vs result section using the actual manual verification results. Executed node checks/ex2.mjs and confirmed that all 32 automated checks passed.

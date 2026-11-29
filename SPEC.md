@@ -122,7 +122,7 @@ Potential layering violation to check: route handlers must not execute SQL queri
 
 - [AC-16] A visitor who opens /events without signing in is redirected to /login.
 - [AC-17] A member who signs in with a seeded account sees three seeded upcoming events with title, date, location and capacity.
-- [AC-18] Deleting one seeded event from PostgreSQL and reloading /events removes that event from the displayed list.
+- [AC-18] Deleting one seeded event from the SQLite database and reloading /events removes that event from the displayed list.
 - [AC-19] A visitor who requests /api/events without a session receives HTTP 401 and no event data.
 - [AC-20] A member who signs out is redirected to /login and cannot reopen the protected events page.
 
@@ -165,6 +165,23 @@ Potential layering violation to check: route handlers must not execute SQL queri
 
 ## Spec vs result
 <!-- After the agent builds the slice: which criteria passed, which it missed or reinterpreted, and what you changed in this spec because of it. -->
-- Passed: To be completed after manually testing Slice 1.
-- Missed: To be completed after manually testing Slice 1.
-- Changed: To be completed after manually testing Slice 1.
+Passed:
+
+- [AC-16] PASS — An unauthenticated visitor requesting /events receives HTTP 302 Found and is redirected to /login.
+- [AC-17] PASS — A member can sign in using a seeded account and view three upcoming events, each displaying its title, date, location and capacity.
+- [AC-18] PASS — Deleting a seeded event from the SQLite database and reloading /events removes the deleted event from the displayed list, confirming that the application retrieves event data from the database.
+- [AC-19] PASS — An unauthenticated request to /api/events returns HTTP 401 Unauthorized without exposing event data.
+- [AC-20] PASS — Signing out redirects the member to /login and prevents subsequent access to the protected events page.
+
+Missed:
+
+- None. All five acceptance criteria defined for Slice 1 passed manual verification.
+
+Changed:
+
+- Updated AC-18 to reference SQLite instead of PostgreSQL because the current implementation uses SQLite with the better-sqlite3 library.
+- The specification now reflects the actual database technology used in Slice 1 without changing its functional requirements.
+
+Conclusion
+
+- All five acceptance criteria for Slice 1 were successfully verified through manual testing. The sign-in functionality, session-based authentication, protected events page, database integration, API access control and sign-out functionality work as specified.

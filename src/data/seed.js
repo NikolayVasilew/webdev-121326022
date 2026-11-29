@@ -1,3 +1,4 @@
+
 const bcrypt = require('bcryptjs');
 const { openDatabase } = require('./database');
 
@@ -5,10 +6,7 @@ function seedDatabase(db) {
   const insertUser = db.prepare(`
     INSERT INTO users (name, email, password_hash, role)
     VALUES (?, ?, ?, ?)
-    ON CONFLICT(email) DO UPDATE SET
-      name = excluded.name,
-      password_hash = excluded.password_hash,
-      role = excluded.role
+    ON CONFLICT(email) DO NOTHING
   `);
 
   const insertEvent = db.prepare(`
@@ -24,54 +22,73 @@ function seedDatabase(db) {
     VALUES (?, ?, ?, ?, ?, ?, 1)
   `);
 
-  insertUser.run(
-    'Seeded Student',
-    'student@example.com',
-    bcrypt.hashSync('password123', 12),
-    'user'
-  );
+  const findEvent = db.prepare(`
+    SELECT 1 FROM events
+    WHERE title = ? AND event_date = ?
+  `);
 
-  insertUser.run(
-    'Seeded Administrator',
-    'admin@example.com',
-    bcrypt.hashSync('admin123', 12),
-    'admin'
-  );
+  const seed = db.transaction(() => {
+    insertUser.run(
+      'Seeded Student',
+      'student@example.com',
+      bcrypt.hashSync('password123', 12),
+      'user'
+    );
 
-  const eventCount = db.prepare('SELECT COUNT(*) AS count FROM events').get().count;
+    insertUser.run(
+      'Seeded Administrator',
+      'admin@example.com',
+      bcrypt.hashSync('admin123', 12),
+      'admin'
+    );
 
-  if (eventCount === 0) {
-    insertEvent.run(
-      'Winter Coding Meetup',
-      'A collaborative evening for students to build projects and share coding ideas.',
-      '2026-12-05',
-      '18:00',
-      'Engineering Building, Room 204',
-      40
-    );
-    insertEvent.run(
-      'Student Club Social',
-      'Meet club members, learn about upcoming activities, and enjoy free refreshments.',
-      '2026-12-12',
-      '16:30',
-      'University Student Center',
-      30
-    );
-    insertEvent.run(
-      'Project Showcase',
-      'Students present completed projects and receive feedback from peers and mentors.',
-      '2026-12-19',
-      '17:00',
-      'Innovation Lab',
-      50
-    );
-  }
+    const events = [
+      [
+        'Winter Coding Meetup',
+        'A collaborative evening for students to build projects and share coding ideas.',
+        '2026-12-05',
+        '18:00',
+        'Engineering Building, Room 204',
+        40
+      ],
+      [
+        'Student Club Social',
+        'Meet club members, learn about upcoming activities, and enjoy free refreshments.',
+        '2026-12-12',
+        '16:30',
+        'University Student Center',
+        30
+      ],
+      [
+        'Project Showcase',
+        'Students present completed projects and receive feedback from peers and mentors.',
+        '2026-12-19',
+        '17:00',
+        'Innovation Lab',
+        50
+      ]
+    ];
+
+    for (const event of events) {
+      const existing = findEvent.get(event[0], event[2]);
+
+      if (!existing) {
+        insertEvent.run(...event);
+        console.log(`Added event: ${event[0]}`);
+      } else {
+        console.log(`Event already exists: ${event[0]}`);
+      }
+    }
+  });
+
+  seed();
 
   return true;
 }
 
 if (require.main === module) {
   const db = openDatabase();
+
   try {
     seedDatabase(db);
     console.log('Database initialized and seed data added.');
