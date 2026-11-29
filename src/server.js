@@ -4,6 +4,7 @@ const session = require('express-session');
 const path = require('path');
 const authRoutes = require('./routes/auth');
 const eventRoutes = require('./routes/events');
+const { migrateDatabase } = require('./data/migrate');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -37,8 +38,12 @@ app.get('/', (req, res) => {
 });
 
 if (require.main === module) {
+  migrateDatabase();
+
   app.listen(PORT, HOST, () => {
-    console.log(`Server running at http://${HOST}:${PORT}`);
+    console.log(
+      `Server running at http://${HOST}:${PORT}`
+    );
   });
 }
 

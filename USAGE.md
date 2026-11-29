@@ -32,3 +32,39 @@ Model            Reqs  Input    Cache   Output  │
 | 2026-11-29 | Gemini CLI (gemini-3.5-flash-lite) | 490.568 | 3.626 | — | $0.000156 |
 
 Total estimated list-price cost: $0.000454
+
+Model          Reqs Input   Cache  Output  │
+│                      Tokens  Reads  Tokens  │
+│  ─────────────────────────────────────────  │
+│  gemini-3.5-fl…   371,299,21,109,4  14,468  │
+│                     83     49               │
+│    ↳ main         371,299,21,109,4  14,468  │
+│                     83     49               │
+╰─────────────────────────────────────────────╯
+
+ Model            Reqs   Input    Cache   Output  │
+│                          Tokens   Reads   Tokens  │
+│  ───────────────────────────────────────────────  │
+│  gemini-3.5-flas…   19  526,237 447,481    5,049  │
+│    ↳ main           18  525,502 447,481    5,040  │
+│    ↳ utility_sum…    1      735       0        9  │
+╰───────────────────────────────────────────────────
+
+                                                 │
+│  Model            Reqs   Input    Cache   Output  │
+│                          Tokens   Reads   Tokens  │
+│  ───────────────────────────────────────────────  │
+│  gemini-3.5-flas…   20  415,722 347,125      780  │
+│    ↳ main           19  414,899 347,125      767  │
+│    ↳ utility_sum…    1      823       0       13  │
+╰───────────────────────────────────────────────────
+
+Model          Reqs Input    Cache Output   │
+│                      Tokens   Reads Tokens   │
+│  ──────────────────────────────────────────  │
+│  gemini-3.5-fla…  12200,385 153,968    454   │
+│    ↳ main         11199,768 153,968    443   │
+│    ↳ utility_su…   1    617       0     11   │
+│  gemini-3-flash…  16      0       0      0   │
+│    ↳ utility_to…  16      0       0      0   │
+╰──────────────────────────────────────────────╯

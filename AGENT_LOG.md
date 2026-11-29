@@ -115,3 +115,94 @@ AC-20: PASS — Signing out redirects the user to /login and prevents subsequent
   - Function coverage: 83.02%.
   - Agent reported no implementation problems.
   - Remaining limitation: registration business logic is not implemented yet.
+  - Checkpoint 2: Service layer RED phase
+  - Agent created test/slice2_service.test.js.
+  - Tests were written before service implementation.
+  - Missing service functions caused expected test failures.
+  - Human review identified a false positive in AC-27.
+  - AC-29 failed because the events table lacks a cancelled column.
+  - Approved an additional numbered migration 003.
+  - Required specific business error assertions.
+  - Required separate tests for cancelled and unpublished events.
+  - Required verification of genuine concurrent execution for AC-30.
+  - GREEN phase approval withheld until RED phase corrections are verified.
+  - Went wrong:
+  - Gemini API exceeded the free-tier input token
+    limit of 250,000 tokens per minute.
+  - The RED phase correction task was interrupted.
+  - Migration 003 and partial test changes were saved.
+
+- Human intervention:
+  - Preserved existing file changes.
+  - Waited for the API rate limit to reset.
+  - Prepared a shorter continuation prompt.
+  - Required verification of incomplete changes.
+  - Did not approve the GREEN phase.
+
+  - Went wrong:
+  - Gemini API quota exceeded again during the GREEN phase.
+  - The free-tier input token limit was reached.
+  - Service implementation was interrupted.
+
+- Changed by hand:
+  - Preserved existing project files.
+  - Recorded session statistics.
+  - Restarted Gemini CLI to reduce accumulated context.
+
+  ## 2026-11-29 · Exercise 3 – GREEN phase continuation
+
+- Goal: Complete Commit 2 service layer.
+- Delegated: Registration and cancellation business logic.
+- Autonomy: Restricted to approved service and repository changes.
+- Checkpoints:
+  - Concurrency verification.
+  - Business rule implementation.
+  - Automated tests.
+  - Human review before commit.
+- Went wrong: Pending.
+- Changed by hand: Pending.
+
+- Went wrong:
+  - Legacy integration tests did not execute migrations.
+  - SQLite reported a missing cancelled column.
+  - An intermediate manual edit introduced a duplicate
+    database declaration and an undefined databasePath.
+
+- Changed by hand:
+  - Corrected slice1.test.js initialization.
+  - Restored isolated temporary database configuration.
+  - Executed migrations before seeding test data.
+  - Preserved all six original integration tests.
+  - Added stricter HTTP response assertions.
+  - Restored DATABASE_PATH after test execution.
+
+  - Checkpoints:
+  - RED phase completed before service implementation.
+  - GREEN phase completed successfully.
+  - All 23 automated tests passed.
+  - All 6 migration tests passed.
+  - All 6 legacy integration tests passed.
+  - All 9 registration service tests passed.
+  - AC-30 concurrent registration test passed.
+  - Line coverage: 93.61%.
+  - Branch coverage: 86.50%.
+  - Function coverage: 91.51%.
+  - git diff --check completed without errors.
+
+- Went wrong:
+  - Gemini CLI exceeded its input token rate limit.
+  - Agent execution became unresponsive.
+  - Legacy integration tests initially failed because
+    their temporary database did not execute migrations.
+  - An intermediate manual edit introduced a duplicate
+    database declaration and an undefined variable.
+
+- Changed by hand:
+  - Implemented the registration repository.
+  - Implemented registration service business rules.
+  - Added immediate SQLite transactions.
+  - Updated database initialization.
+  - Added synchronized concurrent worker testing.
+  - Corrected legacy integration test initialization.
+  - Preserved existing test assertions.
+  - Verified all 23 tests successfully.

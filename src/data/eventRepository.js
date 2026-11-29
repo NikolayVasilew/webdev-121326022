@@ -2,28 +2,38 @@ const { openDatabase } = require('./database');
 
 function getUpcomingEvents() {
   const db = openDatabase();
+
   try {
-    const stmt = db.prepare(`
-      SELECT id, title, description, event_date, event_time, location, max_capacity, published, created_at
+    return db.prepare(`
+      SELECT id, title, description,
+             event_date, event_time, location,
+             max_capacity, published, cancelled,
+             created_at
       FROM events
-      WHERE published = 1
+      WHERE published = 1 AND cancelled = 0
       ORDER BY event_date ASC, event_time ASC
-    `);
-    return stmt.all();
+    `).all();
   } finally {
     db.close();
   }
 }
 
+function findById(db, id) {
+  return db.prepare(`
+    SELECT id, title, description,
+           event_date, event_time, location,
+           max_capacity, published, cancelled,
+           created_at
+    FROM events
+    WHERE id = ?
+  `).get(id);
+}
+
 function getEventById(id) {
   const db = openDatabase();
+
   try {
-    const stmt = db.prepare(`
-      SELECT id, title, description, event_date, event_time, location, max_capacity, published, created_at
-      FROM events
-      WHERE id = ?
-    `);
-    return stmt.get(id);
+    return findById(db, id);
   } finally {
     db.close();
   }
@@ -32,4 +42,5 @@ function getEventById(id) {
 module.exports = {
   getUpcomingEvents,
   getEventById,
+  findById,
 };
