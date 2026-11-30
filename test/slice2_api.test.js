@@ -584,3 +584,115 @@ test(
     assert.equal(registrationCount(), 2);
   }
 );
+
+// ======================================================
+// User interface and protected page integration tests
+// ======================================================
+
+test(
+  'My Registrations page redirects unauthenticated visitors to login',
+  async () => {
+    const response = await fetch(
+      `${baseUrl}/my-registrations`,
+      {
+        redirect: 'manual',
+      }
+    );
+
+    assert.equal(response.status, 302);
+
+    assert.equal(
+      response.headers.get('location'),
+      '/login'
+    );
+  }
+);
+
+test(
+  'Authenticated member can open My Registrations page',
+  async () => {
+    const response = await fetch(
+      `${baseUrl}/my-registrations`,
+      {
+        headers: {
+          Cookie: studentCookie,
+        },
+        redirect: 'manual',
+      }
+    );
+
+    assert.equal(response.status, 200);
+
+    assert.match(
+      response.headers.get('content-type'),
+      /text\/html/i
+    );
+
+    const html = await response.text();
+
+    assert.match(html, /My Registrations/i);
+
+    assert.ok(
+      html.includes('/api/my-registrations')
+    );
+
+    assert.ok(
+      html.includes('Cancel Registration')
+    );
+  }
+);
+
+test(
+  'Direct access to my-registrations.html cannot bypass authentication',
+  async () => {
+    const response = await fetch(
+      `${baseUrl}/my-registrations.html`,
+      {
+        redirect: 'manual',
+      }
+    );
+
+    assert.equal(response.status, 404);
+  }
+);
+
+test(
+  'Direct access to events.html cannot bypass authentication',
+  async () => {
+    const response = await fetch(
+      `${baseUrl}/events.html`,
+      {
+        redirect: 'manual',
+      }
+    );
+
+    assert.equal(response.status, 404);
+  }
+);
+
+test(
+  'Public CSS stylesheet remains accessible without authentication',
+  async () => {
+    const response = await fetch(
+      `${baseUrl}/css/style.css`,
+      {
+        redirect: 'manual',
+      }
+    );
+
+    assert.equal(response.status, 200);
+
+    assert.match(
+      response.headers.get('content-type'),
+      /text\/css/i
+    );
+
+    const css = await response.text();
+
+    assert.ok(css.length > 0);
+
+    assert.ok(
+      css.includes('.event-card')
+    );
+  }
+);

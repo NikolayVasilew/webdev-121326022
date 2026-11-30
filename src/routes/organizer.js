@@ -1,5 +1,7 @@
 const express = require('express');
 
+const path = require('path');
+
 const organizerService =
   require('../services/organizerService');
 
@@ -134,6 +136,22 @@ router.delete(
     } catch (error) {
       return handleError(res, error);
     }
+  }
+);
+
+router.get(
+  '/organizer/events',
+  requireOrganizer,
+  (req, res) => {
+    return res.sendFile(
+      path.join(
+        __dirname,
+        '..',
+        '..',
+        'public',
+        'organizer-events.html'
+      )
+    );
   }
 );
 

@@ -157,4 +157,16 @@ router.get('/events', requireAuth, (req, res) => {
   );
 });
 
+router.get('/my-registrations', requireAuth, (req, res) => {
+  return res.sendFile(
+    path.join(
+      __dirname,
+      '..',
+      '..',
+      'public',
+      'my-registrations.html'
+    )
+  );
+});
+
 module.exports = router;

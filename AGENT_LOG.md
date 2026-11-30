@@ -150,7 +150,6 @@ AC-20: PASS — Signing out redirects the user to /login and prevents subsequent
   - Restarted Gemini CLI to reduce accumulated context.
 
   ## 2026-11-29 · Exercise 3 – GREEN phase continuation
-
 - Goal: Complete Commit 2 service layer.
 - Delegated: Registration and cancellation business logic.
 - Autonomy: Restricted to approved service and repository changes.
@@ -314,3 +313,427 @@ AC-20: PASS — Signing out redirects the user to /login and prevents subsequent
   - Corrected migration idempotency assertions.
   - Updated AC-17 test name.
   - Updated acceptance criteria traceability.
+
+  ## 2026-11-29 · Slice 2 UI integration tests
+- Goal:
+  - Verify protected HTML pages and public CSS access.
+- Delegated:
+  - ChatGPT assisted with HTTP integration test design.
+- Checkpoints:
+  - Unauthenticated page access redirects to login.
+  - Authenticated members can access My Registrations.
+  - Direct HTML access cannot bypass authentication.
+  - Public CSS remains accessible.
+- Went wrong:
+  - Record any actual test failures here.
+- Changed by hand:
+  - Added five integration tests to test/slice2_api.test.js.
+  - Preserved all existing registration API tests.
+  - Reused the existing temporary database and sessions.
+- Verification:
+  - Slice 2 API and UI tests: 20/20 passed.
+  - Full test suite: 59/59 passed.
+  - Failed tests: 0.
+  - Line coverage: 96.28%.
+  - Branch coverage: 89.12%.
+  - Function coverage: 96.73%.
+  - Exercise 3 structural checks: 9/18 passed.
+  - Git diff check: no errors.
+
+- Remaining work:
+  - Organizer user interface.
+  - Manual browser verification.
+  - Google OAuth integration (AC-12).
+  - AI recommendations (AC-13).
+  - AI timeout and fallback (AC-14).
+  - Authenticated MCP project tools (AC-15).
+  - Acceptance criteria traceability.
+
+  ## 2026-11-29 · Organizer user interface
+- Goal:
+  - Implement the organizer dashboard.
+  - Support event creation, editing, publication and cancellation.
+- Delegated:
+  - ChatGPT assisted with frontend implementation
+    and HTTP integration test design.
+- Checkpoints:
+  - Reused existing organizer REST endpoints.
+  - Protected the organizer page with requireOrganizer.
+  - Added loading, empty, error and success states.
+  - Added draft, published and cancelled statuses.
+  - Preserved existing service-layer business rules.
+  - Added six automated integration tests.
+- Went wrong:
+  - Record actual errors encountered during implementation.
+- Changed by hand:
+  - Created public/organizer-events.html.
+  - Updated src/routes/organizer.js.
+  - Updated public/css/style.css.
+  - Updated member navigation.
+  - Extended test/organizer.test.js.
+- Verification:
+  - Organizer tests: 22/22 passed.
+  - Full test suite: 65/65 passed.
+  - Failed tests: 0.
+  - Skipped tests: 0.
+  - Line coverage: 96.40%.
+  - Branch coverage: 89.40%.
+  - Function coverage: 96.86%.
+  - Authentication middleware coverage: 100%.
+  - Exercise 3 structural checks: 9/18 passed.
+  - Git diff check: passed.
+  - Application startup: successful on port 3000.
+  - Manual browser verification: pending confirmation.
+- Went wrong:
+  - No automated test failures were observed.
+  - AC-12, AC-13, AC-14 and AC-15 remain
+    unimplemented.
+  - Service-layer coverage is not yet 100%.
+  - Google OAuth, Gemini AI and authenticated
+    project MCP tools remain to be implemented.
+
+## Google OAuth - database and repository
+- Goal: Implement persistent Google account linking.
+- Delegated: ChatGPT-assisted manual implementation.
+- Checkpoints:
+  - Created migration 005_create_oauth_accounts.sql.
+  - Implemented oauthRepository.js.
+  - Added nine isolated repository tests.
+  - Verified account ownership and unique constraints.
+- Went wrong:
+  - No automated test failures were observed.
+  - Google identity verification is not implemented yet.
+- Changed by hand:
+  - Added the OAuth migration and repository.
+  - Added OAuth repository tests.
+  - Updated the expected migration count.
+- Verification:
+  - OAuth repository tests: 9/9 passed.
+  - Full test suite: 74/74 passed.
+  - Line coverage: 96.65%.
+  - Branch coverage: 90.05%.
+  - Function coverage: 97.12%.
+  - OAuth repository coverage: 100%.
+  - Exercise 3 checks: 9/18 passed.
+  - Git diff check: passed.
+
+  ## Google OAuth HTTP routes
+- Goal:
+  - Integrate Google OAuth with the existing HTTP
+    authentication layer.
+- Delegated:
+  - ChatGPT-assisted route implementation.
+- Changed by hand:
+  - Created src/routes/googleOAuth.js.
+  - Updated src/routes/auth.js.
+  - Integrated OAuth routes in src/server.js.
+  - Added session regeneration.
+  - Added local and Google authentication methods.
+  - Added CSRF protection for account linking.
+- Checkpoints:
+  - Full test suite: 74/74 passed.
+  - Failed tests: 0.
+  - Exercise 3 structural checks: 12/18.
+  - Git diff check: passed.
+- Limitations:
+  - Google OAuth integration tests are pending.
+  - Real Google authentication is not verified.
+  - AI recommendations are not implemented.
+  - Project MCP tools are not implemented.
+
+  ## 2026-11-30 · Google OAuth integration tests
+- Goal:
+  - Implement and verify AC-12.
+  - Preserve the internal user ID when linking
+    a verified Google account.
+- Delegated:
+  - ChatGPT-assisted implementation of OAuth
+    integration tests and replay protection.
+- Changed by hand:
+  - Updated src/routes/googleOAuth.js.
+  - Added single-use OAuth state protection.
+  - Created test/google_oauth.test.js.
+  - Used an isolated temporary SQLite database.
+  - Mocked external Google provider operations.
+- Checkpoints:
+  - Previous test suite: 74/74 passed.
+  - OAuth integration tests: [actual result].
+  - Full test suite: [actual result].
+  - Line coverage: [actual result].
+  - Exercise 3 checks: [actual result].
+- Approval:
+  - [Record actual approval of authentication changes.]
+- Limitations:
+  - No live Google API calls in automated tests.
+  - Real Google sign-in requires provider configuration.
+  - Replay protection currently supports one Node.js
+    process.
+
+## Recommendations UI and HTTP integration
+- Implemented the Recommendations page.
+- Added navigation links to the Recommendations page.
+- Added HTTP integration tests for AC-13 and AC-14.
+- Went wrong:
+  - All six HTTP tests initially failed with
+    TypeError: app.listen is not a function.
+  - The Express application was imported incorrectly.
+- Changed by hand:
+  - Corrected the Express application import in
+    test/recommendations_api.test.js.
+- Checkpoints:
+  - Recommendation API tests: 6/6 passed.
+  - Failed tests: 0.
+  - Authentication and protected page access verified.
+  - AI recommendations and fallback verified using
+    a simulated Gemini client.
+
+## 2026-11-30 · AC-15 Authenticated MCP Tools
+- Goal:
+  Implement authenticated project MCP tools
+  and reuse the existing service layer.
+- Delegated:
+  AI-assisted implementation of MCP authentication,
+  tool definitions and automated integration tests.
+- Checkpoints:
+  - Existing Exercise 1 tools preserved.
+  - Three authenticated project tools implemented.
+  - MCP tools reuse Event Service functions.
+  - Unauthenticated callers are refused.
+  - Invalid credentials are refused.
+  - Caller identity cannot be overridden by tool arguments.
+  - Unpublished and cancelled events are protected.
+  - MCP integration tests: 19/19 passed.
+  - Full automated test suite: 128/128 passed.
+  - Exercise 3 structural checks: 18/18 passed.
+  - Overall line coverage: 95.81%.
+  - Overall branch coverage: 87.53%.
+  - Overall function coverage: 98.20%.
+- Went wrong:
+  - The current database has no clubs table.
+  - The list_clubs tool remains unimplemented.
+  - Service layer line coverage is below 100%.
+- Changed by hand:
+  - Added src/services/mcpAuthService.js.
+  - Updated mcp-server/server.js.
+  - Updated .env.example.
+  - Added test/mcp.test.js.
+- Limitations:
+  - MCP authentication uses trusted local
+    process configuration.
+  - Public multi-user MCP authentication
+    is outside the current implementation.
+- Remaining:
+  - Implement list_clubs.
+  - Improve service layer coverage.
+  - Perform manual acceptance checks.
+  - Review the complete Git diff.
+  - Complete documentation and final commit.
+
+  ### Service Layer coverage improvement
+- Added test/service_coverage.test.js.
+- Added tests for event availability, organizer validation,
+  Google OAuth validation, MCP authentication and AI fallback.
+- Fixed demonstration club initialization in seedDatabase.
+- Verified database migrations 002 through 006.
+- All 204 automated tests passed.
+- Exercise 3 checker: 18/18 checks passed.
+- Exercise 1 MCP checker: 12/12 checks passed.
+- Git diff check completed without errors.
+- Final service coverage verification is pending.
+
+### Final Service Layer coverage verification
+- Added test/auth_service.test.js with six additional tests.
+- Verified missing email, missing password, nonexistent user,
+  invalid password, successful authentication and protection
+  of sensitive user data.
+- All 210 automated tests passed.
+- Service Layer line coverage: 100%.
+- Service Layer branch coverage: 100%.
+- Service Layer function coverage: 100%.
+- Application line coverage: 95.05%.
+- Application branch coverage: 90.97%.
+- Application function coverage: 96.83%.
+- Both automated coverage threshold checks returned exit code 0.
+- Test files were excluded from application coverage measurement.
+
+## Manual RED/GREEN experiment – AC-22
+
+- Acceptance criterion: AC-22.
+- Business rule: Registration must be refused when an event has reached its maximum capacity.
+- File: `src/services/eventService.js`.
+- Function: `registerForEvent()`.
+- Initial full test suite: 210/210 tests passed.
+- Initial AC-22 test: 1 passed, 0 failed.
+- Created a temporary backup of `eventService.js`.
+- Manually commented out the EVENT_FULL capacity validation.
+- Targeted RED result: 0 passed, 1 failed.
+- Error: AssertionError [ERR_ASSERTION]: Missing expected exception.
+- Targeted RED exit code: 1.
+
+**Full RED test suite:**
+
+- Total tests: 210.
+- Passed: 207.
+- Failed: 3.
+- Exit code: 1.
+
+**Failed tests:**
+
+1. AC-5 AC-22 POST refuses a full event with HTTP 409.
+2. AC-22 Registration for a full event is refused with EVENT_FULL error code.
+3. AC-30 Concurrent registration requests cannot exceed capacity.
+
+**Code restoration:**
+
+- Restored the original service file from `/tmp/eventService-before-red.js`.
+- Verified that the restored file was identical to the backup using `cmp`.
+
+**Final GREEN test suite:**
+
+- Targeted AC-22 test: 1 passed, 0 failed.
+- Total tests: 210.
+- Passed: 210.
+- Failed: 0.
+- Exit code: 0.
+- Exercise 3 checker: 18/18.
+- Exercise 1 MCP checker: 12/12.
+- Git diff check: no errors.
+
+**Conclusion:**
+
+The manual RED/GREEN experiment demonstrated that the automated tests detect violations of the event capacity business rule at the service, HTTP API and concurrency levels. Restoring the original implementation returned the entire test suite to a successful state.
+
+### Manual HTTP verification – Exercise 3
+
+- Date: 2026-11-30.
+- Goal: Verify registration business rules and authorization using real HTTP requests.
+- Tool: curl.
+- Database: Isolated temporary SQLite database.
+- Server: Express on port 3001.
+- Created two independent authenticated user sessions.
+- User A: student@example.com, ID 1.
+- User B: memberb@example.com, ID 3.
+- Test event: HTTP Capacity Test, ID 4.
+- Maximum capacity: 1.
+
+**Manual verification results##
+
+| Acceptance criterion | Scenario | Expected | Actual | Result |
+|---|---|---|---|---|
+| AC-1 | User A login | 200 | 200 | PASS |
+| AC-1 | User B login | 200 | 200 | PASS |
+| AC-21 | Successful registration | 201 | 201 | PASS |
+| AC-22 | Full event registration | 409 | 409 | PASS |
+| AC-23 | Duplicate registration | 409 | 409 | PASS |
+| AC-26 | Unauthenticated registration | 401 | 401 | PASS |
+| AC-25 | Cancellation by another user | 403 | 403 | PASS |
+| AC-26 | Unauthenticated cancellation | 401 | 401 | PASS |
+| AC-24 | Cancellation by owner | 204 | 204 | PASS |
+| AC-21 | Registration after capacity is restored | 201 | 201 | PASS |
+| AC-21 / AC-24 | Final database verification | One registration | One registration | PASS |
+
+**Business error codes verified**
+
+- EVENT_FULL.
+- ALREADY_REGISTERED.
+- FORBIDDEN.
+
+**What went wrong**
+
+The initial shell command for extracting the registration ID failed because Bash interpreted the exclamation mark in JavaScript as history expansion. The command was corrected by enclosing the JavaScript code in single quotes. No application code changes were necessary.
+
+**Final database state**
+
+- Registration ID: 2.
+- Event ID: 4.
+- User ID: 3.
+- Registration owner: memberb@example.com.
+- Total registrations for the test event: 1.
+- Maximum event capacity: 1.
+
+**Cleanup**
+
+- Stopped the temporary HTTP server.
+- Unset temporary environment variables.
+- Preserved the isolated database outside the Git repository.
+- Git diff check returned no errors.
+
+**Conclusion**
+
+All 11 manual checks passed. The application correctly enforces authentication, registration ownership, duplicate registration prevention and maximum event capacity. Cancellation restores available capacity and permits another authenticated member to register.
+
+## 2026-11-30 · Final read-only code review
+- Goal: Perform a final technical review of Exercise 3 and identify defects, regressions, architectural deviations and unapproved changes.
+- Delegated: Review the implementation against SPEC.md, AGENTS.md and docs/feature-3.md.
+- Autonomy: Read-only review. File modifications, dependency installation, commits, pushes and destructive commands were prohibited.
+- Checkpoints:
+  - Reviewed Git history and working tree status.
+  - Reviewed changes since commit acdfa7a.
+  - Executed npm test.
+  - Executed npm run coverage.
+  - Reviewed the architecture documentation.
+- Results:
+  - Automated tests: 210 passed, 0 failed.
+  - Overall line coverage: 97.65%.
+  - Overall branch coverage: 92.71%.
+  - Overall function coverage: 98.64%.
+  - Previously verified service layer coverage: 100%.
+  - Successful tool calls: 8 out of 8.
+- Went wrong: The Git diff output exceeded the terminal output limit and was saved to a temporary Gemini CLI file.
+- Findings:
+  - The MCP transport layer contains an event visibility helper.
+  - The Google OAuth status endpoint directly accesses oauthRepository.
+  - Both architectural deviations are documented in docs/feature-3.md.
+  - Gemini reported no blocking defects.
+- Remaining limitations: Live external provider verification and the MCP process identity trust model require separate evaluation.
+- Changed by hand: No application code was changed during this review session.
+- Decision: Retain the documented architectural deviations for Exercise 3 and continue with final verification.
+
+### What the agent did without my request
+
+During the final read-only review, no unauthorized file modifications, dependency installations, commits or pushes were observed.
+
+The agent executed the automated test suite and coverage command as part of the requested verification.
+
+During earlier implementation sessions, the agent encountered missing database fields, incomplete service functions and model quota limitations. Additional database changes were proposed and required explicit approval.
+
+The proposed installation of dayjs was rejected, and the dependency was not required for the implementation.
+
+Several implementation steps were completed manually after Gemini CLI encountered quota limitations.
+
+The final implementation was reviewed against the approved plan. Two architectural deviations were identified and documented rather than silently refactored.
+
+## 2026-11-30 · Live Google OAuth verification
+- Goal: Configure and verify real Google OAuth authentication.
+- Delegated: Configuration guidance and troubleshooting.
+- Checkpoints:
+  - Enabled Google two-step verification.
+  - Created the Google Cloud project.
+  - Configured Google Auth Platform.
+  - Created OAuth client credentials.
+  - Configured the authorized callback URL.
+  - Added OAuth credentials to the local .env file.
+  - Verified Google account linking.
+  - Verified Google sign-in.
+  - Verified preservation of the existing local user identity.
+- Went wrong: Google Cloud initially blocked access because two-step verification was not enabled.
+- Resolution: Enabled two-step verification and successfully configured Google OAuth.
+- Changed by hand: Google Cloud configuration and local environment variables.
+- Security: OAuth credentials are stored locally in .env and must not be committed to Git.
+
+## 2026-11-30 · Live Gemini AI verification
+
+- Goal: Verify the live Gemini API integration in the EventHub application.
+- Delegated: Configuration guidance and verification instructions.
+- Checkpoints:
+  - Verified GEMINI_API_KEY configuration.
+  - Verified GEMINI_MODEL configuration.
+  - Started the application in GitHub Codespaces.
+  - Opened the AI Recommendations page.
+  - Executed Refresh Recommendations.
+  - Observed the "Recommended by Gemini AI" status.
+  - Verified that event recommendations were displayed.
+- Result: The application reported successful Gemini AI recommendations.
+- Went wrong: No errors were observed during this browser verification.
+- Changed by hand: Local environment configuration.
+- Security: The Gemini API key is stored in .env and must not be committed to Git.

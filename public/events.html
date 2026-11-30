@@ -3,82 +3,315 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Upcoming Events - EventHub</title>
+  <title>Events - EventHub</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <div class="container">
+  <main class="container">
     <header>
-      <h1>Upcoming Events</h1>
       <div>
-        <span id="user-greeting" style="margin-right: 1rem;"></span>
-        <button id="logout-btn" class="logout-btn">Sign Out</button>
+        <h1>EventHub</h1>
+        <p id="user-info">Loading user...</p>
       </div>
+      <button id="logout-btn" class="logout-btn">
+        Sign Out
+      </button>
     </header>
-    <div id="events-container">
+
+   <nav class="navigation">
+  <a href="/events" class="nav-link active">
+    Upcoming Events
+  </a>
+
+  <a href="/my-registrations" class="nav-link">
+    My Registrations
+  </a>
+
+  <a
+    href="/organizer/events"
+    class="nav-link"
+    id="organizer-link"
+    hidden
+  >
+    Manage Events
+  </a>
+</nav>
+    <section class="google-account-panel">
+  <h3>Google Account</h3>
+
+  <p id="google-account-status" role="status">
+    Checking Google account status...
+  </p>
+
+  <button
+    type="button"
+    id="google-link-btn"
+    class="google-btn"
+    hidden
+  >
+    <span class="google-symbol">G</span>
+    Link Google Account
+  </button>
+</section>
+    <h2>Upcoming Events</h2>
+
+    <div id="message" role="status" aria-live="polite"></div>
+
+    <section id="events-container">
       <p>Loading events...</p>
-    </div>
-  </div>
+    </section>
+  </main>
+
   <script>
-    async function loadUserData() {
-      try {
-        const res = await fetch('/api/me');
-        if (res.ok) {
-          const data = await res.json();
-          document.getElementById('user-greeting').textContent = `Hello, ${data.user.name}`;
-        }
-      } catch (err) {
-        console.error('Failed to load user info', err);
-      }
+    const container = document.getElementById('events-container');
+    const message = document.getElementById('message');
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>'"]/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      })[char]);
     }
 
+    async function request(url, options = {}) {
+      const response = await fetch(url, options);
+
+      if (response.status === 401) {
+        window.location.href = '/login';
+        throw new Error('Authentication required');
+      }
+
+      const data = response.status === 204
+        ? null
+        : await response.json();
+
+      if (!response.ok) {
+        throw new Error(data?.error || 'Request failed');
+      }
+
+      return data;
+    }
+
+    function showMessage(text, success = false) {
+      message.textContent = text;
+      message.className = success
+        ? 'success-message'
+        : 'error-message';
+    }
+
+    async function loadUserData() {
+  try {
+    const { user } = await request('/api/me');
+
+    document.getElementById('user-info').textContent =
+      `Welcome, ${user.name}`;
+
+    document.getElementById('organizer-link').hidden =
+      user.role !== 'admin';
+
+  } catch (error) {
+    showMessage(error.message);
+  }
+}
     async function loadEvents() {
-      const container = document.getElementById('events-container');
+      container.textContent = 'Loading events...';
+
       try {
-        const res = await fetch('/api/events');
-        if (res.status === 401) {
-          window.location.href = '/login';
+        const [eventData, registrationData] = await Promise.all([
+          request('/api/events'),
+          request('/api/my-registrations')
+        ]);
+
+        const registeredIds = new Set(
+          registrationData.registrations.map(item => item.event_id)
+        );
+
+        if (!eventData.events.length) {
+          container.textContent = 'No upcoming events found.';
           return;
         }
-        const data = await res.json();
-        if (data.events && data.events.length > 0) {
-          container.innerHTML = data.events.map(event => `
-            <div class="event-card">
+
+        container.innerHTML = eventData.events.map(event => {
+          const registered = registeredIds.has(event.id);
+
+          return `
+            <article class="event-card">
               <h3>${escapeHtml(event.title)}</h3>
+
               <div class="event-meta">
-                📅 ${escapeHtml(event.event_date)} at ${escapeHtml(event.event_time)} | 📍 ${escapeHtml(event.location)} | 👥 Capacity: ${event.max_capacity}
+                Date: ${escapeHtml(event.event_date)}
+                at ${escapeHtml(event.event_time)}
               </div>
+
+              <div class="event-meta">
+                Location: ${escapeHtml(event.location)}
+              </div>
+
+              <div class="event-meta">
+                Capacity: ${escapeHtml(event.max_capacity)}
+              </div>
+
               <p>${escapeHtml(event.description)}</p>
-            </div>
-          `).join('');
-        } else {
-          container.innerHTML = '<p>No upcoming events found.</p>';
-        }
-      } catch (err) {
-        container.innerHTML = '<p class="error-message">Failed to load events.</p>';
+
+              <button
+                data-event-id="${escapeHtml(event.id)}"
+                ${registered ? 'disabled' : ''}
+              >
+                ${registered ? 'Already Registered' : 'Register'}
+              </button>
+            </article>
+          `;
+        }).join('');
+      } catch (error) {
+        container.textContent = 'Failed to load events.';
+        showMessage(error.message);
       }
     }
 
-    function escapeHtml(str) {
-      if (!str) return '';
-      return str.replace(/[&<>'"]/g, 
-        tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
-      );
-    }
+    container.addEventListener('click', async event => {
+      const button = event.target.closest('button[data-event-id]');
 
-    document.getElementById('logout-btn').addEventListener('click', async () => {
+      if (!button || button.disabled) {
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'Registering...';
+
       try {
-        const res = await fetch('/api/logout', { method: 'POST' });
-        if (res.ok) {
-          window.location.href = '/login';
-        }
-      } catch (err) {
-        console.error('Logout failed', err);
+        await request(
+          `/api/events/${button.dataset.eventId}/registrations`,
+          { method: 'POST' }
+        );
+
+        showMessage('Registration successful!', true);
+        await loadEvents();
+      } catch (error) {
+        showMessage(error.message);
+        button.disabled = false;
+        button.textContent = 'Register';
       }
     });
 
-    loadUserData();
-    loadEvents();
+    document.getElementById('logout-btn')
+      .addEventListener('click', async () => {
+        try {
+          await request('/api/logout', { method: 'POST' });
+          window.location.href = '/login';
+        } catch (error) {
+          showMessage(error.message);
+        }
+      });
+
+    let googleCsrfToken = null;
+
+const googleStatus = document.getElementById(
+  'google-account-status'
+);
+
+const googleLinkButton = document.getElementById(
+  'google-link-btn'
+);
+
+async function loadGoogleAccountStatus() {
+  googleLinkButton.hidden = true;
+
+  googleStatus.textContent =
+    'Checking Google account status...';
+
+  try {
+    const data = await request(
+      '/api/auth/google/status'
+    );
+
+    googleCsrfToken = data.csrfToken;
+
+    if (data.linked) {
+      googleStatus.textContent =
+        `Google account linked: ${data.email}`;
+
+      return;
+    }
+
+    if (!data.configured) {
+      googleStatus.textContent =
+        'Google authentication is not configured.';
+
+      return;
+    }
+
+    if (!data.canLink) {
+      googleStatus.textContent =
+        'Sign in locally to link a Google account.';
+
+      return;
+    }
+
+    googleStatus.textContent =
+      'No Google account is linked.';
+
+    googleLinkButton.hidden = false;
+  } catch (error) {
+    googleStatus.textContent =
+      'Could not load Google account status.';
+  }
+}
+
+googleLinkButton.addEventListener(
+  'click',
+  async () => {
+    googleLinkButton.disabled = true;
+
+    googleStatus.textContent =
+      'Connecting to Google...';
+
+    try {
+      const data = await request(
+        '/auth/google/link',
+        {
+          method: 'POST',
+
+          headers: {
+            'X-CSRF-Token': googleCsrfToken,
+          },
+        }
+      );
+
+      window.location.assign(
+        data.authorizationUrl
+      );
+    } catch (error) {
+      googleStatus.textContent =
+        error.message;
+
+      googleLinkButton.disabled = false;
+    }
+  }
+);
+
+const queryParams = new URLSearchParams(
+  window.location.search
+);
+
+if (queryParams.get('google') === 'linked') {
+  showMessage(
+    'Google account linked successfully!',
+    true
+  );
+
+  window.history.replaceState(
+    {},
+    '',
+    '/events'
+  );
+}
+
+loadUserData();
+loadEvents();
+loadGoogleAccountStatus();
   </script>
 </body>
 </html>

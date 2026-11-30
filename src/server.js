@@ -5,11 +5,17 @@ const path = require('path');
 const authRoutes = require('./routes/auth');
 const eventRoutes = require('./routes/events');
 const organizerRoutes = require('./routes/organizer');
+const googleOAuthRoutes = require('./routes/googleOAuth');
+const recommendationRoutes = require(
+  './routes/recommendations'
+);
 const { migrateDatabase } = require('./data/migrate');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const HOST = '0.0.0.0';
+
+const clubRoutes = require('./routes/clubs');
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -18,15 +24,28 @@ app.use(
     secret: process.env.SESSION_SECRET || 'eventhub-super-secret-key',
     resave: false,
     saveUninitialized: false,
-    cookie: { secure: false, httpOnly: true, maxAge: 24 * 60 * 60 * 1000 },
+    cookie: {
+    secure: false,
+    httpOnly: true,
+    sameSite: 'lax',
+    maxAge: 24 * 60 * 60 * 1000,
+},
   })
 );
 
-app.use(express.static(path.join(__dirname, '..', 'public')));
+app.use(
+  '/css',
+  express.static(
+    path.join(__dirname, '..', 'public', 'css')
+  )
+);
 
 app.use(authRoutes);
 app.use(eventRoutes);
 app.use(organizerRoutes);
+app.use(googleOAuthRoutes);
+app.use(recommendationRoutes);
+app.use(clubRoutes);
 
 app.get('/login', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'public', 'login.html'));

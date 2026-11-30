@@ -42,6 +42,7 @@ Model          Reqs Input   Cache  Output  │
 │                     83     49               │
 ╰─────────────────────────────────────────────╯
 
+
  Model            Reqs   Input    Cache   Output  │
 │                          Tokens   Reads   Tokens  │
 │  ───────────────────────────────────────────────  │
@@ -68,3 +69,52 @@ Model          Reqs Input    Cache Output   │
 │  gemini-3-flash…  16      0       0      0   │
 │    ↳ utility_to…  16      0       0      0   │
 ╰──────────────────────────────────────────────╯
+
+ Model            Reqs   Input    Cache   Output  │
+│                          Tokens   Reads   Tokens  │
+│  ───────────────────────────────────────────────  │
+│  gemini-3.5-flas…    6  192,815 132,596    1,924  │
+│    ↳ main            5  192,275 132,596    1,920  │
+│    ↳ utility_sum…    1      540       0        4  │
+╰───────────────────────────────────────────────────╯
+| 2026-11-30 | Gemini CLI | 192815 | 1924 | — | $0.022876 |
+
+Final review session:
+- Requests: 6
+- Cache reads: 132596
+- Successful tool calls: 8/8
+- Actual free-tier charge: $0, if applicable.
+- List-price reference: https://ai.google.dev/gemini-api/docs/pricing
+
+| 2026-11-30 | Gemini CLI | 1299283 | 14468 | — | $0.097468 |
+| 2026-11-30 | Gemini CLI | 526237 | 5049 | — | $0.039576 |
+| 2026-11-30 | Gemini CLI | 415722 | 780 | — | $0.031383 |
+| 2026-11-30 | Gemini CLI | 200385 | 454 | — | $0.018771 |
+| 2026-11-30 | Gemini CLI | 192815 | 1924 | — | $0.023006 |
+
+Total estimated list-price cost: $0.210203
+
+## Exercise 3 – Usage summary
+
+- Gemini CLI sessions: 5
+- Primary model requests: 94
+- Additional utility model requests: 16
+- Total requests: 110
+- Total input tokens: 2,634,442
+- Total cache reads: 2,190,619
+- Total output tokens: 22,675
+
+The recorded token counts were obtained from the Gemini CLI `/stats` command.
+
+The list-price cost represents the estimated cost at the provider's published API prices, independently of any free-tier allowance.
+
+Pricing reference: https://ai.google.dev/gemini-api/docs/pricing
+
+## Final review session
+
+- Requests: 6
+- Input tokens: 192,815
+- Cache reads: 132,596
+- Output tokens: 1,924
+- Successful tool calls: 8/8
+- Automated tests: 210 passed, 0 failed.

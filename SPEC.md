@@ -154,10 +154,10 @@ Potential layering violation to check: route handlers must not execute SQL queri
 | AC-9 | test/organizer.test.js | PASS |
 | AC-10 | test/organizer.test.js | PASS |
 | AC-11 | test/organizer.test.js | PASS |
-| AC-12 | Not implemented yet | PENDING |
-| AC-13 | Not implemented yet | PENDING |
-| AC-14 | Not implemented yet | PENDING |
-| AC-15 | Not implemented yet | PENDING |
+| AC-12 | test/google_oauth.test.js |
+| AC-13 | test/recommendations.test.js, test/recommendations_api.test.js |
+| AC-14 | test/recommendations.test.js, test/recommendations_api.test.js |
+| AC-15 | test/mcp.test.js |
 | AC-16 | test/slice1.test.js | PASS |
 | AC-17 | test/slice1.test.js | PASS |
 | AC-18 | test/slice1.test.js | PASS |

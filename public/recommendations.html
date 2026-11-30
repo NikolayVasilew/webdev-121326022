@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+  <title>AI Recommendations | EventHub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <h1>EventHub</h1>
+
+      <div id="user-info"></div>
+
+      <button id="logout-btn" type="button">
+        Sign Out
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="navigation">
+      <a href="/events">Events</a>
+
+      <a href="/my-registrations">
+        My Registrations
+      </a>
+
+      <a href="/recommendations" class="active">
+        Recommendations
+      </a>
+
+      <a
+        href="/organizer/events"
+        id="organizer-link"
+        hidden
+      >
+        Organizer Dashboard
+      </a>
+    </nav>
+
+    <section class="recommendation-panel">
+      <h2>AI Recommendations</h2>
+
+      <p>
+        Discover upcoming events with available
+        places, selected with the help of AI.
+      </p>
+
+      <button id="refresh-btn" type="button">
+        Refresh Recommendations
+      </button>
+
+      <div
+        id="recommendation-source"
+        class="recommendation-source"
+        aria-live="polite"
+      ></div>
+    </section>
+
+    <div
+      id="message"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <section
+      id="recommendations-container"
+      aria-live="polite"
+    >
+      <p>Loading recommendations...</p>
+    </section>
+  </main>
+
+  <script>
+    const container = document.getElementById(
+      'recommendations-container'
+    );
+
+    const source = document.getElementById(
+      'recommendation-source'
+    );
+
+    const message = document.getElementById(
+      'message'
+    );
+
+    const refreshButton = document.getElementById(
+      'refresh-btn'
+    );
+
+    let busy = false;
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    async function request(url, options = {}) {
+      const response = await fetch(url, options);
+
+      if (response.status === 401) {
+        window.location.href = '/login';
+
+        throw new Error(
+          'Authentication required'
+        );
+      }
+
+      if (response.status === 204) {
+        return null;
+      }
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error || 'Request failed'
+        );
+      }
+
+      return data;
+    }
+
+    function showMessage(text, type = 'success') {
+      message.textContent = text;
+      message.className = type;
+    }
+
+    function setBusy(value) {
+      busy = value;
+      refreshButton.disabled = value;
+
+      container
+        .querySelectorAll('button')
+        .forEach(button => {
+          button.disabled = value;
+        });
+    }
+
+    async function loadUserData() {
+      const user = await request('/api/me');
+
+      document.getElementById(
+        'user-info'
+      ).textContent = user.name;
+
+      document.getElementById(
+        'organizer-link'
+      ).hidden = user.role !== 'admin';
+    }
+
+    function renderRecommendations(events) {
+      if (events.length === 0) {
+        container.innerHTML = `
+          <p class="empty-state">
+            No eligible events are available
+            at the moment.
+          </p>
+        `;
+
+        return;
+      }
+
+      container.innerHTML = events.map(event => `
+        <article class="event-card">
+          <h3>${escapeHtml(event.title)}</h3>
+
+          <p>
+            <strong>Date:</strong>
+            ${escapeHtml(event.event_date)}
+          </p>
+
+          <p>
+            <strong>Time:</strong>
+            ${escapeHtml(event.event_time)}
+          </p>
+
+          <p>
+            <strong>Location:</strong>
+            ${escapeHtml(event.location)}
+          </p>
+
+          <p>
+            <strong>Description:</strong>
+            ${escapeHtml(event.description)}
+          </p>
+
+          <p class="available-places">
+            ${escapeHtml(event.availablePlaces)}
+            available places
+          </p>
+
+          <button
+            type="button"
+            data-event-id="${escapeHtml(event.id)}"
+          >
+            Register
+          </button>
+        </article>
+      `).join('');
+    }
+
+    async function loadRecommendations() {
+      setBusy(true);
+
+      container.innerHTML =
+        '<p>Loading recommendations...</p>';
+
+      source.textContent = '';
+
+      try {
+        const result = await request(
+          '/api/recommendations'
+        );
+
+        if (result.source === 'gemini') {
+          source.textContent =
+            'Recommended by Gemini AI';
+
+          source.className =
+            'recommendation-source ai-source';
+        } else {
+          source.textContent =
+            'Standard recommendations — fallback mode';
+
+          source.className =
+            'recommendation-source fallback-source';
+        }
+
+        renderRecommendations(
+          result.recommendations
+        );
+      } catch (error) {
+        container.textContent =
+          'Could not load recommendations.';
+
+        showMessage(error.message, 'error');
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    refreshButton.addEventListener(
+      'click',
+      async () => {
+        if (busy) return;
+
+        message.textContent = '';
+
+        await loadRecommendations();
+      }
+    );
+
+    container.addEventListener(
+      'click',
+      async event => {
+        const button = event.target.closest(
+          '[data-event-id]'
+        );
+
+        if (!button || busy) return;
+
+        const eventId = button.dataset.eventId;
+
+        setBusy(true);
+
+        try {
+          await request(
+            `/api/events/${eventId}/registrations`,
+            {
+              method: 'POST'
+            }
+          );
+
+          showMessage(
+            'Registration completed successfully.'
+          );
+
+          await loadRecommendations();
+        } catch (error) {
+          showMessage(error.message, 'error');
+        } finally {
+          setBusy(false);
+        }
+      }
+    );
+
+    document.getElementById(
+      'logout-btn'
+    ).addEventListener('click', async () => {
+      try {
+        await request('/api/logout', {
+          method: 'POST'
+        });
+
+        window.location.href = '/login';
+      } catch (error) {
+        showMessage(error.message, 'error');
+      }
+    });
+
+    async function initialize() {
+      try {
+        await loadUserData();
+        await loadRecommendations();
+      } catch (error) {
+        showMessage(error.message, 'error');
+      }
+    }
+
+    initialize();
+  </script>
+</body>
+</html>

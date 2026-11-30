@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Events - EventHub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <h1>EventHub</h1>
+        <p id="user-info">Loading user...</p>
+      </div>
+
+      <button id="logout-btn" class="logout-btn">
+        Sign Out
+      </button>
+    </header>
+
+    <nav class="navigation">
+      <a href="/events" class="nav-link">
+        Upcoming Events
+      </a>
+
+      <a href="/my-registrations" class="nav-link">
+        My Registrations
+      </a>
+      <a href="/recommendations">
+  Recommendations
+</a>
+      <a href="/recommendations">
+  Recommendations
+</a>
+
+      <a href="/organizer/events" class="nav-link active">
+        Manage Events
+      </a>
+    </nav>
+
+    <h2>Organizer Dashboard</h2>
+
+    <div id="message" role="status" aria-live="polite"></div>
+
+    <section class="organizer-panel">
+      <h2 id="form-title">Create Event</h2>
+
+      <form id="event-form">
+        <label for="title">Event title</label>
+        <input id="title" name="title" required>
+
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="4"
+          required
+        ></textarea>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="event_date">Date</label>
+            <input
+              type="date"
+              id="event_date"
+              name="event_date"
+              required
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="event_time">Time</label>
+            <input
+              type="time"
+              id="event_time"
+              name="event_time"
+              required
+            >
+          </div>
+        </div>
+
+        <label for="location">Location</label>
+        <input id="location" name="location" required>
+
+        <label for="max_capacity">Maximum capacity</label>
+        <input
+          type="number"
+          id="max_capacity"
+          name="max_capacity"
+          min="1"
+          step="1"
+          required
+        >
+
+        <label for="published">Publication status</label>
+
+        <select id="published" name="published">
+          <option value="1">Published</option>
+          <option value="0">Draft</option>
+        </select>
+
+        <div class="button-group">
+          <button type="submit" id="submit-btn">
+            Create Event
+          </button>
+
+          <button
+            type="button"
+            id="reset-btn"
+            class="secondary-btn"
+          >
+            Reset Form
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <h2>My Events</h2>
+
+    <section id="events-container">
+      <p>Loading events...</p>
+    </section>
+  </main>
+
+  <script>
+    const endpoint = '/api/organizer/events';
+
+    const form = document.getElementById('event-form');
+    const container = document.getElementById('events-container');
+    const message = document.getElementById('message');
+    const submitButton = document.getElementById('submit-btn');
+
+    let events = [];
+    let editingId = null;
+    let busy = false;
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>'"]/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      })[char]);
+    }
+
+    async function request(url, options = {}) {
+      const response = await fetch(url, options);
+
+      if (response.status === 401) {
+        window.location.href = '/login';
+        throw new Error('Authentication required');
+      }
+
+      const data = response.status === 204
+        ? null
+        : await response.json();
+
+      if (!response.ok) {
+        throw new Error(data?.error || 'Request failed');
+      }
+
+      return data;
+    }
+
+    function showMessage(text, success = false) {
+      message.textContent = text;
+
+      message.className = success
+        ? 'success-message'
+        : 'error-message';
+    }
+
+    function setBusy(value) {
+      busy = value;
+
+      form.querySelectorAll('input, textarea, select, button')
+        .forEach(element => {
+          element.disabled = value;
+        });
+
+      container.querySelectorAll('button')
+        .forEach(button => {
+          button.disabled =
+            value || button.dataset.locked === 'true';
+        });
+    }
+
+    function resetForm() {
+      editingId = null;
+      form.reset();
+
+      document.getElementById('form-title').textContent =
+        'Create Event';
+
+      submitButton.textContent = 'Create Event';
+    }
+
+    function getEventData() {
+      return {
+        title: form.elements.title.value.trim(),
+        description: form.elements.description.value.trim(),
+        event_date: form.elements.event_date.value,
+        event_time: form.elements.event_time.value,
+        location: form.elements.location.value.trim(),
+        max_capacity: Number(form.elements.max_capacity.value),
+        published: Number(form.elements.published.value)
+      };
+    }
+
+    function getStatus(event) {
+      if (event.cancelled === 1) {
+        return {
+          text: 'Cancelled',
+          className: 'status-cancelled'
+        };
+      }
+
+      if (event.published === 1) {
+        return {
+          text: 'Published',
+          className: 'status-published'
+        };
+      }
+
+      return {
+        text: 'Draft',
+        className: 'status-draft'
+      };
+    }
+
+    async function loadUserData() {
+      const { user } = await request('/api/me');
+
+      if (user.role !== 'admin') {
+        window.location.href = '/events';
+        return false;
+      }
+
+      document.getElementById('user-info').textContent =
+        `Welcome, ${user.name}`;
+
+      return true;
+    }
+
+    async function loadEvents() {
+      container.textContent = 'Loading events...';
+
+      try {
+        const data = await request(endpoint);
+        events = data.events;
+
+        if (!events.length) {
+          container.textContent =
+            'You have not created any events yet.';
+          return;
+        }
+
+        container.innerHTML = events.map(event => {
+          const status = getStatus(event);
+          const cancelled = event.cancelled === 1;
+
+          return `
+            <article class="event-card">
+              <div class="event-heading">
+                <h3>${escapeHtml(event.title)}</h3>
+
+                <span class="event-status ${status.className}">
+                  ${status.text}
+                </span>
+              </div>
+
+              <div class="event-meta">
+                Date: ${escapeHtml(event.event_date)}
+                at ${escapeHtml(event.event_time)}
+              </div>
+
+              <div class="event-meta">
+                Location: ${escapeHtml(event.location)}
+              </div>
+
+              <div class="event-meta">
+                Capacity: ${escapeHtml(event.max_capacity)}
+              </div>
+
+              <p>${escapeHtml(event.description)}</p>
+
+              <div class="button-group">
+                <button
+                  data-action="edit"
+                  data-id="${escapeHtml(event.id)}"
+                  data-locked="${cancelled}"
+                  ${cancelled ? 'disabled' : ''}
+                >
+                  Edit Event
+                </button>
+
+                <button
+                  class="danger-btn"
+                  data-action="cancel"
+                  data-id="${escapeHtml(event.id)}"
+                  data-locked="${cancelled}"
+                  ${cancelled ? 'disabled' : ''}
+                >
+                  ${cancelled ? 'Cancelled' : 'Cancel Event'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        setBusy(busy);
+
+      } catch (error) {
+        events = [];
+        container.textContent = 'Failed to load events.';
+        showMessage(error.message);
+      }
+    }
+
+    function editEvent(id) {
+      const event = events.find(item => item.id === id);
+
+      if (!event || event.cancelled === 1) {
+        return;
+      }
+
+      editingId = id;
+
+      form.elements.title.value = event.title;
+      form.elements.description.value = event.description;
+      form.elements.event_date.value = event.event_date;
+      form.elements.event_time.value = event.event_time;
+      form.elements.location.value = event.location;
+      form.elements.max_capacity.value = event.max_capacity;
+      form.elements.published.value = String(event.published);
+
+      document.getElementById('form-title').textContent =
+        'Edit Event';
+
+      submitButton.textContent = 'Save Changes';
+
+      form.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+
+      form.elements.title.focus();
+    }
+
+    async function cancelEvent(id) {
+      if (!window.confirm('Are you sure you want to cancel this event?')) {
+        return;
+      }
+
+      setBusy(true);
+
+      try {
+        await request(`${endpoint}/${id}`, {
+          method: 'DELETE'
+        });
+
+        if (editingId === id) {
+          resetForm();
+        }
+
+        showMessage('Event cancelled successfully.', true);
+
+        await loadEvents();
+
+      } catch (error) {
+        showMessage(error.message);
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      if (busy) {
+        return;
+      }
+
+      const data = getEventData();
+      const isEditing = editingId !== null;
+
+      const url = isEditing
+        ? `${endpoint}/${editingId}`
+        : endpoint;
+
+      setBusy(true);
+      submitButton.textContent = 'Saving...';
+
+      try {
+        await request(url, {
+          method: isEditing ? 'PUT' : 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(data)
+        });
+
+        showMessage(
+          isEditing
+            ? 'Event updated successfully.'
+            : 'Event created successfully.',
+          true
+        );
+
+        resetForm();
+        await loadEvents();
+
+      } catch (error) {
+        showMessage(error.message);
+
+      } finally {
+        setBusy(false);
+
+        submitButton.textContent = editingId !== null
+          ? 'Save Changes'
+          : 'Create Event';
+      }
+    });
+
+    container.addEventListener('click', async event => {
+      const button = event.target.closest('button[data-action]');
+
+      if (!button || button.disabled || busy) {
+        return;
+      }
+
+      const id = Number(button.dataset.id);
+
+      if (button.dataset.action === 'edit') {
+        editEvent(id);
+      }
+
+      if (button.dataset.action === 'cancel') {
+        await cancelEvent(id);
+      }
+    });
+
+    document.getElementById('reset-btn')
+      .addEventListener('click', resetForm);
+
+    document.getElementById('logout-btn')
+      .addEventListener('click', async () => {
+        try {
+          await request('/api/logout', {
+            method: 'POST'
+          });
+
+          window.location.href = '/login';
+
+        } catch (error) {
+          showMessage(error.message);
+        }
+      });
+
+    async function initialize() {
+      setBusy(true);
+
+      try {
+        const authorized = await loadUserData();
+
+        if (authorized) {
+          await loadEvents();
+        }
+      } catch (error) {
+        container.textContent = 'Unable to load dashboard.';
+        showMessage(error.message);
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    initialize();
+  </script>
+</body>
+</html>
