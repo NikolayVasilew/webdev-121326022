@@ -36,7 +36,23 @@
     Manage Events
   </a>
 </nav>
+    <section class="google-account-panel">
+  <h3>Google Account</h3>
 
+  <p id="google-account-status" role="status">
+    Checking Google account status...
+  </p>
+
+  <button
+    type="button"
+    id="google-link-btn"
+    class="google-btn"
+    hidden
+  >
+    <span class="google-symbol">G</span>
+    Link Google Account
+  </button>
+</section>
     <h2>Upcoming Events</h2>
 
     <div id="message" role="status" aria-live="polite"></div>
@@ -190,8 +206,112 @@
         }
       });
 
-    loadUserData();
-    loadEvents();
+    let googleCsrfToken = null;
+
+const googleStatus = document.getElementById(
+  'google-account-status'
+);
+
+const googleLinkButton = document.getElementById(
+  'google-link-btn'
+);
+
+async function loadGoogleAccountStatus() {
+  googleLinkButton.hidden = true;
+
+  googleStatus.textContent =
+    'Checking Google account status...';
+
+  try {
+    const data = await request(
+      '/api/auth/google/status'
+    );
+
+    googleCsrfToken = data.csrfToken;
+
+    if (data.linked) {
+      googleStatus.textContent =
+        `Google account linked: ${data.email}`;
+
+      return;
+    }
+
+    if (!data.configured) {
+      googleStatus.textContent =
+        'Google authentication is not configured.';
+
+      return;
+    }
+
+    if (!data.canLink) {
+      googleStatus.textContent =
+        'Sign in locally to link a Google account.';
+
+      return;
+    }
+
+    googleStatus.textContent =
+      'No Google account is linked.';
+
+    googleLinkButton.hidden = false;
+  } catch (error) {
+    googleStatus.textContent =
+      'Could not load Google account status.';
+  }
+}
+
+googleLinkButton.addEventListener(
+  'click',
+  async () => {
+    googleLinkButton.disabled = true;
+
+    googleStatus.textContent =
+      'Connecting to Google...';
+
+    try {
+      const data = await request(
+        '/auth/google/link',
+        {
+          method: 'POST',
+
+          headers: {
+            'X-CSRF-Token': googleCsrfToken,
+          },
+        }
+      );
+
+      window.location.assign(
+        data.authorizationUrl
+      );
+    } catch (error) {
+      googleStatus.textContent =
+        error.message;
+
+      googleLinkButton.disabled = false;
+    }
+  }
+);
+
+const queryParams = new URLSearchParams(
+  window.location.search
+);
+
+if (queryParams.get('google') === 'linked') {
+  showMessage(
+    'Google account linked successfully!',
+    true
+  );
+
+  window.history.replaceState(
+    {},
+    '',
+    '/events'
+  );
+}
+
+loadUserData();
+loadEvents();
+loadGoogleAccountStatus();
   </script>
 </body>
 </html>

@@ -148,7 +148,7 @@ test('repeated migration execution is safe and idempotent', () => {
   });
 
   const migrations = db.prepare('SELECT * FROM schema_migrations').all();
-  assert.equal(migrations.length, 4);
+  assert.equal(migrations.length, 5);
   assert.ok(migrations.some(m => m.name === '002_create_registrations.sql'));
   assert.ok(migrations.some(m => m.name === '003_add_event_cancelled.sql'));
 

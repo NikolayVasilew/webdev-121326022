@@ -8,7 +8,7 @@
 </head>
 <body>
   <div class="container" style="max-width: 400px;">
-    <h1>Sign In</h1>
+    <h1 class="login-title">Sign In</h1>
     <form id="login-form">
       <div>
         <label for="email">Email</label>
@@ -21,6 +21,19 @@
       <button type="submit">Sign In</button>
       <div id="error-container" class="error-message"></div>
     </form>
+    <div class="oauth-divider">
+  <span>OR</span>
+</div>
+
+<a href="/auth/google" class="google-btn">
+  <span class="google-symbol">G</span>
+  Sign in with Google
+</a>
+
+<p class="oauth-hint">
+  Link your Google account after signing in
+  with your email and password.
+</p>
   </div>
   <script>
     document.getElementById('login-form').addEventListener('submit', async (e) => {
