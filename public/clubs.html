@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Clubs - EventHub</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <div>
+        <h1>EventHub</h1>
+        <p id="user-info">Loading user...</p>
+      </div>
+
+      <button id="logout-btn" class="logout-btn">
+        Sign Out
+      </button>
+    </header>
+
+    <nav class="navigation">
+  <a href="/events" class="nav-link">Upcoming Events</a>
+  <a href="/my-registrations" class="nav-link">My Registrations</a>
+  <a href="/clubs" class="nav-link active" aria-current="page">Clubs</a>
+  <a href="/recommendations" class="nav-link">Recommendations</a>
+  <a href="/organizer/events" class="nav-link" id="organizer-link" hidden>Manage Events</a>
+</nav>
+
+    <h2>Student Clubs</h2>
+
+    <p>Explore active student clubs.</p>
+
+    <div id="message"
+         role="status"
+         aria-live="polite">
+    </div>
+
+    <section id="clubs-container"
+             aria-live="polite"
+             aria-busy="true">
+      <p>Loading clubs...</p>
+    </section>
+
+    <button id="retry-btn" type="button" hidden>
+      Retry
+    </button>
+
+  </main>
+
+  <script>
+    const container =
+      document.getElementById('clubs-container');
+
+    const message =
+      document.getElementById('message');
+
+    const retryButton =
+      document.getElementById('retry-btn');
+
+    async function request(url, options = {}) {
+      const response = await fetch(url, {
+        cache: 'no-store',
+        ...options
+      });
+
+      if (response.status === 401) {
+        window.location.href = '/login';
+
+        throw new Error('Authentication required');
+      }
+
+      if (!response.ok) {
+        throw new Error('Request failed');
+      }
+
+      return response.json();
+    }
+
+    async function loadUserData() {
+      try {
+        const { user } = await request('/api/me');
+
+        document.getElementById('user-info')
+          .textContent = `Welcome, ${user.name}`;
+
+        document.getElementById('organizer-link')
+          .hidden = user.role !== 'admin';
+
+      } catch {
+        message.textContent =
+          'Could not load user information.';
+      }
+    }
+
+    function createClubCard(club) {
+      const article = document.createElement('article');
+
+      article.className = 'event-card';
+
+      const title = document.createElement('h3');
+      title.textContent = club.name;
+
+      const category = document.createElement('div');
+      category.className = 'event-meta';
+      category.textContent =
+        `Category: ${club.category}`;
+
+      const description = document.createElement('p');
+      description.textContent = club.description;
+
+      article.append(title, category, description);
+
+      return article;
+    }
+
+    async function loadClubs() {
+      retryButton.hidden = true;
+
+      container.setAttribute('aria-busy', 'true');
+      container.textContent = 'Loading clubs...';
+
+      try {
+        const data = await request('/api/clubs');
+
+        if (!Array.isArray(data.clubs)) {
+          throw new Error('Invalid server response');
+        }
+
+        if (data.clubs.length === 0) {
+          container.textContent =
+            'No active student clubs found.';
+
+          return;
+        }
+
+        container.replaceChildren(
+          ...data.clubs.map(createClubCard)
+        );
+
+      } catch {
+        container.textContent =
+          'Failed to load clubs. Please try again.';
+
+        retryButton.hidden = false;
+
+      } finally {
+        container.setAttribute('aria-busy', 'false');
+      }
+    }
+
+    retryButton.addEventListener('click', loadClubs);
+
+    document.getElementById('logout-btn')
+      .addEventListener('click', async () => {
+        try {
+          await request('/api/logout', {
+            method: 'POST'
+          });
+
+          window.location.href = '/login';
+
+        } catch {
+          message.textContent =
+            'Could not sign out. Please try again.';
+        }
+      });
+
+    loadUserData();
+    loadClubs();
+  </script>
+</body>
+</html>
