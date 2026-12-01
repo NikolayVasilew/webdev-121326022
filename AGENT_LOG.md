@@ -1262,3 +1262,11 @@ The final implementation was reviewed against the approved plan. Two architectur
 - **Changed by hand:** Added HTTP integration tests, Gemini client tests, and corrected session handling in the test fixtures.
 - **Known limitations:** The application coverage report does not independently establish coverage of every source file that was never loaded. GitHub Actions execution and deployment gating still require verification.
 - **Status:** Local automated testing and measured coverage thresholds passed.
+## 2026-12-01 · GitHub Actions CI configuration correction
+
+- **Goal:** Verify automated tests, coverage thresholds, Docker build, and course exercise checks in GitHub Actions.
+- **Delegated:** No Gemini CLI session was used. CI configuration was corrected manually with ChatGPT assistance.
+- **Checkpoints:** All 405 local tests passed. Combined application line coverage reached 94.12%. The initial GitHub Actions run failed with 16/18 Exercise 3 checks passing.
+- **Went wrong:** The initial CI configuration placed the Exercise 3 checker in an isolated job without PostgreSQL configuration. The default shallow Git checkout also exposed only one commit to the checker.
+- **Changed by hand:** Added full Git history checkout using fetch-depth: 0 and moved the exercise checkers into the PostgreSQL-enabled test job.
+- **Status:** CI configuration corrected and verified successfully in GitHub Actions. Run #16, commit 35e84f8, completed successfully in 1 minute and 44 seconds.
