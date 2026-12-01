@@ -118,3 +118,21 @@ Pricing reference: https://ai.google.dev/gemini-api/docs/pricing
 - Output tokens: 1,924
 - Successful tool calls: 8/8
 - Automated tests: 210 passed, 0 failed.
+
+│                                                   │
+│  Model            Reqs   Input    Cache   Output  │
+│                          Tokens   Reads   Tokens  │
+│  ───────────────────────────────────────────────  │
+│  gemini-3.5-flas…   21  561,961 424,336    3,641  │
+│    ↳ main           20  561,391 424,336    3,633  │
+│    ↳ utility_sum…    1      570       0        8  │
+╰──────────────────────────────────────────────────
+
+                                                 │
+│  Model            Reqs   Input    Cache   Output  │
+│                          Tokens   Reads   Tokens  │
+│  ───────────────────────────────────────────────  │
+│  gemini-3.5-flas…   14  234,540 182,531      612  │
+│    ↳ main           13  233,704 182,531      604  │
+│    ↳ utility_sum…    1      836       0        8  │
+╰───────────────────────────────────────────────────

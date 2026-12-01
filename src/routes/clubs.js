@@ -1,3 +1,4 @@
+const path = require('node:path');
 const express = require('express');
 
 const clubService = require(
@@ -31,5 +32,17 @@ router.get(
     }
   }
 );
+
+router.get('/clubs', requireAuth, (req, res) => {
+  return res.sendFile(
+    path.join(
+      __dirname,
+      '..',
+      '..',
+      'public',
+      'clubs.html'
+    )
+  );
+});
 
 module.exports = router;

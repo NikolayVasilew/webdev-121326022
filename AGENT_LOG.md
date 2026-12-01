@@ -737,3 +737,536 @@ The final implementation was reviewed against the approved plan. Two architectur
 - Went wrong: No errors were observed during this browser verification.
 - Changed by hand: Local environment configuration.
 - Security: The Gemini API key is stored in .env and must not be committed to Git.
+
+## 2026-11-30 · Exercise 4 – Manual Startup Configuration Validation
+
+- **Goal:** Implement mandatory environment configuration validation before application startup.
+
+- **Delegated:** Environment variable analysis, identification of insecure configuration values, and preparation of an implementation plan using Gemini CLI.
+
+- **Checkpoints:**
+  - Identified an insecure hardcoded SESSION_SECRET fallback.
+  - Created the configuration module in `src/config.js`.
+  - Updated `src/server.js` to validate configuration before database migrations and HTTP server startup.
+  - Updated `.env.example` with documented environment variables and safe placeholders.
+  - Added nine automated configuration tests.
+  - Updated six existing test files with explicit test-only session secrets.
+  - Verified that an empty SESSION_SECRET causes the application to terminate with exit code 1.
+  - Confirmed that all 219 automated tests pass.
+  - Executed `git diff --check` without detecting whitespace errors.
+
+- **Went wrong:**
+  - Initially, the application started successfully even when SESSION_SECRET was empty.
+  - The initial agent implementation plan proposed mandatory validation only in the production environment.
+  - Gemini CLI exceeded the free-tier limit of 250,000 input tokens per minute.
+  - Repeated attempts to complete the implementation using Gemini CLI were unsuccessful.
+  - The remaining implementation was completed manually.
+
+- **Changed by hand:**
+  - Corrected the configuration validation module.
+  - Removed the insecure hardcoded session secret fallback.
+  - Integrated configuration validation into the server startup process.
+  - Updated `.env.example`.
+  - Created automated configuration tests.
+  - Adapted six existing test files.
+  - Executed manual startup checks and automated regression tests.
+
+- **Verification results:**
+  - Total tests: 219.
+  - Passed tests: 219.
+  - Failed tests: 0.
+  - Skipped tests: 0.
+  - Cancelled tests: 0.
+  - Success rate: 100%.
+  - Total test execution time: 35.712 seconds.
+  - Invalid configuration exit code: 1.
+  - Git diff validation: passed.
+
+- **Final verification:**
+  - Empty SESSION_SECRET: rejected with exit code 1.
+  - Whitespace-only SESSION_SECRET: rejected with exit code 1.
+  - Previously hardcoded insecure SESSION_SECRET: rejected with exit code 1.
+  - Valid configuration: application started successfully.
+  - Configuration tests: 9/9 passed.
+  - Full regression test suite: 219/219 passed.
+  - Test suite with DOTENV_CONFIG_PATH=/dev/null: 219/219 passed.
+  - Test execution time with DOTENV_CONFIG_PATH=/dev/null: 33.656 seconds.
+  - Exercise 2 validation: 32/32 passed.
+  - Exercise 3 validation: 18/18 passed.
+  - MCP protocol validation: 12/12 passed.
+  - Git diff validation: passed.
+
+- **Known limitations:**
+  - Complete isolation from inherited environment variables and explicitly configured dotenv paths has not been independently verified.
+  - PostgreSQL migration and production-specific configuration validation will be implemented in subsequent steps.
+
+- **Status:** Exercise 4, Step 1 completed. All configuration validation tests and regression checks passed successfully.
+
+## 2026-11-30 · Exercise 4 – Secret Audit and Git History Review
+
+- **Goal:** Verify that sensitive credentials, private configuration files, and local databases are not exposed in the repository or its Git history.
+
+- **Delegated:** No tasks were delegated to Gemini CLI during this step. The audit was performed manually using Git commands.
+
+- **Checkpoints:**
+  - Verified that only `.env.example` is tracked by Git.
+  - Confirmed that `.env` and other private environment files are excluded by `.gitignore`.
+  - Reviewed tracked files for potentially sensitive configuration values.
+  - Searched Git history for environment files and credential-related changes.
+  - Searched for common Google API key, Google OAuth secret, GitHub token, and PostgreSQL connection string patterns.
+  - Checked tracked files and Git history for private cryptographic keys.
+  - Checked tracked files and Git history for local SQLite database files.
+  - No matching Google API keys, Google OAuth secrets, GitHub tokens, private keys, or SQLite database files were detected by the performed checks.
+
+- **Went wrong:**
+  - The historical secret-pattern search identified six commits involving potentially sensitive values in `.env.example`.
+  - Further inspection identified PostgreSQL connection strings in three historical versions of `.env.example`.
+  - These connection strings require confirmation that they contain harmless placeholder credentials.
+
+- **Changed by hand:**
+  - Executed manual Git security audit commands.
+  - Reviewed `.gitignore` rules.
+  - Used redacted command output to avoid exposing potentially sensitive values.
+  - No Git history was rewritten.
+  - No private environment files were modified.
+
+- **Final verification:**
+  - Historical PostgreSQL connection strings were inspected without exposing credentials.
+  - All three inspected historical versions used the placeholder hostname `host`.
+  - No matching Google API keys, Google OAuth secrets, GitHub tokens, or private cryptographic keys were detected.
+  - No private environment files or local SQLite database files were detected in the inspected Git history.
+  - The previously hardcoded insecure SESSION_SECRET fallback was removed during Step 1.
+
+- **Known limitations:**
+  - Pattern-based searches cannot guarantee the absence of every possible secret.
+  - The audit covers the locally available Git history.
+  - The placeholder hostname alone does not prove that the associated credentials are harmless.
+
+- **Status:** Automated and manual secret audit checks completed. Historical PostgreSQL URLs appear to be template placeholders. Final credential classification requires local confirmation.
+
+## 2026-11-30 · Exercise 4 – PostgreSQL Infrastructure
+
+- **Goal:** Introduce PostgreSQL infrastructure and establish a working connection to the Neon database without breaking the existing SQLite application.
+- **Delegated:** No Gemini CLI tasks were executed during this stage. Implementation was performed manually.
+- **Checkpoints:**
+  - Created the `exercise4-postgresql` development branch.
+  - Added PostgreSQL infrastructure in `src/data/postgres`.
+  - Created the initial PostgreSQL schema migration.
+  - Implemented connection pooling and transaction management.
+  - Implemented a transactional migration runner.
+  - Verified successful execution of the PostgreSQL migration command.
+  - Verified that the migration runner recognizes an already applied migration.
+  - Confirmed that all 219 existing automated tests pass.
+- **Went wrong:**
+  - The PostgreSQL driver reported a warning about future SSL mode semantics.
+  - Explicit certificate and hostname verification using `sslmode=verify-full` was identified as the corrective action.
+- **Changed by hand:**
+  - Added the PostgreSQL driver and migration infrastructure.
+  - Added the `db:pg:migrate` command to `package.json`.
+  - Executed migration and regression checks.
+- **Verification results:**
+  - PostgreSQL migration: successful.
+  - Repeated migration execution: successful.
+  - Existing regression tests: 219/219 passed.
+  - Failed tests: 0.
+  - Skipped tests: 0.
+  - Test execution time: 34.182 seconds.
+- **Known limitations:**
+  - The existing application and regression tests still use SQLite.
+  - PostgreSQL repository integration, write operations, concurrency tests, and service migration remain pending.
+  - Existing SQLite records have not been transferred to Neon.
+- **Status:** PostgreSQL infrastructure successfully initialized. Application integration is in progress.
+- **Additional verification:**
+  - Updated the local PostgreSQL connection configuration to use `sslmode=verify-full`.
+  - Repeated the migration command successfully without the previous SSL warning.
+  - Implemented six PostgreSQL repository modules.
+  - Verified JavaScript syntax for all eight PostgreSQL JavaScript modules.
+  - Executed ten PostgreSQL repository read checks successfully.
+  - Repository read checks: 10/10 passed.
+  - PostgreSQL write operations and concurrency guarantees still require dedicated integration tests.
+  - **Service layer verification:**
+  - Implemented asynchronous PostgreSQL versions of Auth Service, Club Service, and Event Service.
+  - Verified JavaScript syntax for all three service modules.
+  - Executed eight PostgreSQL service checks successfully.
+  - Verified missing credentials and unknown user handling.
+  - Verified club, event, and registration listing operations.
+  - Verified missing event and missing registration error handling.
+  - Introduced row-level locking for event registration transactions.
+  - Service checks: 8/8 passed.
+  - PostgreSQL concurrency and successful write operations remain pending dedicated integration tests.
+
+  ## 2026-11-30 · Exercise 4 – PostgreSQL Database Seeding
+
+- **Goal:** Populate the Neon PostgreSQL database and verify application services using real database records.
+- **Delegated:** No Gemini CLI tasks were executed. Implementation and verification were performed manually.
+- **Checkpoints:**
+  - Implemented a transactional PostgreSQL seed script.
+  - Removed insecure default seed passwords from the PostgreSQL implementation.
+  - Configured separate member and organizer credentials.
+  - Verified successful repeated execution of the seed command.
+  - Verified two users, three events, and five student clubs in Neon.
+  - Assigned all three demonstration events to the organizer.
+  - Verified member and organizer authentication.
+  - Verified rejection of invalid passwords.
+  - Verified seeded clubs, events, organizer ownership, available places, and recommendation eligibility.
+  - Reviewed differences between the SQLite and PostgreSQL service implementations.
+- **Went wrong:**
+  - No execution errors were observed during the reported database seeding checks.
+  - Existing SQLite records and Google account links have not been transferred.
+- **Changed by hand:**
+  - Created `src/data/postgres/seed.js`.
+  - Added the `db:pg:seed` npm command.
+  - Configured seed credentials locally.
+  - Executed PostgreSQL database and service verification commands.
+- **Verification results:**
+  - Users: 2.
+  - Events: 3.
+  - Clubs: 5.
+  - Registrations: 0.
+  - OAuth accounts: 0.
+  - Seeded database checks: 8/8 passed.
+  - Total preliminary PostgreSQL functional checks: 33/33 passed.
+- **Known limitations:**
+  - HTTP and MCP integration checks remain pending.
+  - Successful registration writes and concurrent registration behavior require dedicated tests.
+  - Existing automated regression tests still target SQLite.
+- **Status:** PostgreSQL database seeding completed successfully. Application integration is in progress.
+
+## 2026-11-30 · Exercise 4 – PostgreSQL HTTP and MCP Integration
+
+- **Goal:** Integrate the PostgreSQL service layer with the HTTP application and MCP server while preserving the existing SQLite implementation.
+- **Delegated:** No Gemini CLI tasks were executed during this stage. Implementation was performed manually.
+- **Checkpoints:**
+  - Created separate PostgreSQL HTTP route modules.
+  - Created a PostgreSQL HTTP server entry point.
+  - Created an asynchronous PostgreSQL MCP server.
+  - Preserved the existing MCP protocol and lecture tools.
+  - Executed the MCP conformance checker successfully.
+  - Executed the complete existing regression test suite.
+  - Verified the tracked Git diff for whitespace errors.
+- **Went wrong:**
+  - No failures were observed in the reported MCP conformance and regression tests.
+  - HTTP integration results have not yet been confirmed.
+- **Changed by hand:**
+  - Added PostgreSQL HTTP route modules.
+  - Added `src/server.postgres.js`.
+  - Added `mcp-server/server.postgres.js`.
+  - Added PostgreSQL npm commands.
+  - Adapted MCP tool execution to asynchronous database operations.
+- **Verification results:**
+  - MCP conformance checks: 12/12 passed.
+  - Existing regression tests: 219/219 passed.
+  - Failed tests: 0.
+  - Skipped tests: 0.
+  - Test duration: 31.073 seconds.
+  - Exit code: 0.
+  - Git diff check: passed.
+- **Known limitations:**
+  - Existing regression tests still target SQLite.
+  - Authenticated PostgreSQL MCP tool execution requires additional verification.
+  - PostgreSQL HTTP integration requires confirmation.
+  - PostgreSQL write operations and concurrency tests remain pending.
+- **Status:** MCP protocol compatibility and existing application regression checks passed. PostgreSQL integration verification is in progress.
+
+## 2026-11-30 · Exercise 4 – Student Clubs User Interface
+
+- **Goal:** Provide a dedicated graphical interface for active student clubs.
+- **Delegated:** No Gemini CLI tasks were executed. Implementation was performed manually.
+- **Checkpoints:**
+  - Confirmed that the clubs API returned five student clubs.
+  - Identified the missing graphical interface.
+  - Added a dedicated student clubs page.
+  - Added authenticated HTTP routes for the clubs page.
+  - Added navigation links to Clubs and Recommendations.
+  - Implemented loading, content, empty, and error states.
+  - Added retry functionality.
+  - Used safe DOM text rendering to reduce XSS risks.
+- **Went wrong:**
+  - The original application exposed student clubs through the API but did not provide a dedicated graphical interface.
+- **Changed by hand:**
+  - Created `public/clubs.html`.
+  - Updated SQLite and PostgreSQL clubs routes.
+  - Updated navigation links in the existing HTML pages.
+- **Verification:**
+  - Clubs API: five records returned successfully.
+  - Browser verification: pending confirmation.
+  - Regression tests: pending confirmation.
+- **Status:** Student clubs UI implementation prepared. Final browser and regression verification pending.
+
+- **Additional verification:**
+  - Existing regression tests: 219/219 passed.
+  - Failed tests: 0.
+  - Skipped tests: 0.
+  - Exit code: 0.
+  - Test duration: 30.906 seconds.
+- **Went wrong:**
+  - Browser inspection revealed duplicate Recommendations navigation links and inconsistent styling.
+  - Git diff validation detected trailing whitespace in three HTML files.
+- **Corrective actions:**
+  - Prepared a consistent navigation structure for all five authenticated pages.
+  - Prepared removal of duplicate navigation links and trailing whitespace.
+- **Status:** Regression tests passed. Navigation corrections require final browser verification.
+
+- **Additional browser verification:**
+  - Verified the dedicated Student Clubs page.
+  - Confirmed consistent navigation styling on the Clubs page.
+  - Confirmed removal of duplicate Recommendations links on the Clubs page.
+  - Verified active navigation highlighting.
+  - Verified dynamic rendering of club names, categories, and descriptions.
+- **Status:** Clubs content rendering and navigation corrections verified in the browser. Final regression checks and remaining UI states require confirmation.
+
+- **Final navigation regression verification:**
+  - Existing regression tests: 219/219 passed.
+  - Failed tests: 0.
+  - Skipped tests: 0.
+  - Exit code: 0.
+  - Test duration: 30.726 seconds.
+  - Git diff validation passed without whitespace warnings.
+  - Student Clubs content rendering verified in the browser.
+  - Consistent navigation styling verified on the Clubs page.
+- **Status:** Clubs UI and navigation corrections passed the reported regression checks. Preparing an isolated PostgreSQL integration testing environment.
+
+## 2026-11-30 · Isolated PostgreSQL integration testing
+
+- **Goal:** Verify PostgreSQL write operations, authorization, registration rules, and concurrent registration safety.
+- **Delegated:** No Gemini CLI session was used. Implementation was performed manually with ChatGPT assistance.
+- **Checkpoints:**
+  - Docker Engine 29.9.2-2 verified.
+  - PostgreSQL 17 Alpine container started successfully.
+  - Dedicated local test database configured on port 5433.
+  - PostgreSQL readiness check passed.
+  - Initial schema migration completed successfully.
+  - All six database tables verified.
+  - Seed data verified: two users, three events, and five clubs.
+- **Went wrong:** No errors were observed during the reported test database setup.
+- **Changed by hand:**
+  - Prepared a dedicated PostgreSQL integration test suite.
+  - Added test database safety validation.
+  - Prepared tests for organizer operations and registration acceptance criteria.
+  - Prepared repeated concurrent registration checks for AC-30.
+- **Security:** The local test database is isolated from the Neon database. Production credentials are not used by the integration tests.
+- **Status:** Test database setup verified. PostgreSQL integration test execution and final regression results are pending.
+
+- **Verification results:**
+  - PostgreSQL integration tests: 14/14 passed.
+  - Existing regression tests: 219/219 passed.
+  - Total tests passed: 233.
+  - Failed tests: 0.
+  - Skipped tests: 0.
+  - PostgreSQL test duration: 423.433 milliseconds.
+  - Regression test duration: 31.248 seconds.
+  - AC-30 concurrent registration scenario passed all ten iterations.
+  - Event creation, update, cancellation, registration, capacity validation, and authorization checks passed.
+  - Test database cleanup verified: two users, three events, five clubs, and zero registrations.
+  - Git diff validation passed without warnings.
+- **Went wrong:** No failures were observed during the reported integration and regression test runs.
+- **Status:** PostgreSQL service-level integration tests passed. HTTP integration, authenticated MCP tools, OAuth integration, and final PostgreSQL migration remain pending.
+
+## 2026-11-30 · PostgreSQL HTTP integration verification
+
+- **Goal:** Verify PostgreSQL integration through authenticated HTTP endpoints and concurrent registration requests.
+- **Delegated:** No Gemini CLI session was used. HTTP verification was performed manually.
+- **Checkpoints:**
+  - PostgreSQL HTTP server accessed on port 3001.
+  - Five protected API endpoints returned HTTP 401 without authentication.
+  - Student Member authentication returned HTTP 200.
+  - Administrator authentication returned HTTP 200.
+  - Three seeded events returned successfully.
+  - Five seeded student clubs returned successfully.
+  - Member access to the organizer API returned HTTP 403.
+  - Event creation returned HTTP 201.
+  - Created test event ID 25 with a capacity of one.
+  - Session cookies included HttpOnly and SameSite=Lax attributes.
+- **Went wrong:** No HTTP failures were observed in the reported checks.
+- **Security:** HTTP testing was performed against the isolated local PostgreSQL database.
+- **Status:** Initial HTTP integration checks passed. Concurrent HTTP registration, ownership protection, and cancellation verification remain pending.
+
+## 2026-12-01 · PostgreSQL HTTP authorization and persistence verification
+
+- **Goal:** Resume PostgreSQL migration verification and validate registration authorization.
+- **Delegated:** No Gemini CLI session was used. All checks were performed manually.
+- **Checkpoints:**
+  - HTTP server on port 3001 returned HTTP 200 for the login page.
+  - Existing registration ID 18 for event ID 25 remained available after resuming work.
+  - Both test members and the administrator authenticated successfully.
+  - Duplicate registration returned HTTP 409 with ALREADY_REGISTERED.
+  - Attempt to delete another member's registration returned HTTP 403 with FORBIDDEN.
+  - Unauthenticated registration deletion returned HTTP 401.
+  - Direct PostgreSQL inspection confirmed that the original registration remained unchanged.
+- **Went wrong:** Initially opened PostgreSQL port 5433 in the browser, which returned HTTP 502.
+- **Changed by hand:** Accessed the application through the correct HTTP port 3001.
+- **Status:** Persistence of existing test data, duplicate registration protection, and registration ownership checks passed. Cancellation, capacity restoration, and input validation checks remain pending.
+
+- **Additional verification results:**
+  - Owner registration cancellation returned HTTP 204.
+  - PostgreSQL confirmed zero registrations after cancellation.
+  - The second member successfully registered for the released place with HTTP 201.
+  - New registration ID 19 belonged to the second member.
+  - Nonexistent event returned HTTP 404 with EVENT_NOT_FOUND.
+  - Nonexistent registration returned HTTP 404 with REGISTRATION_NOT_FOUND.
+  - Invalid identifier returned HTTP 422 with INVALID_ID.
+  - Unauthorized request body fields returned HTTP 422 with INVALID_BODY.
+  - Organizer event cancellation returned HTTP 200.
+  - Registration for a cancelled event returned HTTP 409 with EVENT_UNAVAILABLE.
+- **Went wrong:** No failures were observed during these HTTP checks.
+- **Status:** PostgreSQL registration, cancellation, capacity restoration, authorization, and input validation checks passed. OAuth, Gemini, and authenticated MCP integration remain pending.
+
+## 2026-12-01 · PostgreSQL OAuth, Gemini fallback and MCP verification
+
+- **Goal:** Verify PostgreSQL integration of Google OAuth, recommendation fallback, and MCP protocol.
+- **Delegated:** No Gemini CLI session was used.
+- **Checkpoints:**
+  - Google OAuth status endpoint returned a valid response.
+  - Google OAuth configuration was detected.
+  - PostgreSQL OAuth table constraints and indexes were inspected.
+  - OAuth repository, service, and route syntax checks passed.
+  - PostgreSQL OAuth implementation was reviewed against the original SQLite repository.
+  - Gemini fallback returned three eligible event recommendations.
+  - MCP protocol verification passed 12/12 checks.
+- **Went wrong:** No failures were observed in the reported checks.
+- **Changed by hand:** Prepared eight PostgreSQL OAuth repository integration tests covering account linking, identity lookup, conflicts, idempotency, nonexistent users, and concurrent linking.
+- **Status:** Initial checks passed. New OAuth integration test execution, real Google authentication, live Gemini requests, and authenticated MCP tool verification remain pending.
+
+- **Additional verification results:**
+  - PostgreSQL OAuth repository tests passed: 8/8.
+  - All PostgreSQL integration tests passed: 22/22.
+  - No failed, skipped, or cancelled tests.
+  - PostgreSQL integration test duration: 583.49 ms.
+  - Database inspection confirmed zero remaining OAuth test records.
+  - PostgreSQL MCP authentication service and server implementation were reviewed.
+  - All four project tools await authentication before accessing application data.
+- **Known limitation:** MCP authentication is process-scoped and intended for trusted local stdio execution.
+- **Status:** PostgreSQL OAuth repository integration passed. Authenticated MCP runtime checks and real external provider verification remain pending.
+
+## 2026-12-01 · PostgreSQL MCP integration and regression verification
+
+- **Goal:** Verify authenticated MCP tools against PostgreSQL and confirm that existing functionality remains operational.
+- **Delegated:** No Gemini CLI session was used. Implementation and verification were performed manually with ChatGPT assistance.
+- **Checkpoints:**
+  - PostgreSQL MCP integration tests passed: 12/12.
+  - PostgreSQL event and registration tests passed: 14/14.
+  - PostgreSQL OAuth repository tests passed: 8/8.
+  - Complete PostgreSQL integration suite passed: 34/34.
+  - Existing regression suite passed: 219/219.
+  - Total successful automated tests: 253.
+  - No failed, skipped, or cancelled tests.
+  - Git diff whitespace validation passed.
+- **Went wrong:** No runtime failures were observed during this verification.
+- **Known limitations:**
+  - Some MCP tests depend on existing database fixture IDs.
+  - MCP authentication is process-scoped and intended for trusted local stdio execution.
+  - Existing regression tests still target the SQLite implementation.
+  - Production Google OAuth and live Gemini requests require separate verification.
+- **Changed by hand:** Added twelve PostgreSQL MCP integration tests.
+- **Status:** PostgreSQL integration checks passed. Production entry-point migration, reproducible test fixtures, and coverage verification remain pending.
+
+## 2026-12-01 · PostgreSQL default runtime configuration
+
+- **Goal:** Make PostgreSQL the default application database.
+- **Delegated:** No Gemini CLI session was used. Changes were implemented manually with ChatGPT assistance.
+- **Checkpoints:**
+  - Default npm start command now launches the PostgreSQL server.
+  - Default migration, seed, and MCP commands now target PostgreSQL.
+  - Missing SESSION_SECRET correctly caused startup failure with exit code 1.
+  - Missing DATABASE_URL correctly caused startup failure with exit code 1.
+  - PostgreSQL migration completed successfully without reapplying the existing schema.
+  - Application started successfully on port 3002.
+  - Git diff whitespace validation passed.
+- **Went wrong:** Initial PostgreSQL service coverage did not meet the required thresholds.
+- **Coverage results:**
+  - Lines: 84.48%.
+  - Branches: 76.00%.
+  - Functions: 95.00%.
+- **Changed by hand:** Updated package.json scripts and .env.example.
+- **Known limitations:** Legacy SQLite implementation remains available for regression testing. PostgreSQL coverage requires additional tests and verification of all service modules.
+- **Status:** Default PostgreSQL startup verified. Final regression and MCP checks remain pending.
+
+## 2026-12-01 · Health endpoint and centralized error handling
+
+- **Goal:** Implement production health monitoring and safe HTTP error responses.
+- **Delegated:** No Gemini CLI session was used. Implementation was performed manually with ChatGPT assistance.
+- **Checkpoints:**
+  - Healthy PostgreSQL connection returns HTTP 200.
+  - Unavailable PostgreSQL connection returns HTTP 503.
+  - Unknown routes return HTTP 404.
+  - Malformed JSON returns HTTP 400.
+  - Unauthenticated requests return HTTP 401.
+  - Business requests are blocked until database initialization succeeds.
+  - The login page remains accessible during database initialization failure.
+  - Database initialization retries every 10 seconds after failure.
+  - Internal error middleware returns a generic HTTP 500 response.
+  - Express identification header is disabled.
+  - Nine automated health and error-handling tests passed.
+  - PostgreSQL integration tests passed: 43/43.
+  - Complete automated test suite passed: 262/262.
+- **Went wrong:** The previous startup implementation terminated the HTTP server when database initialization failed, preventing the health endpoint from returning HTTP 503.
+- **Changed by hand:** Added the health route, centralized error middleware, database readiness checks, initialization retries, and automated tests.
+- **Known limitations:** Some route-specific error handlers still require a logging review. The default session store remains in memory.
+- **Status:** Health endpoint and error-handling verification completed.
+
+## 2026-12-01 · Docker containerization
+
+- **Goal:** Package EventHub into a Docker image suitable for production deployment.
+- **Delegated:** No Gemini CLI session was used. Implementation was performed manually with ChatGPT assistance.
+- **Checkpoints:**
+  - Created a multi-stage Dockerfile based on Node.js 22 Alpine.
+  - Installed production dependencies using npm ci.
+  - Configured the application to run as a non-root user.
+  - Created .dockerignore to exclude secrets, local databases, development files, and test artifacts.
+  - Successfully built the Docker image.
+  - Verified that the environment file was not included in the image.
+  - Verified that PostgreSQL migration files were included.
+  - Started the container using the external Neon PostgreSQL database.
+  - Verified the health endpoint and application functionality.
+  - Git diff validation passed.
+- **Went wrong:** No additional Docker errors were reported during manual verification.
+- **Changed by hand:** Created Dockerfile and .dockerignore.
+- **Known limitations:** Production HTTPS, OAuth callbacks, CI deployment gates, and persistent session handling require further verification.
+- **Status:** Local Docker build and runtime verification completed.
+
+## 2026-12-01 · PostgreSQL service coverage
+
+- **Goal:** Achieve 100% line, branch, and function coverage for all PostgreSQL business services.
+- **Delegated:** No Gemini CLI session was used. Tests were implemented manually with ChatGPT assistance.
+- **Checkpoints:**
+  - Extended event and organizer service tests.
+  - Added authentication, club, and MCP authentication tests.
+  - Added 26 Google OAuth service tests.
+  - Added 15 recommendation service tests.
+  - Used mocked external Google and Gemini responses to avoid external API calls.
+  - All 125 PostgreSQL tests passed.
+  - Zero failed or skipped tests.
+  - Achieved 100% line, branch, and function coverage for all seven PostgreSQL services.
+  - Verified strict coverage thresholds with exit code 0.
+  - Git diff validation passed.
+- **Went wrong:** JavaScript test code was accidentally pasted into the Bash terminal, producing syntax errors and unintended untracked files. The test code was subsequently saved in the correct JavaScript file, and all tests passed.
+- **Changed by hand:** Added and extended PostgreSQL service test files.
+- **Known limitations:** Application-wide coverage and GitHub Actions integration still require verification.
+- **Status:** PostgreSQL service coverage requirements completed.
+
+## 2026-12-01 · HTTP integration tests and application coverage
+
+- **Goal:** Achieve at least 80% application line coverage and verify the PostgreSQL implementation through HTTP integration tests.
+- **Delegated:** No Gemini CLI session was used. Implementation was completed manually with ChatGPT assistance.
+- **Checkpoints:**
+  - Added 54 HTTP integration tests.
+  - Added seven Gemini client tests.
+  - All 186 PostgreSQL tests passed.
+  - All 219 SQLite regression tests passed.
+  - Total: 405 successful tests, zero failures, and zero skipped tests.
+  - PostgreSQL service coverage: 100% lines, branches, and functions.
+  - Application coverage report: 92.75% lines, 93.39% branches, and 94.20% functions.
+  - Gemini client coverage: 100%.
+  - Git diff validation passed.
+- **Went wrong:** Five HTTP error-handling tests initially returned HTTP 401 instead of HTTP 500 because session cookies were captured before the setup hook executed. The tests were corrected to resolve session cookies at execution time.
+- **Changed by hand:** Added HTTP integration tests, Gemini client tests, and corrected session handling in the test fixtures.
+- **Known limitations:** The application coverage report does not independently establish coverage of every source file that was never loaded. GitHub Actions execution and deployment gating still require verification.
+- **Status:** Local automated testing and measured coverage thresholds passed.
+## 2026-12-01 · GitHub Actions CI configuration correction
+
+- **Goal:** Verify automated tests, coverage thresholds, Docker build, and course exercise checks in GitHub Actions.
+- **Delegated:** No Gemini CLI session was used. CI configuration was corrected manually with ChatGPT assistance.
+- **Checkpoints:** All 405 local tests passed. Combined application line coverage reached 94.12%. The initial GitHub Actions run failed with 16/18 Exercise 3 checks passing.
+- **Went wrong:** The initial CI configuration placed the Exercise 3 checker in an isolated job without PostgreSQL configuration. The default shallow Git checkout also exposed only one commit to the checker.
+- **Changed by hand:** Added full Git history checkout using fetch-depth: 0 and moved the exercise checkers into the PostgreSQL-enabled test job.
+- **Status:** CI configuration corrected and verified successfully in GitHub Actions. Run #16, commit 35e84f8, completed successfully in 1 minute and 44 seconds.

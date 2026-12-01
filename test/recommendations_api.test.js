@@ -1,3 +1,4 @@
+process.env.SESSION_SECRET = 'eventhub-test-only-secret';
 const {
   test,
   before,

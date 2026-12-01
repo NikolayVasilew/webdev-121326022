@@ -1,3 +1,4 @@
+process.env.SESSION_SECRET = 'eventhub-test-only-secret';
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
