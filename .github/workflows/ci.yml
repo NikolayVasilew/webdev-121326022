@@ -1,6 +1,7 @@
 # Runs your tests on every push and pull request. Works for Node and Python projects:
 # it runs whichever test setup it finds, and passes with a notice when there is none yet.
 
+
 name: CI
 
 on:
@@ -41,6 +42,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -68,6 +71,12 @@ jobs:
       - name: Docker build
         run: docker build -t eventhub:ci .
 
+      - name: Check Exercise 2
+        run: node checks/ex2.mjs
+
+      - name: Check Exercise 3
+        run: node checks/ex3.mjs
+
   mcp:
     runs-on: ubuntu-latest
 
@@ -85,23 +94,3 @@ jobs:
 
       - name: Check MCP server
         run: node mcp-server/check.mjs -- npm run --silent mcp
-
-  spec:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22.x'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Check Exercise 2
-        run: node checks/ex2.mjs
-
-      - name: Check Exercise 3
-        run: node checks/ex3.mjs
