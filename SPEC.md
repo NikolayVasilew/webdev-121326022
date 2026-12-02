@@ -86,16 +86,43 @@ The interface is responsive and supports desktop and mobile browsers.
 ## Architecture
 <!-- Exercise 3. One request traced through every layer, naming the file for each one,
      plus one place where your own code does not match this layering. -->
-- HTTP entry point: src/server.js starts the Express application.
-- Routing layer: src/routes/events.js handles event listing, details, and registration HTTP requests.
+- HTTP entry point: src/server.postgres.js starts the Express application.
+- Routing layer: src/routes/events.postgres.js handles event listing, details, and registration HTTP requests.
 - Authentication layer: src/middleware/auth.js verifies the user's session and role.
-- Business logic layer: src/services/eventService.js implements event discovery, registration, cancellation, and capacity rules.
-- Data access layer: src/data/eventRepository.js executes parameterized SQLite queries.
-- Database schema: src/data/schema.sql defines users, events, and registrations.
-- Views: src/views/ contains the HTML templates for the event list and event details.
-- Frontend assets: public/css/ and public/js/ contain styles and client-side behavior.
-One request traced through the layers: GET /events → src/routes/events.js → src/services/eventService.js → src/data/eventRepository.js → SQLite → event list view.
+- Business logic layer:  src/services/postgres/eventService.js implements event discovery, registration, cancellation, and capacity rules.
+- Data access layer: src/data/postgres/eventRepository.js executes parameterized PostgreSQL (Neon) queries.
+- Database schema: src/data/postgres/migrations/ defines users, events, registrations, OAuth accounts, and clubs.
+- Views: public/*.html contains the HTML templates for the event list and event details.
+- Frontend assets: public/css/ contains styles, while JavaScript embedded in HTML files implements client-side behavior.
+One request traced through the layers: GET /api/events → src/server.postgres.js → src/routes/events.postgres.js → src/middleware/auth.js → src/services/postgres/eventService.js → src/data/postgres/eventRepository.js → PostgreSQL (Neon) → JSON response → client-side rendering in public/events.html.
 Potential layering violation to check: route handlers must not execute SQL queries directly; they must call the service layer.
+Known layering violation: the Google OAuth status route in src/routes/googleOAuth.postgres.js accesses the OAuth repository directly instead of using a dedicated service method. A future improvement is to move this operation into the service layer.
+
+### Screen rendering strategy
+
+| Screen | Rendering | Reason | Loading state |
+| --- | --- | --- | --- |
+| Sign In | Static HTML + JavaScript | Asynchronous authentication | No separate loading indicator confirmed |
+| Upcoming Events | CSR | Dynamic event data | Loading events... |
+| My Registrations | CSR | Interactive registration management | Loading registrations... |
+| Manage Events | CSR | Dynamic organizer operations | Loading events... |
+| Clubs | CSR | Dynamic club data | Loading clubs... |
+| Recommendations | CSR | Asynchronous AI recommendations | Loading recommendations... |
+
+
+### Rendering evidence
+| Metric | Measured value |
+| --- | --- |
+| Screen | My Registrations |
+| Network throttling | No throttling |
+| Disable cache | Enabled |
+| HTTP requests | 4 |
+| Successful responses | 4 x HTTP 200 |
+| Finish | 374 ms |
+| DOMContentLoaded | 289 ms |
+| Load | 289 ms |
+| Transferred | 4.7 kB |
+| Resources | 12.6 kB |
 
 ## Acceptance criteria
 <!-- Every criterion carries an id. A test proves it by naming that id in its title, for example

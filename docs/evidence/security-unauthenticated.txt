@@ -1,0 +1,79 @@
+Wed Dec  2 16:01:57 UTC 2026
+HTTP/2 401 
+date: Wed, 02 Dec 2026 16:01:57 GMT
+content-type: application/json; charset=utf-8
+etag: W/"18-XPDV80vbMk4yY1/PADG4jYM4rSI"
+rndr-id: f13bdcda-0efa-4201
+server: cloudflare
+vary: Accept-Encoding
+x-render-origin-server: Render
+cf-cache-status: DYNAMIC
+cf-ray: a63b8d9ecaabb8ed-AMS
+alt-svc: h3=":443"; ma=86400
+
+{"error":"Unauthorized"}
+HTTP/2 401 
+date: Wed, 02 Dec 2026 16:01:57 GMT
+content-type: application/json; charset=utf-8
+cf-cache-status: DYNAMIC
+etag: W/"18-XPDV80vbMk4yY1/PADG4jYM4rSI"
+rndr-id: fe509113-fbb3-4af8
+server: cloudflare
+vary: Accept-Encoding
+x-render-origin-server: Render
+cf-ray: a63b8d9f8a264e96-AMS
+alt-svc: h3=":443"; ma=86400
+
+{"error":"Unauthorized"}
+HTTP/2 401 
+date: Wed, 02 Dec 2026 16:01:57 GMT
+content-type: application/json; charset=utf-8
+etag: W/"18-XPDV80vbMk4yY1/PADG4jYM4rSI"
+rndr-id: c3e4947c-d6ea-4fc4
+server: cloudflare
+vary: Accept-Encoding
+x-render-origin-server: Render
+cf-cache-status: DYNAMIC
+cf-ray: a63b8da04ef3553a-AMS
+alt-svc: h3=":443"; ma=86400
+
+{"error":"Unauthorized"}
+HTTP/2 401 
+date: Wed, 02 Dec 2026 16:01:57 GMT
+content-type: application/json; charset=utf-8
+etag: W/"18-XPDV80vbMk4yY1/PADG4jYM4rSI"
+rndr-id: 235ccef4-910d-4b2a
+server: cloudflare
+vary: Accept-Encoding
+x-render-origin-server: Render
+cf-cache-status: DYNAMIC
+cf-ray: a63b8da0fe7faf9c-AMS
+alt-svc: h3=":443"; ma=86400
+
+{"error":"Unauthorized"}
+HTTP/2 401 
+date: Wed, 02 Dec 2026 16:01:58 GMT
+content-type: application/json; charset=utf-8
+etag: W/"18-XPDV80vbMk4yY1/PADG4jYM4rSI"
+rndr-id: 90182f30-fb3a-402e
+server: cloudflare
+vary: Accept-Encoding
+x-render-origin-server: Render
+cf-cache-status: DYNAMIC
+cf-ray: a63b8da1be2ab915-AMS
+alt-svc: h3=":443"; ma=86400
+
+{"error":"Unauthorized"}
+HTTP/2 401 
+date: Wed, 02 Dec 2026 16:01:58 GMT
+content-type: application/json; charset=utf-8
+etag: W/"18-XPDV80vbMk4yY1/PADG4jYM4rSI"
+rndr-id: 8cf2e670-1494-4895
+server: cloudflare
+vary: Accept-Encoding
+x-render-origin-server: Render
+cf-cache-status: DYNAMIC
+cf-ray: a63b8da2acd1e690-AMS
+alt-svc: h3=":443"; ma=86400
+
+{"error":"Unauthorized"}

@@ -1270,3 +1270,131 @@ The final implementation was reviewed against the approved plan. Two architectur
 - **Went wrong:** The initial CI configuration placed the Exercise 3 checker in an isolated job without PostgreSQL configuration. The default shallow Git checkout also exposed only one commit to the checker.
 - **Changed by hand:** Added full Git history checkout using fetch-depth: 0 and moved the exercise checkers into the PostgreSQL-enabled test job.
 - **Status:** CI configuration corrected and verified successfully in GitHub Actions. Run #16, commit 35e84f8, completed successfully in 1 minute and 44 seconds.
+
+## 2026-12-01 · Production deployment and CI/CD verification
+
+- **Goal:** Deploy EventHub to Render using Docker and Neon PostgreSQL, and verify that failed CI checks prevent automatic deployment.
+- **Delegated:** No Gemini CLI session was used. Deployment and verification were performed manually with ChatGPT assistance.
+- **Checkpoints:** Configured a free Render web service in Frankfurt, connected the main branch, configured production environment variables, enabled the /health endpoint, and selected After CI Checks Pass.
+- **Verification:** The initial deployment of commit 043c361 succeeded. The public health endpoint returned HTTP 200 with database status ok. The login endpoint returned HTTP 200, and the protected events API returned HTTP 401 without authentication.
+- **Went wrong:** No unexpected deployment failure was observed during this experiment. A test was intentionally skipped to demonstrate CI failure.
+- **Changed by hand:** Temporarily skipped MCP-AUTH-05 in commit 48252cd. GitHub Actions run #20 failed, and Render retained the previous working deployment. Restored the test in commit ba166f1. Render automatically deployed the restored version successfully.
+- **Live URL:** https://webdev-121326022.onrender.com
+- **Status:** Initial production deployment and automatic deployment gating verified successfully.
+
+## 2026-12-01 · Production Google OAuth and Gemini integration
+
+- **Goal:** Enable Google OAuth authentication and Gemini AI recommendations in the production environment.
+- **Delegated:** No Gemini CLI coding session was used. Configuration and verification were performed manually with ChatGPT assistance.
+- **Checkpoints:** Added the production OAuth callback URL to Google Cloud Console while preserving the existing Codespaces callback. Configured Google OAuth and Gemini environment variables in Render.
+- **Verification:** The developer confirmed successful production health checks, Google account linking, Google authentication, and Gemini AI recommendations.
+- **Went wrong:** Opening the OAuth callback directly returned "Missing or expired OAuth request". This was expected because no valid OAuth flow had been initiated.
+- **Changed by hand:** Updated Google Cloud Console and Render environment settings. No application source code changes were required.
+- **Security:** Credentials were configured through environment variables rather than committed to the repository.
+- **Status:** Production Google OAuth and Gemini integration completed successfully, as confirmed by the developer.
+
+## 2026-12-01 · PostgreSQL data persistence verification
+
+- **Goal:** Verify that production data survives a Render redeployment.
+- **Delegated:** Requested guidance for designing and executing a PostgreSQL persistence experiment.
+- **Checkpoints:** Created the event "Persistence Test - 2026-12-01" with event ID 5 and a maximum capacity of 10. Registered two users and verified that eight places remained available.
+- **Verification before redeployment:** Neon PostgreSQL contained registration IDs 3 and 4, associated with user IDs 1 and 2.
+- **Redeployment:** Manually redeployed commit ba166f1 through the Render Dashboard. Deployment succeeded on December 1, 2026, at 22:24:05 GMT+2, with a duration of 24.3 seconds.
+- **Verification after redeployment:** Executed the same SQL queries in the Neon SQL Editor. The event ID, registration IDs, user IDs, creation timestamps, maximum capacity and available places remained unchanged.
+- **Went wrong:** The event interface displays the maximum capacity rather than the remaining available places. The actual number of available places was verified directly through PostgreSQL.
+- **Changed by hand:** Created the test event, registered two users, executed SQL verification queries and triggered a manual Render redeployment. No source code changes were required.
+- **Evidence:** Screenshots of the successful Render deployment and PostgreSQL query results before and after redeployment.
+- **Status:** PASS. The tested production records survived redeployment without data loss.
+
+## 2026-12-02 · Production failure handling and security verification
+
+- **Goal:** Complete Exercise 4, Section 10, by verifying production reliability, failure handling, UI states, request performance and access control.
+- **Delegated:** Assistance with test planning, HTTP commands and interpretation of verification results.
+- **Checkpoints:**
+  - Simulated PostgreSQL connection failure in an isolated Docker container.
+  - Verified HTTP 503 responses from `/health` and `/api/events`.
+  - Verified the user-friendly "Service temporarily unavailable" message.
+  - Performed a rollback using the Render Dashboard.
+  - Confirmed production health returned HTTP 200.
+  - Verified malformed JSON returned HTTP 400.
+  - Verified unauthenticated requests returned HTTP 401.
+  - Verified unknown endpoints returned HTTP 404.
+  - Verified loading, content, empty and error states on the My Registrations screen.
+  - Measured the request waterfall with caching disabled and no network throttling: 4 requests, 4.7 kB transferred, 12.6 kB of resources, 374 ms total finish time and 289 ms DOMContentLoaded.
+  - Verified HttpOnly, Secure and SameSite=Lax session cookie attributes.
+  - Verified that unauthorized organizer GET, POST, PUT and DELETE requests returned HTTP 403.
+  - Verified that cancelling another member's registration returned HTTP 403.
+  - Confirmed that registration ID 4 remained stored in PostgreSQL.
+- **Went wrong:** The LIVE_URL environment variable was missing in one terminal session. Re-exporting the variable resolved the problem. Browser request blocking was manually disabled after the error-state experiment.
+- **Changed by hand:** Executed Docker, curl, Chrome DevTools, Render Dashboard and Neon SQL Editor verification steps.
+- **Status:** All planned practical verification groups for Section 10 passed.
+
+## 2026-12-02 · Exercise 4 – Architecture documentation
+
+- **Goal:** Complete Section 11 by documenting the current production architecture and screen rendering strategies.
+- **Delegated:** Architecture review, source file verification and documentation feedback.
+- **Checkpoints:**
+  - Verified all six HTML screens.
+  - Verified server-side file delivery and client-side rendering.
+  - Documented loading states for each screen.
+  - Updated architecture references from SQLite to PostgreSQL.
+  - Traced the GET /api/events request through the application layers.
+  - Identified a layering violation in the Google OAuth status route.
+  - Documented actual request waterfall measurements.
+- **Went wrong:** The initial architecture description contained outdated SQLite references, an incomplete rendering table and a duplicated database schema label.
+- **Changed by hand:** Updated SPEC.md with the current architecture, rendering strategy and measured performance evidence.
+- **Status:** Architecture documentation completed after review and corrections.
+
+## 2026-12-02 · Exercise 4 – Production readiness report
+
+- **Goal:** Complete the production readiness documentation required by Exercise 4.
+- **Delegated:** Preparation of the READINESS.md draft, organization of previously collected evidence, and identification of known limitations.
+- **Checkpoints:**
+  - Created READINESS.md in the repository root.
+  - Verified all nine mandatory section headings.
+  - Documented production deployment, environment variables, failure handling, UI states, request waterfall, security, model integration, and MCP.
+  - Identified known risks and proposed improvements.
+- **Went wrong:** Exact model request cost and rollback duration were not measured. UI screenshot evidence still needs to be added.
+- **Changed by hand:** Added READINESS.md to the repository and checked its required section headings.
+- **Status:** Report structure verified. Final personal review and remaining evidence are pending.
+
+## 2026-12-02 · Exercise 4 final readiness and accessibility verification
+
+- **Goal:** Complete the production readiness documentation, improve UI accessibility, and pass all 34 Exercise 4 structural checks.
+- **Delegated:** CSS design token refactoring, accessibility improvements, documentation drafts, diagnostic commands, and final verification guidance.
+- **Checkpoints:**
+  - Updated SPEC.md with the screen rendering architecture.
+  - Completed READINESS.md with all nine required sections.
+  - Updated the UI checklist to 17/17 checked items.
+  - Verified text contrast using Chrome DevTools.
+  - Verified interactive element dimensions using getBoundingClientRect().
+  - Added CSS design tokens for typography and spacing.
+  - Added visible keyboard focus styles.
+  - Configured the public HTTPS URL in course.json.
+  - Verified that the production health endpoint returns HTTP 200.
+  - Passed all 34 Exercise 4 structural checks.
+- **Went wrong:** The initial structural check reported that .env was committed. Inspection showed that the checker tests local file existence rather than Git tracking. Git confirmed that only .env.example was tracked.
+- **Changed by hand:** Updated CSS, documentation, UI checklist entries, and evidence files. Temporarily moved the local .env file outside the repository during the structural check and restored it afterward.
+- **Deployment claim review:** The final structural check confirms the existing live deployment, but does not prove that the latest local CSS changes have been deployed. The final GitHub CI run and Render deployment still require verification.
+- **Result:** 34/34 structural checks passed. The local .env file was restored and remains ignored by Git.
+- **Remaining work:** Final staged diff review, usage documentation review, commit, push, CI verification, and production smoke testing.
+
+## 2026-12-02 · Final regression and coverage verification
+
+- **Goal:** Verify the complete application before the final Exercise 4 commit and deployment.
+- **Delegated:** Test environment diagnostics and final verification guidance.
+- **Checkpoints:**
+  - Automated tests: 405 passed, 0 failed, 0 skipped.
+  - Application line coverage: 94.12%.
+  - Application branch coverage: 92.51%.
+  - Application function coverage: 95.75%.
+  - Service layer coverage: 100% lines, branches and functions.
+  - Exercise 2: 32/32 checks passed.
+  - Exercise 3: 18/18 checks passed.
+  - Exercise 4: 34/34 checks passed in the previous structural verification.
+  - MCP protocol: 12/12 checks passed.
+  - Git diff check: no whitespace errors.
+- **Went wrong:** PostgreSQL tests initially failed because TEST_DATABASE_URL was missing from the terminal environment.
+- **Changed by hand:** Restored the isolated PostgreSQL test environment and reran the automated tests and coverage checks without modifying production database credentials.
+- **Result:** All final local automated checks passed.
+- **Remaining work:** Review staged changes, commit, push, verify GitHub Actions and confirm the latest Render deployment.
