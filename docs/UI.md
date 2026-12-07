@@ -88,3 +88,30 @@ Touch targets are at least 44 pixels.
 ![Text contrast verification](ui/contrast-check.png)
 
 ![Touch targets verification](ui/touch-targets-check.png)
+
+## Responsive Design Verification
+
+Дата на проверката: 07.12.2026 г.
+
+Проверката е извършена върху публично достъпната production версия на EventHub чрез Google Chrome DevTools – Responsive Device Mode.
+
+| Page | 380 px | 768 px | 1280 px |
+|---|---|---|---|
+| Sign In | PASS | PASS | PASS |
+| Upcoming Events | PASS | PASS | PASS |
+| My Registrations | PASS | PASS | PASS |
+| Clubs | PASS | PASS | PASS |
+| AI Recommendations | PASS | PASS | PASS |
+| Manage Events | PASS | PASS | PASS |
+
+Проверени са адаптивното позициониране на навигацията, формите, бутоните, картите на събитията и текстовото съдържание.
+
+За проверка на хоризонталното превъртане е използвана следната JavaScript команда в Chrome DevTools Console:
+
+`document.documentElement.scrollWidth <= window.innerWidth`
+
+При документираните технически проверки резултатът е `true`.
+
+Общ резултат от визуалните проверки: 18/18 успешно преминати проверки.
+
+Не са установени видими проблеми с хоризонталното превъртане или застъпването на елементите в проверените състояния на страниците.
