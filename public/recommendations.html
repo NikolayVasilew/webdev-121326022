@@ -11,19 +11,17 @@
 </head>
 
 <body>
-  <header>
-    <div class="container">
-      <h1>EventHub</h1>
+  <main class="container">
+    <header>
+      <div>
+        <h1>EventHub</h1>
+        <p id="user-info">Loading user...</p>
+      </div>
 
-      <div id="user-info"></div>
-
-      <button id="logout-btn" type="button">
+      <button id="logout-btn" class="logout-btn" type="button">
         Sign Out
       </button>
-    </div>
-  </header>
-
-  <main class="container">
+    </header>
     <nav class="navigation">
   <a href="/events" class="nav-link">Upcoming Events</a>
   <a href="/my-registrations" class="nav-link">My Registrations</a>
@@ -119,10 +117,13 @@
       return data;
     }
 
-    function showMessage(text, type = 'success') {
-      message.textContent = text;
-      message.className = type;
-    }
+   function showMessage(text, type = 'success') {
+  message.textContent = text;
+
+  message.className = type === 'success'
+    ? 'success-message'
+    : 'error-message';
+}
 
     function setBusy(value) {
       busy = value;
@@ -136,16 +137,16 @@
     }
 
     async function loadUserData() {
-      const user = await request('/api/me');
+  const { user } = await request('/api/me');
 
-      document.getElementById(
-        'user-info'
-      ).textContent = user.name;
+  document.getElementById(
+    'user-info'
+  ).textContent = `Welcome, ${user.name}`;
 
-      document.getElementById(
-        'organizer-link'
-      ).hidden = user.role !== 'admin';
-    }
+  document.getElementById(
+    'organizer-link'
+  ).hidden = user.role !== 'admin';
+}
 
     function renderRecommendations(events) {
       if (events.length === 0) {
