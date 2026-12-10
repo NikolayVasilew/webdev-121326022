@@ -32,9 +32,9 @@ the text is readable, and nothing jumps around while it loads.
 ## Keyboard and accessibility
 
 - [x] **The main flow works with the keyboard alone.** Sign in, do the core action, sign out, without touching the mouse.
-  - how I checked: Формите и бутоните използват стандартни HTML контроли. Отметката изисква лично потвърждение на целия поток с Tab, Shift+Tab и Enter.
+- how I checked: Извърших практически проверки върху production версията чрез Tab, Shift+Tab и Enter. Проверих успешен вход, регистрация за събитие, отмяна на регистрация, навигация между страниците и изход от профила. Резултатите и доказателствата са документирани в Requirement 24 - Keyboard Accessibility Verification.
 - [x] **The focused element is visible.** A `:focus-visible` outline that is not switched off.
-  - how I checked: В CSS няма изрично правило за :focus-visible. Не е установено премахване на стандартния outline; видимостта на фокуса трябва да се потвърди лично с клавиатурата.
+- how I checked: Проверих визуално клавиатурния фокус върху полетата, бутоните, навигационните връзки и административните контроли на шестте страници. Фокусираният елемент има ясно видим син контур. Доказателствата са в ui/requirement24/.
 - [x] **Text contrast is at least 4.5:1.** Name the tool you measured with.
   - how I checked: Използвах Chrome DevTools Contrast ratio за измерване на цветовия контраст на основния и второстепенния текст, бутоните, навигационните елементи и съобщенията. Всички проверени текстови елементи покриват минималното съотношение от 4.5:1.
 - [x] **Every input has a label** a screen reader reads, not just placeholder text.
@@ -163,3 +163,109 @@ Touch targets are at least 44 pixels.
 - Визуални проверки: 24/24.
 - Екранни снимки: 26/26.
 - Резултат от визуалните проверки: PASS.
+
+## Requirement 24 - Keyboard Accessibility Verification
+
+Дата на проверката: 10.12.2026 г.
+
+Среда: Production – Render.
+
+URL: https://webdev-121326022.onrender.com
+
+### Цел на проверката
+
+Целта е да се потвърди, че основният потребителски сценарий може да бъде изпълнен само чрез клавиатурата, без използване на мишка, и че активният интерактивен елемент има ясно видим индикатор за фокус.
+
+### Методика
+
+- Tab – последователно преминаване между интерактивните елементи.
+- Shift + Tab – преминаване към предходния интерактивен елемент.
+- Enter – активиране на бутони и навигационни връзки.
+- Визуална проверка на индикатора за клавиатурен фокус.
+- Проверка за блокиране на клавиатурната навигация.
+- Проверка на основните потребителски и административни сценарии.
+
+### Резултати
+
+| Page | Keyboard navigation | Visible focus | Result |
+|---|---|---|---|
+| Sign In | PASS | PASS | PASS |
+| Upcoming Events | PASS | PASS | PASS |
+| My Registrations | PASS | PASS | PASS |
+| Clubs | PASS | PASS | PASS |
+| AI Recommendations | PASS | PASS | PASS |
+| Manage Events | PASS | PASS | PASS |
+
+### Sign In
+
+Проверени са полетата за електронна поща и парола, бутонът за вход и успешното преминаване към основната страница.
+
+- [Email focus](ui/requirement24/login-focus-email.png)
+- [Password focus](ui/requirement24/login-focus-password.png)
+- [Submit focus](ui/requirement24/login-focus-submit.png)
+- [Successful keyboard login](ui/requirement24/login-keyboard-success.png)
+
+### Upcoming Events
+
+Проверени са навигацията, достъпът до бутона за регистрация и успешното регистриране за събитие чрез клавиатурата.
+
+- [Navigation focus](ui/requirement24/events-focus-navigation.png)
+- [Register button focus](ui/requirement24/events-focus-register.png)
+- [Keyboard navigation](ui/requirement24/events-keyboard-navigation.png)
+- [Successful registration](ui/requirement24/events-keyboard-success.png)
+
+### My Registrations
+
+Проверени са навигацията, достъпът до бутона за отмяна на регистрация и успешното премахване на регистрацията.
+
+- [Cancel registration focus](ui/requirement24/registrations-focus-cancel.png)
+- [Navigation focus](ui/requirement24/registrations-focus-navigation.png)
+- [Keyboard navigation](ui/requirement24/registrations-keyboard-navigation.png)
+- [Successful cancellation](ui/requirement24/registrations-keyboard-success.png)
+
+### Clubs
+
+Проверени са навигационните връзки, видимият фокус и достъпът до останалите страници чрез клавиатурата.
+
+- [Navigation focus](ui/requirement24/clubs-focus-navigation.png)
+- [Recommendations focus](ui/requirement24/clubs-focus-recommendations.png)
+- [Sign Out focus](ui/requirement24/clubs-focus-signout.png)
+- [Keyboard navigation](ui/requirement24/clubs-keyboard-navigation.png)
+
+### AI Recommendations
+
+Проверени са достъпът до бутона за обновяване на препоръките, успешното визуализиране на резултатите и излизането от потребителския профил.
+
+- [Navigation focus](ui/requirement24/recommendations-focus-navigation.png)
+- [Refresh button focus](ui/requirement24/recommendations-focus-refresh.png)
+- [Sign Out focus](ui/requirement24/recommendations-focus-signout.png)
+- [Successful keyboard logout](ui/requirement24/recommendations-keyboard-logout.png)
+- [Successful recommendations](ui/requirement24/recommendations-keyboard-success.png)
+
+### Manage Events
+
+Проверени са клавиатурната навигация през административната форма, достъпът до бутоните за създаване, редактиране и отмяна на събития, както и отварянето на формата за редактиране.
+
+- [Navigation focus](ui/requirement24/organizer-focus-navigation.png)
+- [Event title focus](ui/requirement24/organizer-focus-title.png)
+- [Description focus](ui/requirement24/organizer-focus-description.png)
+- [Publication status focus](ui/requirement24/organizer-focus-published.png)
+- [Create Event focus](ui/requirement24/organizer-focus-create.png)
+- [Edit Event focus](ui/requirement24/organizer-focus-edit.png)
+- [Cancel Event focus](ui/requirement24/organizer-focus-cancel.png)
+- [Keyboard activation of Edit Event](ui/requirement24/organizer-keyboard-edit.png)
+
+При активиране на Edit Event формата се попълва с данните на избраното събитие, а фокусът се позиционира върху полето Event title.
+
+### Окончателен резултат
+
+- Проверени страници: 6/6.
+- Документирани екранни снимки: 29/29.
+- Основен потребителски сценарий чрез клавиатура: PASS.
+- Видим клавиатурен фокус: PASS.
+- Блокиране на фокуса в проверените сценарии: не е установено.
+- Общ резултат от практическата проверка: PASS.
+
+### Ограничения
+
+Проверката е извършена ръчно чрез Google Chrome. Тя обхваща основните потребителски и административни сценарии, но не представлява пълен одит за съответствие с всички WCAG критерии. Екранните снимки документират видимия фокус и резултатите от действията, а последователността на клавиатурната навигация е проверена практически.
