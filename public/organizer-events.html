@@ -242,7 +242,7 @@
 
         if (!events.length) {
           container.textContent =
-            'You have not created any events yet.';
+            'You have not created any events yet. Use the form above to create your first event.';
           return;
         }
 
@@ -458,8 +458,11 @@
           await loadEvents();
         }
       } catch (error) {
-        container.textContent = 'Unable to load dashboard.';
-        showMessage(error.message);
+        document.getElementById('user-info').textContent =
+          'User information unavailable.';
+        container.textContent =
+          'Unable to load dashboard. Please refresh the page.';
+        showMessage('Could not initialize the organizer dashboard.');
       } finally {
         setBusy(false);
       }

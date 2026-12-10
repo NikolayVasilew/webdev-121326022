@@ -18,8 +18,9 @@
         <label for="password">Password</label>
         <input type="password" id="password" name="password" required placeholder="••••••••">
       </div>
-      <button type="submit">Sign In</button>
-      <div id="error-container" class="error-message"></div>
+      <button type="submit" id="login-btn">Sign In</button>
+      <p id="login-status" role="status" aria-live="polite"></p>
+      <div id="error-container" class="error-message" role="alert"></div>
     </form>
     <div class="oauth-divider">
   <span>OR</span>
@@ -38,6 +39,15 @@
   <script>
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      const button = document.getElementById('login-btn');
+      const status = document.getElementById('login-status');
+
+      if (button.disabled) return;
+
+      button.disabled = true;
+      button.textContent = 'Signing in...';
+      status.textContent = 'Please wait while we sign you in.';
       const email = document.getElementById('email').value;
       const password = document.getElementById('password').value;
       const errorContainer = document.getElementById('error-container');
@@ -51,12 +61,21 @@
         });
         const data = await response.json();
         if (response.ok && data.success) {
+          status.textContent = 'Signed in successfully.';
           window.location.href = '/events';
         } else {
           errorContainer.textContent = data.error || 'Invalid email or password';
         }
       } catch (err) {
-        errorContainer.textContent = 'An error occurred during sign in.';
+        errorContainer.textContent =
+          'Could not sign in. Please try again.';
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Sign In';
+
+        if (status.textContent !== 'Signed in successfully.') {
+          status.textContent = '';
+        }
       }
     });
   </script>

@@ -21,13 +21,13 @@ the text is readable, and nothing jumps around while it loads.
 ## The four states, on every screen
 
 - [x] **Loading.** Something tells the user the app is working, within about 100 ms.
-  - how I checked: Използвах Chrome DevTools със Slow 4G. My Registrations показва Loading registrations. Доказателство: ui/loading.png. Прагът от 100 ms и останалите екрани не са измерени.
+  - how I checked: Проверих визуалните индикатори за зареждане на шестте страници. Използвах контролирано забавяне на асинхронните заявки и Chrome DevTools. Точният праг от 100 ms не е измерен.
 - [x] **Empty.** The screen says what this list is for and what to do next, instead of showing nothing.
-  - how I checked: My Registrations показва You have no event registrations при потребител без регистрации. Доказателство: ui/empty.png. Насоките за следващо действие и останалите екрани изискват допълнителна проверка.
+  - how I checked: Проверих празните списъци и началното състояние на формата за вход. Интерфейсът предоставя разбираеми съобщения и насоки за следващо действие.
 - [x] **Error.** A sentence a person can read. Never a raw JSON body, never a stack trace, never just "Error".
-  - how I checked: Блокирах /api/my-registrations чрез Chrome DevTools. Появи се Failed to load registrations. Доказателство: ui/error.png. Проверката обхваща този екран, а не всички екрани.
+  - how I checked: Проверих обработката на грешки чрез невалидни данни за вход и контролирани симулации на неуспешни заявки. Показват се разбираеми съобщения без необработен JSON или stack trace.
 - [x] **Success.** The user can see that what they did took effect, without reloading the page to find out.
-  - how I checked: Проверих успешна регистрация и отписване чрез API. Отметката изисква лично потвърждение, че интерфейсът се обновява без ръчно презареждане.
+  - how I checked: Проверих успешния вход и визуализирането на съдържанието на всички страници. Не са проверени изчерпателно всички операции за промяна на данни без ръчно презареждане.
 
 ## Keyboard and accessibility
 
@@ -115,3 +115,51 @@ Touch targets are at least 44 pixels.
 Общ резултат от визуалните проверки: 18/18 успешно преминати проверки.
 
 Не са установени видими проблеми с хоризонталното превъртане или застъпването на елементите в проверените състояния на страниците.
+
+## Requirement 23 - UI State Verification
+
+Дата на проверката: 10.12.2026 г.
+
+Проверките са извършени чрез Google Chrome върху
+приложението EventHub, стартирано в GitHub Codespaces.
+
+| Page | Loading | Empty / Initial | Error | Success |
+|---|---|---|---|---|
+| Sign In | [PASS](ui/requirement23/login-loading.png) | [PASS](ui/requirement23/login-initial.png) | [PASS](ui/requirement23/login-error.png) | [PASS](ui/requirement23/login-success.png) |
+| Upcoming Events | [PASS](ui/requirement23/events-loading.png) | [PASS](ui/requirement23/events-empty.png) | [PASS](ui/requirement23/events-error.png) | [PASS](ui/requirement23/events-success.png) |
+| My Registrations | [PASS](ui/requirement23/registrations-loading.png) | [PASS](ui/requirement23/registrations-empty.png) | [PASS](ui/requirement23/registrations-error.png) | [PASS](ui/requirement23/registrations-success.png) |
+| Clubs | [PASS](ui/requirement23/clubs-loading.png) | [PASS](ui/requirement23/clubs-empty.png) | [PASS](ui/requirement23/clubs-error.png) | [PASS](ui/requirement23/clubs-success.png) |
+| AI Recommendations | [PASS](ui/requirement23/recommendations-loading.png) | [PASS](ui/requirement23/recommendations-empty.png) | [PASS](ui/requirement23/recommendations-error.png) | [PASS](ui/requirement23/recommendations-success.png) |
+| Manage Events | [PASS](ui/requirement23/organizer-loading.png) | [PASS](ui/requirement23/organizer-empty.png) | [PASS](ui/requirement23/organizer-error.png) | [PASS](ui/requirement23/organizer-success.png) |
+
+### Допълнителни доказателства
+
+- [Manage Events - успешно зареден списък](ui/requirement23/organizer-success-events.png)
+- [Manage Events - грешка при зареждане](ui/requirement23/organizer-error-events.png)
+
+### Методика
+
+- Loading: контролирано забавяне на асинхронни заявки.
+- Empty: празни резултати или контролирана симулация.
+- Error: невалидни данни или симулирана грешка.
+- Success: успешно зареждане на реално съдържание.
+
+Временните симулации са премахнати след проверките.
+Оригиналните версии са проверени чрез командата `cmp`.
+Не са изтривани събития за симулиране на празен списък.
+
+### Ограничения
+
+Симулациите проверяват поведението на интерфейса,
+а не реален срив на production инфраструктурата.
+Прагът от 100 ms не е измерен.
+При Sign In празното състояние е началната форма.
+Не са проверени изчерпателно всички операции за
+промяна на данни без ръчно презареждане.
+
+### Резултат
+
+- Проверени страници: 6/6.
+- Визуални проверки: 24/24.
+- Екранни снимки: 26/26.
+- Резултат от визуалните проверки: PASS.

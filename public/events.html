@@ -102,7 +102,9 @@
       user.role !== 'admin';
 
   } catch (error) {
-    showMessage(error.message);
+    document.getElementById('user-info').textContent =
+      'Could not load user information.';
+    showMessage('Could not load your profile. Please refresh the page.');
   }
 }
     async function loadEvents() {
@@ -119,7 +121,7 @@
         );
 
         if (!eventData.events.length) {
-          container.textContent = 'No upcoming events found.';
+          container.textContent = 'No upcoming events found. Please check again later.';
           return;
         }
 

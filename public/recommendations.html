@@ -153,7 +153,8 @@
         container.innerHTML = `
           <p class="empty-state">
             No eligible events are available
-            at the moment.
+            at the moment. Browse upcoming events or
+            refresh recommendations later.
           </p>
         `;
 
@@ -303,7 +304,14 @@
         await loadUserData();
         await loadRecommendations();
       } catch (error) {
-        showMessage(error.message, 'error');
+        document.getElementById('user-info').textContent =
+          'User information unavailable.';
+        container.textContent =
+          'Could not initialize recommendations. Please refresh the page.';
+        showMessage(
+          'Could not load your profile. Please try again.',
+          'error'
+        );
       }
     }
 

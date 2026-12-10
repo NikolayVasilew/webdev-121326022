@@ -93,8 +93,10 @@
           .hidden = user.role !== 'admin';
 
       } catch {
+        document.getElementById('user-info').textContent =
+          'User information unavailable.';
         message.textContent =
-          'Could not load user information.';
+          'Could not load user information. Please refresh the page.';
       }
     }
 
@@ -134,7 +136,7 @@
 
         if (data.clubs.length === 0) {
           container.textContent =
-            'No active student clubs found.';
+            'No active student clubs found. Please check again later.';
 
           return;
         }
