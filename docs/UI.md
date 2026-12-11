@@ -36,7 +36,7 @@ the text is readable, and nothing jumps around while it loads.
 - [x] **The focused element is visible.** A `:focus-visible` outline that is not switched off.
 - how I checked: Проверих визуално клавиатурния фокус върху полетата, бутоните, навигационните връзки и административните контроли на шестте страници. Фокусираният елемент има ясно видим син контур. Доказателствата са в ui/requirement24/.
 - [x] **Text contrast is at least 4.5:1.** Name the tool you measured with.
-  - how I checked: Използвах Chrome DevTools Contrast ratio за измерване на цветовия контраст на основния и второстепенния текст, бутоните, навигационните елементи и съобщенията. Всички проверени текстови елементи покриват минималното съотношение от 4.5:1.
+- how I checked: Използвах Google Chrome DevTools, getComputedStyle() и WebAIM Contrast Checker. Проверих текстовия контраст на шестте страници на production версията. Проверените елементи покриват минималното съотношение от 4.5:1. Методиката, резултатите и 56-те нови екранни снимки са документирани в Requirement 25 - Text Contrast Verification.
 - [x] **Every input has a label** a screen reader reads, not just placeholder text.
   - how I checked: Прегледах HTML файловете чрез grep. Формите за вход и управление на събития съдържат label елементи. Остава потвърждение на всички асоциации и достъпни имена.
 - [x] **The page has a correct `<title>` and `lang`.**
@@ -269,3 +269,144 @@ URL: https://webdev-121326022.onrender.com
 ### Ограничения
 
 Проверката е извършена ръчно чрез Google Chrome. Тя обхваща основните потребителски и административни сценарии, но не представлява пълен одит за съответствие с всички WCAG критерии. Екранните снимки документират видимия фокус и резултатите от действията, а последователността на клавиатурната навигация е проверена практически.
+
+## Requirement 25 - Text Contrast Verification
+
+Дата на проверката: 11.12.2026 г.
+
+Среда: Production – Render.
+
+URL: https://webdev-121326022.onrender.com
+
+### Цел на проверката
+
+Целта е да се потвърди, че проверените текстови елементи на потребителския интерфейс покриват минималното контрастно съотношение от 4.5:1 съгласно WCAG AA за нормален текст.
+
+### Използвани инструменти
+
+- Google Chrome DevTools.
+- JavaScript getComputedStyle().
+- WebAIM Contrast Checker: https://webaim.org/resources/contrastchecker/
+
+### Методика
+
+Цветовете на текста и неговия фон са извлечени от действителните CSS свойства на визуализираните елементи. Получените RGB стойности са преобразувани в HEX формат и проверени чрез WebAIM Contrast Checker.
+
+Проверени са заглавия, основен и второстепенен текст, навигационни елементи, бутони, полета за въвеждане, статуси и съобщения при различни състояния на интерфейса.
+
+### Резултати
+
+| Page | Evidence files | Result |
+|---|---:|---|
+| Sign In | 7 | PASS |
+| Upcoming Events | 10 | PASS |
+| My Registrations | 8 | PASS |
+| Clubs | 7 | PASS |
+| AI Recommendations | 10 | PASS |
+| Manage Events | 14 | PASS |
+| Total | 56 | PASS |
+
+### Примери за измерени стойности
+
+| Element | Foreground | Background | Contrast ratio | Result |
+|---|---|---|---|---|
+| Manage Events – Published | #166534 | #DCFCE7 | 6.49:1 | PASS |
+| Manage Events – Cancelled | #991B1B | #FEE2E2 | 6.80:1 | PASS |
+| Manage Events – Edit Event | #FFFFFF | #2563EB | 5.16:1 | PASS |
+| Manage Events – Cancel Event | #FFFFFF | #B91C1C | 6.47:1 | PASS |
+| Manage Events – Loading | #1E293B | #FFFFFF | 14.62:1 | PASS |
+| Manage Events – Empty | #1E293B | #FFFFFF | 14.62:1 | PASS |
+| Manage Events – Error | #991B1B | #FEE2E2 | 6.80:1 | PASS |
+
+### Доказателства
+
+Всички нови екранни снимки са организирани в директорията [requirement25](ui/requirement25/).
+
+### Ограничения
+
+Някои състояния на интерфейса са възпроизведени чрез контролирани симулации в Chrome DevTools. Симулациите не представляват реален срив на production инфраструктурата.
+
+Проверката обхваща избраните текстови елементи и не представлява пълен WCAG одит.
+
+### Окончателен резултат
+
+- Проверени страници: 6/6.
+- Минимално изискван контраст: 4.5:1.
+- Запазени нови доказателства: 56.
+- Общ резултат за проверените елементи: PASS.]633;E;printf '\\n### Individual contrast evidence\\n\\n';9f6d8912-9134-4a5c-85d8-9af561df20b8]633;C
+### Individual contrast evidence
+
+
+#### login
+
+- [login-contrast-button-normal](ui/requirement25/login-contrast-button-normal.png)
+- [login-contrast-error](ui/requirement25/login-contrast-error.png)
+- [login-contrast-google](ui/requirement25/login-contrast-google.png)
+- [login-contrast-heading](ui/requirement25/login-contrast-heading.png)
+- [login-contrast-helper](ui/requirement25/login-contrast-helper.png)
+- [login-contrast-input](ui/requirement25/login-contrast-input.png)
+- [login-contrast-label](ui/requirement25/login-contrast-label.png)
+
+#### events
+
+- [events-contrast-capacity](ui/requirement25/events-contrast-capacity.png)
+- [events-contrast-description](ui/requirement25/events-contrast-description.png)
+- [events-contrast-error](ui/requirement25/events-contrast-error.png)
+- [events-contrast-event-title](ui/requirement25/events-contrast-event-title.png)
+- [events-contrast-heading](ui/requirement25/events-contrast-heading.png)
+- [events-contrast-meta](ui/requirement25/events-contrast-meta.png)
+- [events-contrast-nav-active](ui/requirement25/events-contrast-nav-active.png)
+- [events-contrast-nav-inactive](ui/requirement25/events-contrast-nav-inactive.png)
+- [events-contrast-register](ui/requirement25/events-contrast-register.png)
+- [events-contrast-success](ui/requirement25/events-contrast-success.png)
+
+#### registrations
+
+- [registrations-contrast-cancel](ui/requirement25/registrations-contrast-cancel.png)
+- [registrations-contrast-description](ui/requirement25/registrations-contrast-description.png)
+- [registrations-contrast-error](ui/requirement25/registrations-contrast-error.png)
+- [registrations-contrast-event-title](ui/requirement25/registrations-contrast-event-title.png)
+- [registrations-contrast-heading](ui/requirement25/registrations-contrast-heading.png)
+- [registrations-contrast-meta](ui/requirement25/registrations-contrast-meta.png)
+- [registrations-contrast-status](ui/requirement25/registrations-contrast-status.png)
+- [registrations-contrast-success](ui/requirement25/registrations-contrast-success.png)
+
+#### clubs
+
+- [clubs-contrast-category](ui/requirement25/clubs-contrast-category.png)
+- [clubs-contrast-description](ui/requirement25/clubs-contrast-description.png)
+- [clubs-contrast-empty](ui/requirement25/clubs-contrast-empty.png)
+- [clubs-contrast-error](ui/requirement25/clubs-contrast-error.png)
+- [clubs-contrast-heading](ui/requirement25/clubs-contrast-heading.png)
+- [clubs-contrast-retry](ui/requirement25/clubs-contrast-retry.png)
+- [clubs-contrast-title](ui/requirement25/clubs-contrast-title.png)
+
+#### recommendations
+
+- [recommendations-contrast-ai-source](ui/requirement25/recommendations-contrast-ai-source.png)
+- [recommendations-contrast-description](ui/requirement25/recommendations-contrast-description.png)
+- [recommendations-contrast-empty](ui/requirement25/recommendations-contrast-empty.png)
+- [recommendations-contrast-error](ui/requirement25/recommendations-contrast-error.png)
+- [recommendations-contrast-event-title](ui/requirement25/recommendations-contrast-event-title.png)
+- [recommendations-contrast-fallback](ui/requirement25/recommendations-contrast-fallback.png)
+- [recommendations-contrast-heading](ui/requirement25/recommendations-contrast-heading.png)
+- [recommendations-contrast-loading](ui/requirement25/recommendations-contrast-loading.png)
+- [recommendations-contrast-metadata](ui/requirement25/recommendations-contrast-metadata.png)
+- [recommendations-contrast-refresh](ui/requirement25/recommendations-contrast-refresh.png)
+
+#### organizer
+
+- [organizer-contrast-cancel-button](ui/requirement25/organizer-contrast-cancel-button.png)
+- [organizer-contrast-cancelled](ui/requirement25/organizer-contrast-cancelled.png)
+- [organizer-contrast-create-button](ui/requirement25/organizer-contrast-create-button.png)
+- [organizer-contrast-create-heading](ui/requirement25/organizer-contrast-create-heading.png)
+- [organizer-contrast-edit-button](ui/requirement25/organizer-contrast-edit-button.png)
+- [organizer-contrast-empty](ui/requirement25/organizer-contrast-empty.png)
+- [organizer-contrast-error](ui/requirement25/organizer-contrast-error.png)
+- [organizer-contrast-event-title](ui/requirement25/organizer-contrast-event-title.png)
+- [organizer-contrast-heading](ui/requirement25/organizer-contrast-heading.png)
+- [organizer-contrast-input](ui/requirement25/organizer-contrast-input.png)
+- [organizer-contrast-labels](ui/requirement25/organizer-contrast-labels.png)
+- [organizer-contrast-loading](ui/requirement25/organizer-contrast-loading.png)
+- [organizer-contrast-metadata](ui/requirement25/organizer-contrast-metadata.png)
+- [organizer-contrast-published](ui/requirement25/organizer-contrast-published.png)
