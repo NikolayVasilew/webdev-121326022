@@ -279,8 +279,7 @@ async function handleToolCall(id, name, args) {
   } catch (error) {
     const publicErrors = [
       'MCP authentication required',
-      'Invalid MCP credentials',
-      'MCP user not found',
+      'Invalid MCP session',
       'MCP access forbidden',
       'Invalid tool arguments',
       'Unexpected tool arguments',

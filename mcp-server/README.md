@@ -17,7 +17,7 @@ Your hand-written MCP server lives in this folder. Write it in any language you 
 
 ## Where this goes next
 
-Do not throw this folder away after Exercise 1. From Exercise 3 it becomes **your project's own MCP server**: the same protocol loop, with the tools rewired from `lectures.json` to your real data. Its tools call exactly the same service functions your HTTP routes call, so a tool obeys the same rules an API request does, and it carries a user (the `MCP_TOKEN` in `.env.example`) so it may do what that person may do and no more.
+Do not throw this folder away after Exercise 1. From Exercise 3 it becomes **your project's own MCP server**: the same protocol loop, with the tools rewired from `lectures.json` to your real data. Its tools call exactly the same service functions your HTTP routes call, so a tool obeys the same rules an API request does, and it carries a user (the authenticated member session supplied through `MCP_SESSION_TOKEN`) so it may do what that person may do and no more.
 
 That is the whole design, and it is one sentence: **one set of rules, two front doors.** An MCP tool that writes its own database query is a second way into your data with none of your rules on it, and Exercise 5 is very good at finding those.
 
@@ -76,3 +76,91 @@ I changed the description of the `find_lecture` tool to make it less specific an
 During the second session, Gemini still selected the correct tool and successfully retrieved information about lecture 7.
 
 I believe this happened because the tool name and its input schema provided enough information for Gemini to identify the appropriate tool despite the less detailed description.
+
+## Current PostgreSQL implementation — Requirement 20
+
+Актуалната реализация на MCP сървъра се намира
+в `mcp-server/server.postgres.js`.
+
+### Архитектура
+
+HTTP приложението и MCP сървърът използват общ
+service слой и PostgreSQL база данни.
+
+Потребителските сесии се съхраняват в таблицата
+`sessions`, създадена чрез миграция 002.
+
+Миграция 003 добавя механизъм за прекратяване
+на сесиите.
+
+### Автентикация
+
+Проектните MCP инструменти използват съществуваща
+HTTP потребителска сесия чрез `MCP_SESSION_TOKEN`.
+
+При всяко извикване на защитен инструмент се проверяват:
+
+- HMAC-SHA256 подписът на сесийния токен.
+- Наличието на сесията в PostgreSQL.
+- Срокът на валидност на сесията.
+- Състоянието на прекратяване.
+- Наличието на потребителя в базата.
+- Актуалната потребителска роля.
+
+Само потребители с роля `user` могат да използват
+защитените проектни MCP инструменти.
+
+Администраторските сесии се отхвърлят.
+
+Идентификаторите на сесиите се съхраняват като
+SHA-256 хешове.
+
+При Logout потребителските данни се премахват
+от сесията и тя се маркира като прекратена.
+
+Защитният маркер се запазва най-малко 48 часа.
+
+Изтеклите записи се изчистват при успешно
+стартиране на приложението и периодично
+на всеки 60 минути.
+
+### Проектни инструменти
+
+- list_upcoming_events
+- get_event_details
+- get_available_places
+- list_clubs
+
+Инструментите използват същите service функции
+като съответните HTTP endpoints.
+
+Учебните инструменти find_lecture и list_lectures
+остават публични.
+
+### Стартиране
+
+    npm run --silent mcp
+
+### Проверка
+
+    node mcp-server/check.mjs -- npm run --silent mcp
+
+### Ограничения
+
+MCP сървърът е предназначен за доверена локална
+stdio среда.
+
+Сесийните токени, SESSION_SECRET и DATABASE_URL
+не трябва да се публикуват или изпращат към AI модел.
+
+MCP_SESSION_TOKEN се предоставя чрез защитената
+среда на локалния процес.
+
+Старите статични MCP credentials не се приемат
+от PostgreSQL реализацията.
+
+Защитата срещу закъснели записи е ограничена
+от периода на съхранение на прекратените сесии.
+
+Историческата SQLite реализация е запазена
+за регресионни тестове.

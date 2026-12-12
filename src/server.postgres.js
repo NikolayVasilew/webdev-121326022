@@ -9,6 +9,7 @@ if (require.main === module) {
 
 const express = require('express');
 const session = require('express-session');
+const PostgresSessionStore = require('./session/sessionStore');
 const path = require('node:path');
 
 const authRoutes = require('./routes/auth.postgres');
@@ -28,7 +29,40 @@ const {
   migrateDatabase,
 } = require('./data/postgres/migrate');
 
+const {
+  deleteExpiredSessions,
+} = require('./data/postgres/sessionRepository');
+
 const app = express();
+
+let sessionCleanupTimer;
+
+async function cleanupExpiredSessions() {
+  try {
+    await deleteExpiredSessions();
+  } catch (error) {
+    console.error(
+      'Session cleanup failed:',
+      error.code || error.name
+    );
+  }
+}
+
+function startSessionCleanup() {
+  if (sessionCleanupTimer) {
+    return;
+  }
+
+  void cleanupExpiredSessions();
+
+  sessionCleanupTimer = setInterval(
+    cleanupExpiredSessions,
+    60 * 60 * 1000
+  );
+
+  sessionCleanupTimer.unref();
+}
+
 
 const isProduction =
   process.env.NODE_ENV === 'production';
@@ -52,6 +86,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(
   session({
     secret: process.env.SESSION_SECRET,
+    store: new PostgresSessionStore(),
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -110,6 +145,8 @@ async function initializeDatabase() {
     await migrateDatabase();
 
     app.locals.databaseReady = true;
+
+    startSessionCleanup();
 
     console.log('Database is ready.');
   } catch (error) {

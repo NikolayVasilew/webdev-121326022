@@ -5,8 +5,10 @@
   "mcpServers": {
     "my-project": {
       "command": "node",
-      "args": ["mcp-server/server.js"],
-      "env": { "MCP_TOKEN": "$MCP_TOKEN" }
+      "args": ["mcp-server/server.postgres.js"],
+      "env": {
+        "MCP_SESSION_TOKEN": "$MCP_SESSION_TOKEN"
+      }
     }
   }
 }

@@ -1,0 +1,428 @@
+TAP version 13
+# Migration already applied: 001_initial_schema.sql
+# Migration already applied: 002_create_sessions.sql
+# Migration already applied: 003_session_revocation.sql
+# PostgreSQL migration completed successfully.
+# Subtest: HTTP-01: Login page is accessible
+ok 1 - HTTP-01: Login page is accessible
+  ---
+  duration_ms: 837.142031
+  type: 'test'
+  ...
+# Subtest: HTTP-02: Anonymous home redirects to login
+ok 2 - HTTP-02: Anonymous home redirects to login
+  ---
+  duration_ms: 6.712691
+  type: 'test'
+  ...
+# Subtest: AC-1 HTTP-03: Authenticated home redirects to events
+ok 3 - AC-1 HTTP-03: Authenticated home redirects to events
+  ---
+  duration_ms: 7.018596
+  type: 'test'
+  ...
+# Subtest: AC-2 HTTP-04: Invalid login is rejected
+ok 4 - AC-2 HTTP-04: Invalid login is rejected
+  ---
+  duration_ms: 380.894359
+  type: 'test'
+  ...
+# Subtest: HTTP-05: Current user is returned
+ok 5 - HTTP-05: Current user is returned
+  ---
+  duration_ms: 7.333467
+  type: 'test'
+  ...
+# Subtest: HTTP-06: Anonymous current user is rejected
+ok 6 - HTTP-06: Anonymous current user is rejected
+  ---
+  duration_ms: 2.77758
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE: /events
+ok 7 - HTTP-PAGE: /events
+  ---
+  duration_ms: 7.117821
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE-AUTH: /events
+ok 8 - HTTP-PAGE-AUTH: /events
+  ---
+  duration_ms: 6.75605
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE: /my-registrations
+ok 9 - HTTP-PAGE: /my-registrations
+  ---
+  duration_ms: 8.612772
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE-AUTH: /my-registrations
+ok 10 - HTTP-PAGE-AUTH: /my-registrations
+  ---
+  duration_ms: 3.457882
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE: /clubs
+ok 11 - HTTP-PAGE: /clubs
+  ---
+  duration_ms: 14.457519
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE-AUTH: /clubs
+ok 12 - HTTP-PAGE-AUTH: /clubs
+  ---
+  duration_ms: 2.594884
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE: /recommendations
+ok 13 - HTTP-PAGE: /recommendations
+  ---
+  duration_ms: 5.74905
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE-AUTH: /recommendations
+ok 14 - HTTP-PAGE-AUTH: /recommendations
+  ---
+  duration_ms: 2.038003
+  type: 'test'
+  ...
+# Subtest: HTTP-API: /api/events
+ok 15 - HTTP-API: /api/events
+  ---
+  duration_ms: 9.695617
+  type: 'test'
+  ...
+# Subtest: HTTP-API-AUTH: /api/events
+ok 16 - HTTP-API-AUTH: /api/events
+  ---
+  duration_ms: 3.230335
+  type: 'test'
+  ...
+# Subtest: HTTP-API: /api/clubs
+ok 17 - HTTP-API: /api/clubs
+  ---
+  duration_ms: 10.337642
+  type: 'test'
+  ...
+# Subtest: HTTP-API-AUTH: /api/clubs
+ok 18 - HTTP-API-AUTH: /api/clubs
+  ---
+  duration_ms: 2.249025
+  type: 'test'
+  ...
+# Subtest: HTTP-API: /api/my-registrations
+ok 19 - HTTP-API: /api/my-registrations
+  ---
+  duration_ms: 7.314949
+  type: 'test'
+  ...
+# Subtest: HTTP-API-AUTH: /api/my-registrations
+ok 20 - HTTP-API-AUTH: /api/my-registrations
+  ---
+  duration_ms: 1.794879
+  type: 'test'
+  ...
+# Subtest: AC-14 HTTP-07: Recommendations use fallback
+ok 21 - AC-14 HTTP-07: Recommendations use fallback
+  ---
+  duration_ms: 21.592983
+  type: 'test'
+  ...
+# Subtest: HTTP-08: Member cannot manage events
+ok 22 - HTTP-08: Member cannot manage events
+  ---
+  duration_ms: 2.481229
+  type: 'test'
+  ...
+# Subtest: HTTP-09: Member cannot open organizer page
+ok 23 - HTTP-09: Member cannot open organizer page
+  ---
+  duration_ms: 3.599026
+  type: 'test'
+  ...
+# Subtest: HTTP-10: Organizer page is accessible
+ok 24 - HTTP-10: Organizer page is accessible
+  ---
+  duration_ms: 7.579309
+  type: 'test'
+  ...
+# Subtest: HTTP-11: Organizer lists events
+ok 25 - HTTP-11: Organizer lists events
+  ---
+  duration_ms: 7.784859
+  type: 'test'
+  ...
+# Subtest: AC-8 HTTP-12: Organizer creates event
+ok 26 - AC-8 HTTP-12: Organizer creates event
+  ---
+  duration_ms: 7.825863
+  type: 'test'
+  ...
+# Subtest: AC-9 HTTP-13: Organizer updates event
+ok 27 - AC-9 HTTP-13: Organizer updates event
+  ---
+  duration_ms: 12.475297
+  type: 'test'
+  ...
+# Subtest: AC-4 AC-21 HTTP-14: Member registers for event
+ok 28 - AC-4 AC-21 HTTP-14: Member registers for event
+  ---
+  duration_ms: 10.850626
+  type: 'test'
+  ...
+# Subtest: AC-6 AC-23 HTTP-15: Duplicate registration is rejected
+ok 29 - AC-6 AC-23 HTTP-15: Duplicate registration is rejected
+  ---
+  duration_ms: 6.778172
+  type: 'test'
+  ...
+# Subtest: HTTP-16: Registration belongs to current user
+ok 30 - HTTP-16: Registration belongs to current user
+  ---
+  duration_ms: 7.733707
+  type: 'test'
+  ...
+# Subtest: AC-25 HTTP-17: Another user cannot cancel registration
+ok 31 - AC-25 HTTP-17: Another user cannot cancel registration
+  ---
+  duration_ms: 7.505934
+  type: 'test'
+  ...
+# Subtest: AC-26 HTTP-18: Anonymous cancellation is rejected
+ok 32 - AC-26 HTTP-18: Anonymous cancellation is rejected
+  ---
+  duration_ms: 2.160323
+  type: 'test'
+  ...
+# Subtest: AC-7 AC-24 HTTP-19: Owner cancels registration
+ok 33 - AC-7 AC-24 HTTP-19: Owner cancels registration
+  ---
+  duration_ms: 8.410846
+  type: 'test'
+  ...
+# Subtest: AC-28 HTTP-20: Invalid registration body
+ok 34 - AC-28 HTTP-20: Invalid registration body
+  ---
+  duration_ms: 8.209749
+  type: 'test'
+  ...
+# Subtest: HTTP-ID: Reject invalid ID abc
+ok 35 - HTTP-ID: Reject invalid ID abc
+  ---
+  duration_ms: 14.488803
+  type: 'test'
+  ...
+# Subtest: HTTP-ID: Reject invalid ID 0
+ok 36 - HTTP-ID: Reject invalid ID 0
+  ---
+  duration_ms: 7.758028
+  type: 'test'
+  ...
+# Subtest: HTTP-ID: Reject invalid ID 2147483648
+ok 37 - HTTP-ID: Reject invalid ID 2147483648
+  ---
+  duration_ms: 8.004912
+  type: 'test'
+  ...
+# Subtest: AC-27 HTTP-21: Missing event returns 404
+ok 38 - AC-27 HTTP-21: Missing event returns 404
+  ---
+  duration_ms: 3.410565
+  type: 'test'
+  ...
+# Subtest: HTTP-22: Invalid event returns 422
+ok 39 - HTTP-22: Invalid event returns 422
+  ---
+  duration_ms: 6.980003
+  type: 'test'
+  ...
+# Subtest: AC-11 HTTP-23: Organizer cancels event
+ok 40 - AC-11 HTTP-23: Organizer cancels event
+  ---
+  duration_ms: 7.305514
+  type: 'test'
+  ...
+# Subtest: AC-11 AC-29 HTTP-24: Cancelled event rejects registration
+ok 41 - AC-11 AC-29 HTTP-24: Cancelled event rejects registration
+  ---
+  duration_ms: 3.187692
+  type: 'test'
+  ...
+# Event API error: Error: Internal test failure
+#     at Object.<anonymous> (/workspaces/webdev-121326022/test/postgres/http.test.js:602:15)
+#     at Object.apply (node:internal/test_runner/mock/mock:765:20)
+#     at /workspaces/webdev-121326022/src/routes/events.postgres.js:55:39
+#     at Layer.handleRequest (/workspaces/webdev-121326022/node_modules/router/lib/layer.js:169:33)
+#     at next (/workspaces/webdev-121326022/node_modules/router/lib/route.js:163:13)
+#     at requireAuth (/workspaces/webdev-121326022/src/middleware/auth.js:3:12)
+#     at Layer.handleRequest (/workspaces/webdev-121326022/node_modules/router/lib/layer.js:169:33)
+#     at next (/workspaces/webdev-121326022/node_modules/router/lib/route.js:163:13)
+#     at Route.dispatch (/workspaces/webdev-121326022/node_modules/router/lib/route.js:123:3)
+#     at handle (/workspaces/webdev-121326022/node_modules/router/index.js:449:11)
+# Subtest: HTTP-ERROR: /api/events
+ok 42 - HTTP-ERROR: /api/events
+  ---
+  duration_ms: 6.430501
+  type: 'test'
+  ...
+# Club listing failed
+# Subtest: HTTP-ERROR: /api/clubs
+ok 43 - HTTP-ERROR: /api/clubs
+  ---
+  duration_ms: 6.539612
+  type: 'test'
+  ...
+# Organizer API error: Error: Internal test failure
+#     at Object.<anonymous> (/workspaces/webdev-121326022/test/postgres/http.test.js:602:15)
+#     at Object.apply (node:internal/test_runner/mock/mock:765:20)
+#     at /workspaces/webdev-121326022/src/routes/organizer.postgres.js:67:32
+#     at Layer.handleRequest (/workspaces/webdev-121326022/node_modules/router/lib/layer.js:169:33)
+#     at next (/workspaces/webdev-121326022/node_modules/router/lib/route.js:163:13)
+#     at /workspaces/webdev-121326022/src/middleware/auth.js:18:14
+#     at requireAuth (/workspaces/webdev-121326022/src/middleware/auth.js:3:12)
+#     at requireOrganizer (/workspaces/webdev-121326022/src/middleware/auth.js:16:10)
+#     at Layer.handleRequest (/workspaces/webdev-121326022/node_modules/router/lib/layer.js:169:33)
+#     at next (/workspaces/webdev-121326022/node_modules/router/lib/route.js:163:13)
+# Subtest: HTTP-ERROR: /api/organizer/events
+ok 44 - HTTP-ERROR: /api/organizer/events
+  ---
+  duration_ms: 3.959769
+  type: 'test'
+  ...
+# Recommendation service failed
+# Subtest: HTTP-ERROR: /api/recommendations
+ok 45 - HTTP-ERROR: /api/recommendations
+  ---
+  duration_ms: 3.286521
+  type: 'test'
+  ...
+# Subtest: HTTP-ERROR: /api/auth/google/status
+ok 46 - HTTP-ERROR: /api/auth/google/status
+  ---
+  duration_ms: 7.355395
+  type: 'test'
+  ...
+# Subtest: HTTP-25: Authentication failure is sanitized
+ok 47 - HTTP-25: Authentication failure is sanitized
+  ---
+  duration_ms: 3.60129
+  type: 'test'
+  ...
+# Subtest: HTTP-26: Google status and CSRF token
+ok 48 - HTTP-26: Google status and CSRF token
+  ---
+  duration_ms: 5.710475
+  type: 'test'
+  ...
+# Subtest: HTTP-27: Anonymous Google linking is rejected
+ok 49 - HTTP-27: Anonymous Google linking is rejected
+  ---
+  duration_ms: 1.54826
+  type: 'test'
+  ...
+# Subtest: HTTP-28: Invalid CSRF token is rejected
+ok 50 - HTTP-28: Invalid CSRF token is rejected
+  ---
+  duration_ms: 2.259074
+  type: 'test'
+  ...
+# Subtest: AC-12 HTTP-29: Google linking callback
+ok 51 - AC-12 HTTP-29: Google linking callback
+  ---
+  duration_ms: 16.495832
+  type: 'test'
+  ...
+# Subtest: AC-12 HTTP-30: Google login callback
+ok 52 - AC-12 HTTP-30: Google login callback
+  ---
+  duration_ms: 15.426547
+  type: 'test'
+  ...
+# Subtest: REQ-20: Google OAuth session authenticates MCP and logout revokes access
+ok 53 - REQ-20: Google OAuth session authenticates MCP and logout revokes access
+  ---
+  duration_ms: 18.085337
+  type: 'test'
+  ...
+# Subtest: HTTP-31: Missing OAuth flow is rejected
+ok 54 - HTTP-31: Missing OAuth flow is rejected
+  ---
+  duration_ms: 1.305593
+  type: 'test'
+  ...
+# Subtest: AC-20 HTTP-32: Logout destroys session
+ok 55 - AC-20 HTTP-32: Logout destroys session
+  ---
+  duration_ms: 4.094777
+  type: 'test'
+  ...
+# Subtest: AC-30 PostgreSQL concurrent HTTP registrations return 201 and 409
+ok 56 - AC-30 PostgreSQL concurrent HTTP registrations return 201 and 409
+  ---
+  duration_ms: 716.316886
+  type: 'test'
+  ...
+# Subtest: AC-27 PostgreSQL nonexistent records return 404 without database changes
+ok 57 - AC-27 PostgreSQL nonexistent records return 404 without database changes
+  ---
+  duration_ms: 654.196267
+  type: 'test'
+  ...
+# Subtest: REQ-19: HTTP event details use the shared service
+ok 58 - REQ-19: HTTP event details use the shared service
+  ---
+  duration_ms: 319.85496
+  type: 'test'
+  ...
+# Subtest: REQ-19: HTTP available places use the shared service
+ok 59 - REQ-19: HTTP available places use the shared service
+  ---
+  duration_ms: 367.561151
+  type: 'test'
+  ...
+# Subtest: REQ-19: Event detail endpoints require authentication
+ok 60 - REQ-19: Event detail endpoints require authentication
+  ---
+  duration_ms: 2.598886
+  type: 'test'
+  ...
+# Subtest: REQ-19: Event detail endpoints reject invalid IDs
+ok 61 - REQ-19: Event detail endpoints reject invalid IDs
+  ---
+  duration_ms: 375.235476
+  type: 'test'
+  ...
+# Subtest: REQ-19: Event detail endpoints hide nonexistent events
+ok 62 - REQ-19: Event detail endpoints hide nonexistent events
+  ---
+  duration_ms: 329.27661
+  type: 'test'
+  ...
+# Subtest: REQ-19: HTTP hides unpublished and cancelled events
+ok 63 - REQ-19: HTTP hides unpublished and cancelled events
+  ---
+  duration_ms: 684.256644
+  type: 'test'
+  ...
+# Subtest: REQ-19: Real service returns visible event details
+ok 64 - REQ-19: Real service returns visible event details
+  ---
+  duration_ms: 338.175744
+  type: 'test'
+  ...
+# Subtest: REQ-19: Real service returns available places
+ok 65 - REQ-19: Real service returns available places
+  ---
+  duration_ms: 320.800749
+  type: 'test'
+  ...
+1..65
+# tests 65
+# suites 0
+# pass 65
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6084.199875

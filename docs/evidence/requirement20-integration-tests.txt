@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: AUTH-01: Valid member credentials
+ok 1 - AUTH-01: Valid member credentials
+  ---
+  duration_ms: 424.327037
+  type: 'test'
+  ...
+# Subtest: AUTH-02: Valid organizer credentials
+ok 2 - AUTH-02: Valid organizer credentials
+  ---
+  duration_ms: 349.660323
+  type: 'test'
+  ...
+# Subtest: AUTH-03: Missing email
+ok 3 - AUTH-03: Missing email
+  ---
+  duration_ms: 0.276063
+  type: 'test'
+  ...
+# Subtest: AUTH-04: Missing password
+ok 4 - AUTH-04: Missing password
+  ---
+  duration_ms: 0.129442
+  type: 'test'
+  ...
+# Subtest: AUTH-05: Unknown user
+ok 5 - AUTH-05: Unknown user
+  ---
+  duration_ms: 3.553974
+  type: 'test'
+  ...
+# Subtest: AUTH-06: Incorrect password
+ok 6 - AUTH-06: Incorrect password
+  ---
+  duration_ms: 306.601401
+  type: 'test'
+  ...
+# Subtest: CLUB-01: Returns public club information
+ok 7 - CLUB-01: Returns public club information
+  ---
+  duration_ms: 4.537369
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-01: Valid signed session
+ok 8 - MCP-AUTH-01: Valid signed session
+  ---
+  duration_ms: 8.542567
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-02: Missing session token
+ok 9 - MCP-AUTH-02: Missing session token
+  ---
+  duration_ms: 0.807545
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-03: Invalid token prefix
+ok 10 - MCP-AUTH-03: Invalid token prefix
+  ---
+  duration_ms: 4.662113
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-04: Missing signing secret
+ok 11 - MCP-AUTH-04: Missing signing secret
+  ---
+  duration_ms: 3.328733
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-05: Empty signing secret
+ok 12 - MCP-AUTH-05: Empty signing secret
+  ---
+  duration_ms: 3.140437
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-06: Missing signature separator
+ok 13 - MCP-AUTH-06: Missing signature separator
+  ---
+  duration_ms: 4.935579
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-07: Invalid signature length
+ok 14 - MCP-AUTH-07: Invalid signature length
+  ---
+  duration_ms: 3.252357
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-08: Invalid signature content
+ok 15 - MCP-AUTH-08: Invalid signature content
+  ---
+  duration_ms: 3.417865
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-09: Expired session
+ok 16 - MCP-AUTH-09: Expired session
+  ---
+  duration_ms: 5.785571
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-10: Deleted session
+ok 17 - MCP-AUTH-10: Deleted session
+  ---
+  duration_ms: 4.195097
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH: Invalid session user ID undefined
+ok 18 - MCP-AUTH: Invalid session user ID undefined
+  ---
+  duration_ms: 4.330072
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH: Invalid session user ID null
+ok 19 - MCP-AUTH: Invalid session user ID null
+  ---
+  duration_ms: 6.820463
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH: Invalid session user ID 1
+ok 20 - MCP-AUTH: Invalid session user ID 1
+  ---
+  duration_ms: 3.579515
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH: Invalid session user ID 0
+ok 21 - MCP-AUTH: Invalid session user ID 0
+  ---
+  duration_ms: 3.370052
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH: Invalid session user ID -1
+ok 22 - MCP-AUTH: Invalid session user ID -1
+  ---
+  duration_ms: 3.29882
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH: Invalid session user ID 1.5
+ok 23 - MCP-AUTH: Invalid session user ID 1.5
+  ---
+  duration_ms: 3.553109
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH: Invalid session user ID 2147483648
+ok 24 - MCP-AUTH: Invalid session user ID 2147483648
+  ---
+  duration_ms: 3.465687
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-11: Session without user
+ok 25 - MCP-AUTH-11: Session without user
+  ---
+  duration_ms: 3.818836
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-12: Nonexistent user
+ok 26 - MCP-AUTH-12: Nonexistent user
+  ---
+  duration_ms: 11.626829
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-13: Administrator role forbidden
+ok 27 - MCP-AUTH-13: Administrator role forbidden
+  ---
+  duration_ms: 6.045192
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-14: Unsupported role forbidden
+ok 28 - MCP-AUTH-14: Unsupported role forbidden
+  ---
+  duration_ms: 3.469857
+  type: 'test'
+  ...
+# Subtest: AC-15 PG-MCP-01: List upcoming events
+ok 29 - AC-15 PG-MCP-01: List upcoming events
+  ---
+  duration_ms: 535.445546
+  type: 'test'
+  ...
+# Subtest: AC-15 PG-MCP-02: Get event details
+ok 30 - AC-15 PG-MCP-02: Get event details
+  ---
+  duration_ms: 78.732339
+  type: 'test'
+  ...
+# Subtest: AC-15 PG-MCP-03: Get available places
+ok 31 - AC-15 PG-MCP-03: Get available places
+  ---
+  duration_ms: 79.097131
+  type: 'test'
+  ...
+# Subtest: PG-MCP-04: List active clubs
+ok 32 - PG-MCP-04: List active clubs
+  ---
+  duration_ms: 105.983937
+  type: 'test'
+  ...
+# Subtest: PG-MCP-05: Reject missing token
+ok 33 - PG-MCP-05: Reject missing token
+  ---
+  duration_ms: 94.670238
+  type: 'test'
+  ...
+# Subtest: PG-MCP-06: Reject invalid token
+ok 34 - PG-MCP-06: Reject invalid token
+  ---
+  duration_ms: 93.064423
+  type: 'test'
+  ...
+# Subtest: PG-MCP-07: Reject tampered session signature
+ok 35 - PG-MCP-07: Reject tampered session signature
+  ---
+  duration_ms: 101.703343
+  type: 'test'
+  ...
+# Subtest: PG-MCP-08: Reject invalid event ID
+ok 36 - PG-MCP-08: Reject invalid event ID
+  ---
+  duration_ms: 114.679987
+  type: 'test'
+  ...
+# Subtest: PG-MCP-09: Reject unexpected arguments
+ok 37 - PG-MCP-09: Reject unexpected arguments
+  ---
+  duration_ms: 122.553359
+  type: 'test'
+  ...
+# Subtest: PG-MCP-10: Reject nonexistent event
+ok 38 - PG-MCP-10: Reject nonexistent event
+  ---
+  duration_ms: 121.323058
+  type: 'test'
+  ...
+# Subtest: PG-MCP-11: Reject cancelled event
+ok 39 - PG-MCP-11: Reject cancelled event
+  ---
+  duration_ms: 160.608174
+  type: 'test'
+  ...
+# Subtest: PG-MCP-12: All project tools require authentication
+ok 40 - PG-MCP-12: All project tools require authentication
+  ---
+  duration_ms: 316.156305
+  type: 'test'
+  ...
+# Subtest: REQ-20: Valid HTTP member session authenticates MCP
+ok 41 - REQ-20: Valid HTTP member session authenticates MCP
+  ---
+  duration_ms: 421.86624
+  type: 'test'
+  ...
+# Subtest: REQ-20: Administrator session cannot authenticate MCP
+ok 42 - REQ-20: Administrator session cannot authenticate MCP
+  ---
+  duration_ms: 341.794786
+  type: 'test'
+  ...
+# Subtest: REQ-20: Missing session token is rejected
+ok 43 - REQ-20: Missing session token is rejected
+  ---
+  duration_ms: 0.403586
+  type: 'test'
+  ...
+# Subtest: REQ-20: Invalid session token is rejected
+ok 44 - REQ-20: Invalid session token is rejected
+  ---
+  duration_ms: 0.45598
+  type: 'test'
+  ...
+# Subtest: REQ-20: Logout revokes MCP session access
+ok 45 - REQ-20: Logout revokes MCP session access
+  ---
+  duration_ms: 385.772556
+  type: 'test'
+  ...
+# Subtest: REQ-20: Legacy static credentials are rejected
+ok 46 - REQ-20: Legacy static credentials are rejected
+  ---
+  duration_ms: 379.013361
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5096.493238

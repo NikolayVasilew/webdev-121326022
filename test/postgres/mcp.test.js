@@ -1,8 +1,8 @@
 
-const { test } = require('node:test');
+const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
-const crypto = require('node:crypto');
+
 
 const testUrl = process.env.TEST_DATABASE_URL;
 
@@ -22,12 +22,67 @@ if (
   throw new Error('Unsafe test database');
 }
 
-const token = crypto.randomBytes(32).toString('hex');
+process.env.DATABASE_URL = testUrl;
+process.env.NODE_ENV = 'test';
+process.env.SESSION_SECRET = 'mcp-integration-test-only-secret';
 
-const tokenHash = crypto
-  .createHash('sha256')
-  .update(token)
-  .digest('hex');
+const { app } = require('../../src/server.postgres');
+const { closePool } = require('../../src/data/postgres/database');
+
+let server;
+let baseUrl;
+let cookie;
+let token;
+
+before(async () => {
+  app.locals.databaseReady = true;
+
+  await new Promise(resolve => {
+    server = app.listen(0, '127.0.0.1', resolve);
+  });
+
+  baseUrl = `http://127.0.0.1:${server.address().port}`;
+
+  const response = await fetch(`${baseUrl}/api/login`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      email: 'member@example.test',
+      password: 'LocalTestMember123!'
+    })
+  });
+
+  assert.equal(response.status, 200);
+
+  cookie = response.headers.get('set-cookie').split(';')[0];
+
+  assert.ok(cookie.startsWith('connect.sid='));
+
+  token = decodeURIComponent(
+    cookie.slice('connect.sid='.length)
+  );
+});
+
+after(async () => {
+  try {
+    if (cookie) {
+      const response = await fetch(`${baseUrl}/api/logout`, {
+        method: 'POST',
+        headers: { Cookie: cookie }
+      });
+
+      assert.equal(response.status, 200);
+    }
+  } finally {
+    if (server) {
+      await new Promise(resolve => server.close(resolve));
+    }
+
+    await closePool();
+  }
+});
 
 function callTool(name, args = {}, overrides = {}) {
   return new Promise((resolve, reject) => {
@@ -38,9 +93,10 @@ function callTool(name, args = {}, overrides = {}) {
         env: {
           ...process.env,
           DATABASE_URL: testUrl,
-          MCP_TOKEN: token,
-          MCP_TOKEN_SHA256: tokenHash,
-          MCP_USER_ID: '1',
+          MCP_SESSION_TOKEN: token,
+          MCP_TOKEN: '',
+          MCP_TOKEN_SHA256: '',
+          MCP_USER_ID: '',
           ...overrides
         },
         stdio: ['pipe', 'pipe', 'pipe']
@@ -175,7 +231,7 @@ test('PG-MCP-04: List active clubs', async () => {
 test('PG-MCP-05: Reject missing token', async () => {
   assertToolError(
     await callTool('list_upcoming_events', {}, {
-      MCP_TOKEN: ''
+      MCP_SESSION_TOKEN: ''
     }),
     'MCP authentication required'
   );
@@ -184,18 +240,18 @@ test('PG-MCP-05: Reject missing token', async () => {
 test('PG-MCP-06: Reject invalid token', async () => {
   assertToolError(
     await callTool('list_clubs', {}, {
-      MCP_TOKEN: 'invalid-test-token'
+      MCP_SESSION_TOKEN: 'invalid-test-token'
     }),
-    'Invalid MCP credentials'
+    'Invalid MCP session'
   );
 });
 
-test('PG-MCP-07: Reject nonexistent user', async () => {
+test('PG-MCP-07: Reject tampered session signature', async () => {
   assertToolError(
     await callTool('list_upcoming_events', {}, {
-      MCP_USER_ID: '2147483647'
+      MCP_SESSION_TOKEN: token + 'x'
     }),
-    'MCP user not found'
+    'Invalid MCP session'
   );
 });
 
@@ -307,6 +363,7 @@ test('PG-MCP-12: All project tools require authentication', async () => {
   for (const [name, args] of tools) {
     assertToolError(
       await callTool(name, args, {
+        MCP_SESSION_TOKEN: '',
         MCP_TOKEN: '',
         MCP_TOKEN_SHA256: '',
         MCP_USER_ID: ''

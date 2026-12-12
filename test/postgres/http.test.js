@@ -763,6 +763,123 @@ test('AC-12 HTTP-30: Google login callback', async t => {
   assert.equal(response.headers.get('location'), '/events');
 });
 
+
+test('REQ-20: Google OAuth session authenticates MCP and logout revokes access',
+  async t => {
+    const mcpAuth = require(
+      '../../src/services/postgres/mcpAuthService'
+    );
+
+    const previousToken = process.env.MCP_SESSION_TOKEN;
+    let googleCookie;
+
+    try {
+      const me = await request('/api/me', {
+        cookie: memberCookie
+      });
+
+      assert.equal(me.status, 200);
+
+      const { user } = await me.json();
+
+      const start = await request('/auth/google');
+
+      assert.equal(start.status, 302);
+
+      const cookie = start.headers
+        .get('set-cookie')
+        .split(';')[0];
+
+      const url = new URL(
+        start.headers.get('location')
+      );
+
+      const state = url.searchParams.get('state');
+
+      assert.ok(state);
+
+      t.mock.method(
+        googleService,
+        'completeAuthentication',
+        async () => user
+      );
+
+      const response = await request(
+        `/auth/google/callback?state=${encodeURIComponent(state)}&code=test`,
+        { cookie }
+      );
+
+      assert.equal(response.status, 302);
+      assert.equal(
+        response.headers.get('location'),
+        '/events'
+      );
+
+      googleCookie = response.headers
+        .get('set-cookie')
+        .split(';')[0];
+
+      assert.ok(
+        googleCookie.startsWith('connect.sid=')
+      );
+
+      assert.notEqual(googleCookie, cookie);
+
+      const googleMe = await request('/api/me', {
+        cookie: googleCookie
+      });
+
+      assert.equal(googleMe.status, 200);
+
+      const googleData = await googleMe.json();
+
+      assert.equal(googleData.user.id, user.id);
+
+      process.env.MCP_SESSION_TOKEN =
+        decodeURIComponent(
+          googleCookie.slice('connect.sid='.length)
+        );
+
+      const mcpUser =
+        await mcpAuth.authenticateMcpCaller();
+
+      assert.equal(mcpUser.id, user.id);
+      assert.equal(mcpUser.role, 'user');
+
+      const logoutResponse = await request(
+        '/api/logout',
+        {
+          method: 'POST',
+          cookie: googleCookie
+        }
+      );
+
+      assert.equal(logoutResponse.status, 200);
+
+      googleCookie = undefined;
+
+      await assert.rejects(
+        () => mcpAuth.authenticateMcpCaller(),
+        { message: 'Invalid MCP session' }
+      );
+
+    } finally {
+      if (googleCookie) {
+        await request('/api/logout', {
+          method: 'POST',
+          cookie: googleCookie
+        });
+      }
+
+      if (previousToken === undefined) {
+        delete process.env.MCP_SESSION_TOKEN;
+      } else {
+        process.env.MCP_SESSION_TOKEN = previousToken;
+      }
+    }
+  }
+);
+
 test('HTTP-31: Missing OAuth flow is rejected', async () => {
   const response = await request('/auth/google/callback');
 

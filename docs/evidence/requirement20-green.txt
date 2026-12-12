@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: REQ-20: Valid HTTP member session authenticates MCP
+ok 1 - REQ-20: Valid HTTP member session authenticates MCP
+  ---
+  duration_ms: 416.44295
+  type: 'test'
+  ...
+# Subtest: REQ-20: Administrator session cannot authenticate MCP
+ok 2 - REQ-20: Administrator session cannot authenticate MCP
+  ---
+  duration_ms: 363.817948
+  type: 'test'
+  ...
+# Subtest: REQ-20: Missing session token is rejected
+ok 3 - REQ-20: Missing session token is rejected
+  ---
+  duration_ms: 0.428527
+  type: 'test'
+  ...
+# Subtest: REQ-20: Invalid session token is rejected
+ok 4 - REQ-20: Invalid session token is rejected
+  ---
+  duration_ms: 0.562348
+  type: 'test'
+  ...
+# Subtest: REQ-20: Logout revokes MCP session access
+ok 5 - REQ-20: Logout revokes MCP session access
+  ---
+  duration_ms: 376.038767
+  type: 'test'
+  ...
+# Subtest: REQ-20: Legacy static credentials are rejected
+ok 6 - REQ-20: Legacy static credentials are rejected
+  ---
+  duration_ms: 329.634372
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1672.380103

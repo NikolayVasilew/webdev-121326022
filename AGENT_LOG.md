@@ -1545,3 +1545,25 @@ The final implementation was reviewed against the approved plan. Two architectur
   added shared event service functions and HTTP routes,
   updated MCP handlers, added integration tests,
   ran the full regression suite and saved evidence.
+
+## 2026-12-12 · Requirement 20 session authentication
+
+- Goal: Replace static MCP credentials with ordinary
+  authenticated HTTP sessions and prevent administrator
+  access.
+- Delegated: Architecture guidance, regression test design,
+  security review and implementation instructions.
+- Checkpoints: PostgreSQL session migrations, shared session
+  store, signed token verification, hashed session identifiers,
+  role validation, logout revocation, OAuth integration,
+  database outage handling and session cleanup.
+- Went wrong: The initial session implementation allowed
+  a stale write to restore a revoked session. A regression
+  test reproduced the problem.
+- Changed by hand: Added revocation markers, conditional
+  session updates, hashed identifiers, cleanup scheduling,
+  integration tests and MCP configuration updates.
+- Verification: 447/447 application tests passed, including
+  219 SQLite tests and 228 PostgreSQL tests.
+- Limitations: Google OAuth integration uses a mocked
+  provider response. Production verification is pending.

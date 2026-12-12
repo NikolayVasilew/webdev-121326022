@@ -108,7 +108,19 @@ test('CLUB-01: Returns public club information', async () => {
 
 // MCP authentication service
 
-async function configureMcp() {
+const sessions = require(
+  '../../src/data/postgres/sessionRepository'
+);
+
+const TEST_SECRET = 'mcp-service-test-only-secret';
+
+const sessionIds = [];
+
+after(async () => {
+  delete process.env.MCP_SESSION_TOKEN;
+});
+
+async function configureMcp(t, options = {}) {
   const result = await query(
     'SELECT id FROM users WHERE email = $1',
     ['member@example.test']
@@ -116,20 +128,49 @@ async function configureMcp() {
 
   assert.ok(result.rows[0]);
 
-  const token = crypto.randomBytes(32).toString('hex');
+  const sid = crypto.randomUUID();
 
-  process.env.MCP_TOKEN = token;
+  sessionIds.push(sid);
 
-  process.env.MCP_TOKEN_SHA256 = crypto
-    .createHash('sha256')
-    .update(token)
-    .digest('hex');
+  const userId = Object.hasOwn(options, 'userId')
+    ? options.userId
+    : result.rows[0].id;
 
-  process.env.MCP_USER_ID = String(result.rows[0].id);
+  const data = Object.hasOwn(options, 'data')
+    ? options.data
+    : { user: { id: userId } };
+
+  const expires = options.expired
+    ? new Date(Date.now() - 60000)
+    : new Date(Date.now() + 60000);
+
+  await sessions.saveSession(sid, data, expires);
+
+  process.env.SESSION_SECRET = TEST_SECRET;
+
+  const signature = crypto
+    .createHmac('sha256', TEST_SECRET)
+    .update(sid)
+    .digest('base64')
+    .replace(/=+$/, '');
+
+  process.env.MCP_SESSION_TOKEN =
+    `s:${sid}.${signature}`;
+
+  t.after(async () => {
+    try {
+      await sessions.deleteSession(sid);
+    } finally {
+      delete process.env.MCP_SESSION_TOKEN;
+      process.env.SESSION_SECRET = TEST_SECRET;
+    }
+  });
+
+  return sid;
 }
 
-test('MCP-AUTH-01: Valid credentials', async () => {
-  await configureMcp();
+test('MCP-AUTH-01: Valid signed session', async (t) => {
+  await configureMcp(t);
 
   const user = await mcp.authenticateMcpCaller();
 
@@ -137,58 +178,161 @@ test('MCP-AUTH-01: Valid credentials', async () => {
   assert.equal(user.role, 'user');
 });
 
-const invalidConfigurations = [
-  ['MCP_TOKEN', ''],
-  ['MCP_TOKEN_SHA256', ''],
-  ['MCP_TOKEN_SHA256', 'invalid-hash'],
-  ['MCP_USER_ID', 'invalid'],
-  ['MCP_USER_ID', '0'],
-  ['MCP_USER_ID', '-1'],
-  ['MCP_USER_ID', '1.5'],
-];
+test('MCP-AUTH-02: Missing session token', async () => {
+  delete process.env.MCP_SESSION_TOKEN;
 
-for (const [index, [key, value]] of invalidConfigurations.entries()) {
-  test(`MCP-AUTH-02.${index + 1}: Invalid ${key}`, async () => {
-    await configureMcp();
+  await assert.rejects(
+    () => mcp.authenticateMcpCaller(),
+    { message: 'MCP authentication required' }
+  );
+});
 
-    process.env[key] = value;
+test('MCP-AUTH-03: Invalid token prefix', async (t) => {
+  await configureMcp(t);
+
+  process.env.MCP_SESSION_TOKEN = 'invalid-token';
+
+  await assert.rejects(
+    () => mcp.authenticateMcpCaller(),
+    { message: 'Invalid MCP session' }
+  );
+});
+
+test('MCP-AUTH-04: Missing signing secret', async (t) => {
+  await configureMcp(t);
+
+  delete process.env.SESSION_SECRET;
+
+  await assert.rejects(
+    () => mcp.authenticateMcpCaller(),
+    { message: 'Invalid MCP session' }
+  );
+});
+
+test('MCP-AUTH-05: Empty signing secret', async (t) => {
+  await configureMcp(t);
+
+  process.env.SESSION_SECRET = ' ';
+
+  await assert.rejects(
+    () => mcp.authenticateMcpCaller(),
+    { message: 'Invalid MCP session' }
+  );
+});
+
+test('MCP-AUTH-06: Missing signature separator', async (t) => {
+  await configureMcp(t);
+
+  process.env.MCP_SESSION_TOKEN = 's:invalid';
+
+  await assert.rejects(
+    () => mcp.authenticateMcpCaller(),
+    { message: 'Invalid MCP session' }
+  );
+});
+
+test('MCP-AUTH-07: Invalid signature length', async (t) => {
+  await configureMcp(t);
+
+  process.env.MCP_SESSION_TOKEN += 'x';
+
+  await assert.rejects(
+    () => mcp.authenticateMcpCaller(),
+    { message: 'Invalid MCP session' }
+  );
+});
+
+test('MCP-AUTH-08: Invalid signature content', async (t) => {
+  await configureMcp(t);
+
+  const token = process.env.MCP_SESSION_TOKEN;
+
+  process.env.MCP_SESSION_TOKEN =
+    token.slice(0, -1) +
+    (token.endsWith('A') ? 'B' : 'A');
+
+  await assert.rejects(
+    () => mcp.authenticateMcpCaller(),
+    { message: 'Invalid MCP session' }
+  );
+});
+
+test('MCP-AUTH-09: Expired session', async (t) => {
+  await configureMcp(t, { expired: true });
+
+  await assert.rejects(
+    () => mcp.authenticateMcpCaller(),
+    { message: 'Invalid MCP session' }
+  );
+});
+
+test('MCP-AUTH-10: Deleted session', async (t) => {
+  const sid = await configureMcp(t);
+
+  await sessions.deleteSession(sid);
+
+  await assert.rejects(
+    () => mcp.authenticateMcpCaller(),
+    { message: 'Invalid MCP session' }
+  );
+});
+
+for (const userId of [
+  undefined,
+  null,
+  '1',
+  0,
+  -1,
+  1.5,
+  2147483648
+]) {
+  test(`MCP-AUTH: Invalid session user ID ${userId}`, async (t) => {
+    await configureMcp(t, { userId });
 
     await assert.rejects(
       () => mcp.authenticateMcpCaller(),
-      { message: 'MCP authentication required' }
+      { message: 'Invalid MCP session' }
     );
   });
 }
 
-test('MCP-AUTH-03: Incorrect token', async () => {
-  await configureMcp();
-
-  process.env.MCP_TOKEN = 'incorrect-token';
+test('MCP-AUTH-11: Session without user', async (t) => {
+  await configureMcp(t, { data: {} });
 
   await assert.rejects(
     () => mcp.authenticateMcpCaller(),
-    { message: 'Invalid MCP credentials' }
+    { message: 'Invalid MCP session' }
   );
 });
 
-test('MCP-AUTH-04: Missing user', async () => {
-  await configureMcp();
-
-  process.env.MCP_USER_ID = '2147483647';
+test('MCP-AUTH-12: Nonexistent user', async (t) => {
+  await configureMcp(t, { userId: 2147483647 });
 
   await assert.rejects(
     () => mcp.authenticateMcpCaller(),
-    { message: 'MCP user not found' }
+    { message: 'Invalid MCP session' }
   );
 });
 
-test('MCP-AUTH-05: Unsupported role', async (t) => {
-  await configureMcp();
+test('MCP-AUTH-13: Administrator role forbidden', async (t) => {
+  await configureMcp(t);
 
   t.mock.method(users, 'findUserById', async () => ({
     id: 1,
-    name: 'Test User',
-    email: 'test@example.test',
+    role: 'admin'
+  }));
+
+  await assert.rejects(
+    () => mcp.authenticateMcpCaller(),
+    { message: 'MCP access forbidden' }
+  );
+});
+
+test('MCP-AUTH-14: Unsupported role forbidden', async (t) => {
+  await configureMcp(t);
+
+  t.mock.method(users, 'findUserById', async () => ({
+    id: 1,
     role: 'unsupported'
   }));
 

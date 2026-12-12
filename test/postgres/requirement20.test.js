@@ -224,3 +224,85 @@ test('REQ-20: Legacy static credentials are rejected',
     }
   }
 );
+
+test(
+  'REQ-20: Stale session write cannot restore a revoked session',
+  async () => {
+    clearCredentials();
+
+    const session = await memberLogin();
+
+    const repository = require(
+      '../../src/data/postgres/sessionRepository'
+    );
+
+    const signedValue = session.token.slice(2);
+
+    const sid = signedValue.slice(
+      0,
+      signedValue.lastIndexOf('.')
+    );
+
+    try {
+      const staleSession =
+        await repository.findSession(sid);
+
+      assert.ok(staleSession);
+
+      await logout(session.cookie);
+
+      await repository.saveSession(
+        sid,
+        staleSession,
+        new Date(Date.now() + 3600000)
+      );
+
+      process.env.MCP_SESSION_TOKEN = session.token;
+
+      await assert.rejects(
+        () => mcpAuth.authenticateMcpCaller(),
+        { message: 'Invalid MCP session' }
+      );
+    } finally {
+      await repository.deleteSession(sid);
+      clearCredentials();
+    }
+  }
+);
+
+test(
+  'REQ-20: Database outage prevents MCP authentication',
+  async () => {
+    clearCredentials();
+
+    const session = await memberLogin();
+
+    try {
+      process.env.MCP_SESSION_TOKEN = session.token;
+
+      const user = await mcpAuth.authenticateMcpCaller();
+
+      assert.equal(user.id, session.user.id);
+
+      await closePool();
+
+      process.env.DATABASE_URL =
+        'postgresql://invalid:invalid@127.0.0.1:59999/invalid';
+
+      await assert.rejects(
+        () => mcpAuth.authenticateMcpCaller()
+      );
+
+    } finally {
+      await closePool();
+
+      process.env.DATABASE_URL = testUrl;
+
+      try {
+        await logout(session.cookie);
+      } finally {
+        clearCredentials();
+      }
+    }
+  }
+);
