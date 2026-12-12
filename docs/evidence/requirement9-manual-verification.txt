@@ -52,3 +52,28 @@ Functions: 95.75%
 Manual production login checks were performed
 before deployment of the new application code.
 Post-deployment verification is still required.
+
+Post-deployment verification:
+Date: 2026-12-12
+Deployed commit: 112cf95
+GitHub Actions CI #37: PASS
+Render Auto-Deploy: PASS
+Production health check: HTTP 200
+
+Local email and password login:
+User ID: 1
+Role: user
+Result: PASS
+
+Google OAuth login:
+User ID: 1
+Role: user
+Result: PASS
+
+Both authentication methods resolve to the same
+internal user account after deployment.
+
+Browser console errors: 0
+Browser console warnings: 0
+
+Requirement 9: PASS
