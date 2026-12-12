@@ -343,6 +343,17 @@ async function completeAuthentication({
     );
   }
 
+  if (
+    typeof user.email !== 'string' ||
+    user.email.trim().toLowerCase() !==
+      profile.email.trim().toLowerCase()
+  ) {
+    throw oauthError(
+      'OAUTH_EMAIL_MISMATCH',
+      'Google email must match your local account email'
+    );
+  }
+
   return user;
 }
 

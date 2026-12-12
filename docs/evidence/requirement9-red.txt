@@ -1,0 +1,97 @@
+TAP version 13
+# Subtest: AC-12 PG-OAUTH-01: Link Google account
+ok 1 - AC-12 PG-OAUTH-01: Link Google account
+  ---
+  duration_ms: 59.610571
+  type: 'test'
+  ...
+# Subtest: AC-12 PG-OAUTH-02: Find linked user
+ok 2 - AC-12 PG-OAUTH-02: Find linked user
+  ---
+  duration_ms: 7.058732
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-03: Unknown Google identity
+ok 3 - PG-OAUTH-03: Unknown Google identity
+  ---
+  duration_ms: 2.004573
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-04: Reject account linked to another user
+ok 4 - PG-OAUTH-04: Reject account linked to another user
+  ---
+  duration_ms: 8.784556
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-05: Reject a different Google account
+ok 5 - PG-OAUTH-05: Reject a different Google account
+  ---
+  duration_ms: 11.943946
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-06: Repeated linking is idempotent
+ok 6 - PG-OAUTH-06: Repeated linking is idempotent
+  ---
+  duration_ms: 12.602132
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-07: Reject nonexistent local user
+ok 7 - PG-OAUTH-07: Reject nonexistent local user
+  ---
+  duration_ms: 3.646596
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-08: Concurrent account linking
+ok 8 - PG-OAUTH-08: Concurrent account linking
+  ---
+  duration_ms: 20.369916
+  type: 'test'
+  ...
+# Subtest: AC-12 PG-OAUTH-09: Reject mismatching Google email
+not ok 9 - AC-12 PG-OAUTH-09: Reject mismatching Google email
+  ---
+  duration_ms: 5.888044
+  type: 'test'
+  location: '/workspaces/webdev-121326022/test/postgres/oauth.test.js:212:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'OAUTH_EMAIL_MISMATCH'
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/oauth.test.js:221:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: AC-12 PG-OAUTH-10: Reject unverified Google email
+not ok 10 - AC-12 PG-OAUTH-10: Reject unverified Google email
+  ---
+  duration_ms: 7.534397
+  type: 'test'
+  location: '/workspaces/webdev-121326022/test/postgres/oauth.test.js:234:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'GOOGLE_EMAIL_NOT_VERIFIED'
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/oauth.test.js:248:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 8
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 281.491949
+RED EXIT CODE: 1

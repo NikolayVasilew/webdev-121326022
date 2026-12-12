@@ -57,6 +57,24 @@ async function linkAccount(userId, profile) {
       );
     }
 
+    if (profile.email_verified !== true) {
+      throw oauthError(
+        'GOOGLE_EMAIL_NOT_VERIFIED',
+        'Google email must be verified'
+      );
+    }
+
+    if (
+      typeof profile.email !== 'string' ||
+      user.email.trim().toLowerCase() !==
+        profile.email.trim().toLowerCase()
+    ) {
+      throw oauthError(
+        'OAUTH_EMAIL_MISMATCH',
+        'Google email must match the local account email'
+      );
+    }
+
     const existingResult = await db.query(`
       SELECT user_id
       FROM oauth_accounts

@@ -1,0 +1,185 @@
+TAP version 13
+# Subtest: GOOGLE-01: Missing configuration
+ok 1 - GOOGLE-01: Missing configuration
+  ---
+  duration_ms: 1.64568
+  type: 'test'
+  ...
+# Subtest: GOOGLE-02: Login authorization request
+ok 2 - GOOGLE-02: Login authorization request
+  ---
+  duration_ms: 1.001331
+  type: 'test'
+  ...
+# Subtest: GOOGLE-03: Linking authorization request
+ok 3 - GOOGLE-03: Linking authorization request
+  ---
+  duration_ms: 0.361512
+  type: 'test'
+  ...
+# Subtest: GOOGLE-04: Invalid authorization mode
+ok 4 - GOOGLE-04: Invalid authorization mode
+  ---
+  duration_ms: 0.163135
+  type: 'test'
+  ...
+# Subtest: GOOGLE-05: Linking requires valid local user
+ok 5 - GOOGLE-05: Linking requires valid local user
+  ---
+  duration_ms: 0.25718
+  type: 'test'
+  ...
+# Subtest: GOOGLE-06: Expired or invalid flow
+ok 6 - GOOGLE-06: Expired or invalid flow
+  ---
+  duration_ms: 0.357268
+  type: 'test'
+  ...
+# Subtest: GOOGLE-07: Invalid state
+ok 7 - GOOGLE-07: Invalid state
+  ---
+  duration_ms: 0.364962
+  type: 'test'
+  ...
+# Subtest: GOOGLE-08: Invalid stored flow mode
+ok 8 - GOOGLE-08: Invalid stored flow mode
+  ---
+  duration_ms: 0.15187
+  type: 'test'
+  ...
+# Subtest: GOOGLE-09: Linking rejects invalid local session
+ok 9 - GOOGLE-09: Linking rejects invalid local session
+  ---
+  duration_ms: 0.506072
+  type: 'test'
+  ...
+# Subtest: GOOGLE-10: Missing authorization code
+ok 10 - GOOGLE-10: Missing authorization code
+  ---
+  duration_ms: 1.101901
+  type: 'test'
+  ...
+# Subtest: GOOGLE-11: Token exchange failure
+ok 11 - GOOGLE-11: Token exchange failure
+  ---
+  duration_ms: 0.623661
+  type: 'test'
+  ...
+# Subtest: GOOGLE-12: Missing ID token
+ok 12 - GOOGLE-12: Missing ID token
+  ---
+  duration_ms: 0.454661
+  type: 'test'
+  ...
+# Subtest: GOOGLE-13: Successful token exchange
+ok 13 - GOOGLE-13: Successful token exchange
+  ---
+  duration_ms: 0.935317
+  type: 'test'
+  ...
+# Subtest: GOOGLE-14: Invalid identity profile
+ok 14 - GOOGLE-14: Invalid identity profile
+  ---
+  duration_ms: 0.347015
+  type: 'test'
+  ...
+# Subtest: GOOGLE-15: Invalid issuer
+ok 15 - GOOGLE-15: Invalid issuer
+  ---
+  duration_ms: 0.124973
+  type: 'test'
+  ...
+# Subtest: GOOGLE-16: Invalid audience
+ok 16 - GOOGLE-16: Invalid audience
+  ---
+  duration_ms: 0.110441
+  type: 'test'
+  ...
+# Subtest: GOOGLE-17: Expired token
+ok 17 - GOOGLE-17: Expired token
+  ---
+  duration_ms: 0.149126
+  type: 'test'
+  ...
+# Subtest: GOOGLE-18: Unverified email
+ok 18 - GOOGLE-18: Unverified email
+  ---
+  duration_ms: 2.452394
+  type: 'test'
+  ...
+# Subtest: GOOGLE-19: Invalid nonce
+ok 19 - GOOGLE-19: Invalid nonce
+  ---
+  duration_ms: 0.223282
+  type: 'test'
+  ...
+# Subtest: GOOGLE-20: Valid identity
+ok 20 - GOOGLE-20: Valid identity
+  ---
+  duration_ms: 0.50618
+  type: 'test'
+  ...
+# Subtest: GOOGLE-21: Verify Google identity
+ok 21 - GOOGLE-21: Verify Google identity
+  ---
+  duration_ms: 0.756755
+  type: 'test'
+  ...
+# Subtest: AC-12 GOOGLE-22: Successful account linking
+ok 22 - AC-12 GOOGLE-22: Successful account linking
+  ---
+  duration_ms: 2.975848
+  type: 'test'
+  ...
+# Subtest: AC-12 GOOGLE-23: Login with linked account
+ok 23 - AC-12 GOOGLE-23: Login with linked account
+  ---
+  duration_ms: 0.324168
+  type: 'test'
+  ...
+# Subtest: GOOGLE-24: Login with unlinked account
+ok 24 - GOOGLE-24: Login with unlinked account
+  ---
+  duration_ms: 0.262828
+  type: 'test'
+  ...
+# Subtest: GOOGLE-25: Default Google client
+ok 25 - GOOGLE-25: Default Google client
+  ---
+  duration_ms: 0.674419
+  type: 'test'
+  ...
+# Subtest: GOOGLE-26: Default fetch client
+ok 26 - GOOGLE-26: Default fetch client
+  ---
+  duration_ms: 1.387434
+  type: 'test'
+  ...
+# Subtest: AC-12 GOOGLE-27: Reject login with mismatching email
+not ok 27 - AC-12 GOOGLE-27: Reject login with mismatching email
+  ---
+  duration_ms: 0.815906
+  type: 'test'
+  location: '/workspaces/webdev-121326022/test/postgres/google-service.test.js:438:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'OAUTH_EMAIL_MISMATCH'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/google-service.test.js:449:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 26
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 187.832231
+RED EXIT CODE: 1

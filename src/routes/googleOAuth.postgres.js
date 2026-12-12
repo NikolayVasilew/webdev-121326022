@@ -91,6 +91,21 @@ function validCsrfToken(expected, received) {
 
 // Convert OAuth errors into HTTP responses.
 function handleOAuthError(res, error) {
+
+  if (error.code === 'OAUTH_EMAIL_MISMATCH') {
+    return res.status(403).json({
+      code: error.code,
+      error: 'Google email must match your local account email',
+    });
+  }
+
+  if (error.code === 'GOOGLE_EMAIL_NOT_VERIFIED') {
+    return res.status(403).json({
+      code: error.code,
+      error: 'Google email must be verified',
+    });
+  }
+
   if (error.code === 'OAUTH_NOT_CONFIGURED') {
     return res.status(503).json({
       code: 'OAUTH_NOT_CONFIGURED',

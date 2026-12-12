@@ -55,6 +55,18 @@ async function createUser() {
   return id;
 }
 
+async function matchingProfile(userId) {
+  const result = await query(
+    'SELECT email FROM users WHERE id = $1',
+    [userId]
+  );
+
+  return {
+    ...profile(),
+    email: result.rows[0].email
+  };
+}
+
 function profile() {
   return {
     sub: `google-${randomUUID()}`,
@@ -78,7 +90,7 @@ after(async () => {
 
 test('AC-12 PG-OAUTH-01: Link Google account', async () => {
   const userId = await createUser();
-  const identity = profile();
+  const identity = await matchingProfile(userId);
 
   const user = await oauth.linkAccount(
     userId,
@@ -98,7 +110,7 @@ test('AC-12 PG-OAUTH-01: Link Google account', async () => {
 
 test('AC-12 PG-OAUTH-02: Find linked user', async () => {
   const userId = await createUser();
-  const identity = profile();
+  const identity = await matchingProfile(userId);
 
   await oauth.linkAccount(userId, identity);
 
@@ -123,12 +135,16 @@ test('PG-OAUTH-03: Unknown Google identity', async () => {
 test('PG-OAUTH-04: Reject account linked to another user', async () => {
   const firstUser = await createUser();
   const secondUser = await createUser();
-  const identity = profile();
+  const identity = await matchingProfile(firstUser);
+  const secondIdentity = {
+    ...await matchingProfile(secondUser),
+    sub: identity.sub
+  };
 
   await oauth.linkAccount(firstUser, identity);
 
   await assert.rejects(
-    oauth.linkAccount(secondUser, identity),
+    oauth.linkAccount(secondUser, secondIdentity),
     {
       code: 'OAUTH_ACCOUNT_ALREADY_LINKED'
     }
@@ -138,10 +154,10 @@ test('PG-OAUTH-04: Reject account linked to another user', async () => {
 test('PG-OAUTH-05: Reject a different Google account', async () => {
   const userId = await createUser();
 
-  await oauth.linkAccount(userId, profile());
+  await oauth.linkAccount(userId, await matchingProfile(userId));
 
   await assert.rejects(
-    oauth.linkAccount(userId, profile()),
+    oauth.linkAccount(userId, await matchingProfile(userId)),
     {
       code: 'OAUTH_PROVIDER_ALREADY_LINKED'
     }
@@ -150,7 +166,7 @@ test('PG-OAUTH-05: Reject a different Google account', async () => {
 
 test('PG-OAUTH-06: Repeated linking is idempotent', async () => {
   const userId = await createUser();
-  const identity = profile();
+  const identity = await matchingProfile(userId);
 
   await oauth.linkAccount(userId, identity);
   await oauth.linkAccount(userId, identity);
@@ -176,11 +192,15 @@ test('PG-OAUTH-07: Reject nonexistent local user', async () => {
 test('PG-OAUTH-08: Concurrent account linking', async () => {
   const firstUser = await createUser();
   const secondUser = await createUser();
-  const identity = profile();
+  const identity = await matchingProfile(firstUser);
+  const secondIdentity = {
+    ...await matchingProfile(secondUser),
+    sub: identity.sub
+  };
 
   const results = await Promise.allSettled([
     oauth.linkAccount(firstUser, identity),
-    oauth.linkAccount(secondUser, identity)
+    oauth.linkAccount(secondUser, secondIdentity)
   ]);
 
   const successful = results.filter(
@@ -207,4 +227,93 @@ test('PG-OAUTH-08: Concurrent account linking', async () => {
   `, ['google', identity.sub]);
 
   assert.equal(Number(result.rows[0].count), 1);
+});
+
+test('AC-12 PG-OAUTH-09: Reject mismatching Google email', async () => {
+  const userId = await createUser();
+
+  const identity = {
+    ...profile(),
+    email: `${randomUUID()}@different.example.test`,
+    email_verified: true
+  };
+
+  await assert.rejects(
+    oauth.linkAccount(userId, identity),
+    { code: 'OAUTH_EMAIL_MISMATCH' }
+  );
+
+  const account = await oauth.findByUserId(
+    userId,
+    'google'
+  );
+
+  assert.equal(account, undefined);
+});
+
+test('AC-12 PG-OAUTH-10: Reject unverified Google email', async () => {
+  const userId = await createUser();
+
+  const result = await query(
+    'SELECT email FROM users WHERE id = $1',
+    [userId]
+  );
+
+  const identity = {
+    ...profile(),
+    email: result.rows[0].email,
+    email_verified: false
+  };
+
+  await assert.rejects(
+    oauth.linkAccount(userId, identity),
+    { code: 'GOOGLE_EMAIL_NOT_VERIFIED' }
+  );
+
+  const account = await oauth.findByUserId(
+    userId,
+    'google'
+  );
+
+  assert.equal(account, undefined);
+});
+
+test('AC-12 PG-OAUTH-11: Normalize matching Google email', async () => {
+  const userId = await createUser();
+  const identity = await matchingProfile(userId);
+
+  identity.email = ` ${identity.email.toUpperCase()} `;
+
+  const user = await oauth.linkAccount(
+    userId,
+    identity
+  );
+
+  assert.equal(user.id, userId);
+
+  const linkedUser = await oauth.findByProviderSubject(
+    'google',
+    identity.sub
+  );
+
+  assert.equal(linkedUser.id, userId);
+});
+
+test('AC-12 PG-OAUTH-12: Reject invalid Google email type', async () => {
+  const userId = await createUser();
+
+  const identity = {
+    ...await matchingProfile(userId),
+    email: null
+  };
+
+  await assert.rejects(
+    oauth.linkAccount(userId, identity),
+    { code: 'OAUTH_EMAIL_MISMATCH' }
+  );
+
+  assert.equal(
+    await oauth.findByUserId(userId, 'google'),
+    undefined
+  );
 });

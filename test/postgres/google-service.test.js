@@ -342,7 +342,11 @@ test('GOOGLE-21: Verify Google identity', async () => {
 });
 
 test('AC-12 GOOGLE-22: Successful account linking', async (t) => {
-  const user = { id: 1, role: 'user' };
+  const user = {
+    id: 1,
+    role: 'user',
+    email: 'google@example.test'
+  };
 
   const link = t.mock.method(
     repository,
@@ -367,7 +371,11 @@ test('AC-12 GOOGLE-22: Successful account linking', async (t) => {
 });
 
 test('AC-12 GOOGLE-23: Login with linked account', async (t) => {
-  const user = { id: 1, role: 'user' };
+  const user = {
+    id: 1,
+    role: 'user',
+    email: 'google@example.test'
+  };
 
   t.mock.method(
     repository,
@@ -433,4 +441,73 @@ test('GOOGLE-26: Default fetch client', async (t) => {
   );
 
   assert.equal(result, 'test-id-token');
+});
+
+test('AC-12 GOOGLE-27: Reject login with mismatching email', async (t) => {
+  t.mock.method(
+    repository,
+    'findByProviderSubject',
+    async () => ({
+      id: 1,
+      role: 'user',
+      email: 'different@example.test'
+    })
+  );
+
+  await assert.rejects(
+    () => oauth.completeAuthentication({
+      code: 'test-code',
+      state: 'test-state',
+      flow: validFlow(),
+      fetchClient: fakeFetch(),
+      googleClient: fakeGoogle()
+    }),
+    { code: 'OAUTH_EMAIL_MISMATCH' }
+  );
+});
+
+test('AC-12 GOOGLE-28: Normalize matching login email', async (t) => {
+  const user = {
+    id: 1,
+    role: 'user',
+    email: ' GOOGLE@EXAMPLE.TEST '
+  };
+
+  t.mock.method(
+    repository,
+    'findByProviderSubject',
+    async () => user
+  );
+
+  const result = await oauth.completeAuthentication({
+    code: 'test-code',
+    state: 'test-state',
+    flow: validFlow(),
+    fetchClient: fakeFetch(),
+    googleClient: fakeGoogle()
+  });
+
+  assert.deepEqual(result, user);
+});
+
+test('AC-12 GOOGLE-29: Reject missing local email', async (t) => {
+  t.mock.method(
+    repository,
+    'findByProviderSubject',
+    async () => ({
+      id: 1,
+      role: 'user'
+    })
+  );
+
+  await assert.rejects(
+    () => oauth.completeAuthentication({
+      code: 'test-code',
+      state: 'test-state',
+      flow: validFlow(),
+      fetchClient: fakeFetch(),
+      googleClient: fakeGoogle()
+    }),
+    { code: 'OAUTH_EMAIL_MISMATCH' }
+  );
 });

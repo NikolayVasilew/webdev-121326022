@@ -1464,3 +1464,43 @@ The final implementation was reviewed against the approved plan. Two architectur
 - Limitations: Automated scanning cannot prove absolute absence of secrets.
 - Result: No confirmed production secrets were identified within the audit scope.
 - No Git history was rewritten and no scanner rules were disabled.
+
+## 2026-12-12 · Requirement 9: Unified authentication
+
+- Goal: Ensure that local and Google authentication
+  resolve to the same internal user account.
+
+- Delegated: Review OAuth implementation, identify
+  missing email validation and propose regression tests.
+
+- Checkpoints:
+  - Baseline: 407 passing tests.
+  - Added regression tests for mismatching and
+    unverified Google email addresses.
+  - Confirmed RED results before implementing fixes.
+  - Added verified email and normalized email checks.
+  - Added email validation during Google login.
+  - Verified existing account consistency in Neon.
+  - Verified both authentication methods manually.
+  - Confirmed identical internal user ID and role.
+  - Preserved the existing event registration.
+  - Final result: 414 passing tests.
+  - Service coverage: 100%.
+  - Application line coverage: 93.90%.
+
+- Went wrong:
+  The original implementation allowed linking
+  accounts with different email addresses.
+  Google login also accepted an existing linked
+  identity without checking the current email match.
+
+- Changed by hand:
+  Updated OAuth repository, service, HTTP error
+  handling and regression tests.
+  Corrected the existing production account after
+  verifying ownership and checking for conflicts.
+  Recorded manual and automated verification evidence.
+
+- Remaining verification:
+  Repeat both authentication methods after deploying
+  the updated application to production.

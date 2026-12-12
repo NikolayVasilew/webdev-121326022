@@ -1,0 +1,54 @@
+Requirement 9 - Unified authentication
+Date: 2026-12-12
+
+Production database: PostgreSQL (Neon)
+
+Before correction:
+Linked Google accounts: 1
+Matching emails: 0
+Mismatching emails: 1
+Duplicate email groups: 0
+
+After correction:
+User ID: 1
+Role: user
+OAuth account ID: 1
+Emails match: true
+Registrations count: 1
+
+Manual authentication verification:
+
+Local email and password:
+User ID: 1
+Role: user
+Result: PASS
+
+Google OAuth:
+User ID: 1
+Role: user
+Result: PASS
+
+Existing event registration preserved: PASS
+Browser console errors: 0
+Browser console warnings: 0
+
+Automated tests:
+SQLite: 219/219
+PostgreSQL: 195/195
+Total: 414/414
+Failed: 0
+Skipped: 0
+
+Service coverage:
+Lines: 100%
+Branches: 100%
+Functions: 100%
+
+Application coverage:
+Lines: 93.90%
+Branches: 92.57%
+Functions: 95.75%
+
+Manual production login checks were performed
+before deployment of the new application code.
+Post-deployment verification is still required.
