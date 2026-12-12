@@ -126,3 +126,24 @@ Pass B:
 
 Автоматичните структурни проверки не заместват
 пълното изпълнение на упражнението.
+
+## Resolution of R1, R2 and R3
+
+Остарелите описания в AGENTS.md и SPEC.md са
+актуализирани спрямо текущата реализация.
+
+Регресионните тестове проверяват съответствието
+на MCP документацията с актуалната архитектура.
+
+- RED commit: 2627bb6.
+- RED CI: GitHub Actions #42.
+- RED result: 0/2 passed.
+- Regression tests: test/exercise5-review.test.js.
+- RED evidence: docs/evidence/exercise5-r1-red.txt.
+- GREEN evidence: docs/evidence/exercise5-r1-green.txt.
+
+R1, R2 и R3 са адресирани чрез актуализация
+на документацията.
+
+Не са променяни бизнес логиката, базата данни,
+автентикацията или съществуващите тестове.

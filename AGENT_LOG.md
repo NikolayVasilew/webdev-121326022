@@ -1582,3 +1582,12 @@ The final implementation was reviewed against the approved plan. Two architectur
 - Limitation: MCP session authentication was verified
   through local integration tests, not by exposing
   production credentials to an external agent.
+
+## 2026-12-12 · Exercise 5 self-adversarial review
+
+- Goal: Perform a self-review and satisfy Exercise 5 structural checks.
+- Delegated: Static review, documentation consistency analysis and regression test preparation.
+- Checkpoints: Ten findings recorded in REVIEW.md. RED commit 2627bb6 produced two expected failing documentation tests and a failed CI run.
+- Went wrong: AGENTS.md and SPEC.md contained outdated MCP and OAuth descriptions. The RED evidence also contained trailing whitespace.
+- Changed by hand: Updated documentation, preserved RED evidence, removed trailing whitespace and prepared the GREEN verification.
+- Limitations: This was a self-review using one assistant, not a partner review or two independent agent reviews. The regression tests address documentation consistency rather than a runtime defect.

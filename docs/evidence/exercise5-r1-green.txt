@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: R1: MCP documentation must not permit administrator sessions
+ok 1 - R1: MCP documentation must not permit administrator sessions
+  ---
+  duration_ms: 1.803749
+  type: 'test'
+  ...
+# Subtest: R1: SPEC must describe current MCP session authentication
+ok 2 - R1: SPEC must describe current MCP session authentication
+  ---
+  duration_ms: 0.664373
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 97.071884
