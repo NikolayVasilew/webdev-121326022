@@ -1504,3 +1504,44 @@ The final implementation was reviewed against the approved plan. Two architectur
 - Remaining verification:
   Repeat both authentication methods after deploying
   the updated application to production.
+
+## 2026-12-12 · Requirement 19 – Shared HTTP and MCP services
+
+- Goal:
+  Ensure that HTTP routes and MCP tools use the same
+  service functions and business visibility rules.
+
+- Delegated:
+  ChatGPT assisted with architecture analysis,
+  regression test design, implementation instructions
+  and verification commands.
+
+- Checkpoints:
+  RED phase: six expected failing regression tests.
+  RED commit: 56b3cde.
+  GREEN phase: eight passing regression tests.
+  PostgreSQL tests: 203/203 passed.
+  SQLite tests: 219/219 passed.
+  Total automated tests: 422/422 passed.
+  Service coverage: 100% lines, branches and functions.
+  Application coverage: 94.00% lines, 92.74% branches
+  and 95.85% functions.
+  MCP checker: 12/12 passed.
+  Exercise 2 checker: 32/32 passed.
+  Exercise 3 checker: 18/18 passed.
+
+- Went wrong:
+  The first GREEN implementation passed all six
+  regression tests, but service line coverage dropped
+  to 99.37% and branch coverage dropped to 99.07%.
+  Mocked service calls did not execute all successful
+  paths in the real service implementation.
+  Two additional integration tests restored full
+  service coverage without lowering the thresholds.
+  Trailing whitespace in evidence files was removed.
+
+- Changed by hand:
+  Executed the implementation commands in Codespaces,
+  added shared event service functions and HTTP routes,
+  updated MCP handlers, added integration tests,
+  ran the full regression suite and saved evidence.

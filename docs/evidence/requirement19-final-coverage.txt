@@ -1,0 +1,4292 @@
+
+> webdev-121326022@1.0.0 coverage
+> npm run coverage:services && npm run coverage:app
+
+
+> webdev-121326022@1.0.0 coverage:services
+> node --test --experimental-test-coverage --test-coverage-include='src/services/postgres/**' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 test/postgres/*.test.js
+
+TAP version 13
+# Subtest: AUTH-01: Valid member credentials
+ok 1 - AUTH-01: Valid member credentials
+  ---
+  duration_ms: 539.056284
+  type: 'test'
+  ...
+# Subtest: AUTH-02: Valid organizer credentials
+ok 2 - AUTH-02: Valid organizer credentials
+  ---
+  duration_ms: 467.276998
+  type: 'test'
+  ...
+# Subtest: AUTH-03: Missing email
+ok 3 - AUTH-03: Missing email
+  ---
+  duration_ms: 0.411598
+  type: 'test'
+  ...
+# Subtest: AUTH-04: Missing password
+ok 4 - AUTH-04: Missing password
+  ---
+  duration_ms: 0.171547
+  type: 'test'
+  ...
+# Subtest: AUTH-05: Unknown user
+ok 5 - AUTH-05: Unknown user
+  ---
+  duration_ms: 4.062693
+  type: 'test'
+  ...
+# Subtest: AUTH-06: Incorrect password
+ok 6 - AUTH-06: Incorrect password
+  ---
+  duration_ms: 464.585922
+  type: 'test'
+  ...
+# Subtest: CLUB-01: Returns public club information
+ok 7 - CLUB-01: Returns public club information
+  ---
+  duration_ms: 5.122068
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-01: Valid credentials
+ok 8 - MCP-AUTH-01: Valid credentials
+  ---
+  duration_ms: 2.736817
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-02.1: Invalid MCP_TOKEN
+ok 9 - MCP-AUTH-02.1: Invalid MCP_TOKEN
+  ---
+  duration_ms: 1.896392
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-02.2: Invalid MCP_TOKEN_SHA256
+ok 10 - MCP-AUTH-02.2: Invalid MCP_TOKEN_SHA256
+  ---
+  duration_ms: 1.623422
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-02.3: Invalid MCP_TOKEN_SHA256
+ok 11 - MCP-AUTH-02.3: Invalid MCP_TOKEN_SHA256
+  ---
+  duration_ms: 1.512092
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-02.4: Invalid MCP_USER_ID
+ok 12 - MCP-AUTH-02.4: Invalid MCP_USER_ID
+  ---
+  duration_ms: 1.276703
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-02.5: Invalid MCP_USER_ID
+ok 13 - MCP-AUTH-02.5: Invalid MCP_USER_ID
+  ---
+  duration_ms: 5.529668
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-02.6: Invalid MCP_USER_ID
+ok 14 - MCP-AUTH-02.6: Invalid MCP_USER_ID
+  ---
+  duration_ms: 1.651674
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-02.7: Invalid MCP_USER_ID
+ok 15 - MCP-AUTH-02.7: Invalid MCP_USER_ID
+  ---
+  duration_ms: 1.520181
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-03: Incorrect token
+ok 16 - MCP-AUTH-03: Incorrect token
+  ---
+  duration_ms: 2.905852
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-04: Missing user
+ok 17 - MCP-AUTH-04: Missing user
+  ---
+  duration_ms: 2.180097
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-05: Unsupported role
+ok 18 - MCP-AUTH-05: Unsupported role
+  ---
+  duration_ms: 2.321751
+  type: 'test'
+  ...
+# Subtest: PG-01 Organizer creates an event
+ok 19 - PG-01 Organizer creates an event
+  ---
+  duration_ms: 53.981031
+  type: 'test'
+  ...
+# Subtest: PG-02 Organizer updates an event
+ok 20 - PG-02 Organizer updates an event
+  ---
+  duration_ms: 12.187109
+  type: 'test'
+  ...
+# Subtest: PG-03 Member cannot create events
+ok 21 - PG-03 Member cannot create events
+  ---
+  duration_ms: 2.544445
+  type: 'test'
+  ...
+# Subtest: PG-04 Organizer cancels an event
+ok 22 - PG-04 Organizer cancels an event
+  ---
+  duration_ms: 11.362207
+  type: 'test'
+  ...
+# Subtest: AC-21 PostgreSQL successful registration
+ok 23 - AC-21 PostgreSQL successful registration
+  ---
+  duration_ms: 18.03153
+  type: 'test'
+  ...
+# Subtest: AC-22 PostgreSQL full event
+ok 24 - AC-22 PostgreSQL full event
+  ---
+  duration_ms: 12.951843
+  type: 'test'
+  ...
+# Subtest: AC-23 PostgreSQL duplicate registration
+ok 25 - AC-23 PostgreSQL duplicate registration
+  ---
+  duration_ms: 15.40922
+  type: 'test'
+  ...
+# Subtest: AC-24 PostgreSQL cancellation restores capacity
+ok 26 - AC-24 PostgreSQL cancellation restores capacity
+  ---
+  duration_ms: 21.68917
+  type: 'test'
+  ...
+# Subtest: AC-25 PostgreSQL unauthorized cancellation
+ok 27 - AC-25 PostgreSQL unauthorized cancellation
+  ---
+  duration_ms: 11.346318
+  type: 'test'
+  ...
+# Subtest: AC-27 PostgreSQL nonexistent records
+ok 28 - AC-27 PostgreSQL nonexistent records
+  ---
+  duration_ms: 3.674388
+  type: 'test'
+  ...
+# Subtest: AC-29 PostgreSQL unpublished event
+ok 29 - AC-29 PostgreSQL unpublished event
+  ---
+  duration_ms: 6.736115
+  type: 'test'
+  ...
+# Subtest: AC-29 PostgreSQL cancelled event
+ok 30 - AC-29 PostgreSQL cancelled event
+  ---
+  duration_ms: 9.054946
+  type: 'test'
+  ...
+# Subtest: PG-05 Capacity cannot be below registrations
+ok 31 - PG-05 Capacity cannot be below registrations
+  ---
+  duration_ms: 24.213865
+  type: 'test'
+  ...
+# Subtest: AC-30 PostgreSQL concurrent registrations
+ok 32 - AC-30 PostgreSQL concurrent registrations
+  ---
+  duration_ms: 153.318886
+  type: 'test'
+  ...
+# Subtest: PG-COV-01: Available places rejects missing event
+ok 33 - PG-COV-01: Available places rejects missing event
+  ---
+  duration_ms: 2.495974
+  type: 'test'
+  ...
+# Subtest: PG-COV-02: Organizer lists owned events
+ok 34 - PG-COV-02: Organizer lists owned events
+  ---
+  duration_ms: 9.368498
+  type: 'test'
+  ...
+# Subtest: PG-COV-03: Missing organizer is rejected
+ok 35 - PG-COV-03: Missing organizer is rejected
+  ---
+  duration_ms: 1.220689
+  type: 'test'
+  ...
+# Subtest: PG-COV-04: Member cannot list organizer events
+ok 36 - PG-COV-04: Member cannot list organizer events
+  ---
+  duration_ms: 1.8236
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.1: Invalid event input
+ok 37 - PG-COV-05.1: Invalid event input
+  ---
+  duration_ms: 1.913954
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.2: Invalid event input
+ok 38 - PG-COV-05.2: Invalid event input
+  ---
+  duration_ms: 1.481468
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.3: Invalid event input
+ok 39 - PG-COV-05.3: Invalid event input
+  ---
+  duration_ms: 7.578782
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.4: Invalid event input
+ok 40 - PG-COV-05.4: Invalid event input
+  ---
+  duration_ms: 1.183233
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.5: Invalid event input
+ok 41 - PG-COV-05.5: Invalid event input
+  ---
+  duration_ms: 2.289958
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.6: Invalid event input
+ok 42 - PG-COV-05.6: Invalid event input
+  ---
+  duration_ms: 2.214881
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.7: Invalid event input
+ok 43 - PG-COV-05.7: Invalid event input
+  ---
+  duration_ms: 1.242143
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.8: Invalid event input
+ok 44 - PG-COV-05.8: Invalid event input
+  ---
+  duration_ms: 1.670937
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.9: Invalid event input
+ok 45 - PG-COV-05.9: Invalid event input
+  ---
+  duration_ms: 2.308781
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.10: Invalid event input
+ok 46 - PG-COV-05.10: Invalid event input
+  ---
+  duration_ms: 2.118301
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.11: Invalid event input
+ok 47 - PG-COV-05.11: Invalid event input
+  ---
+  duration_ms: 1.996904
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.12: Invalid event input
+ok 48 - PG-COV-05.12: Invalid event input
+  ---
+  duration_ms: 1.875926
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.13: Invalid event input
+ok 49 - PG-COV-05.13: Invalid event input
+  ---
+  duration_ms: 2.810726
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.14: Invalid event input
+ok 50 - PG-COV-05.14: Invalid event input
+  ---
+  duration_ms: 1.083803
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.15: Invalid event input
+ok 51 - PG-COV-05.15: Invalid event input
+  ---
+  duration_ms: 1.158297
+  type: 'test'
+  ...
+# Subtest: PG-COV-06: Published defaults to 1
+ok 52 - PG-COV-06: Published defaults to 1
+  ---
+  duration_ms: 3.385255
+  type: 'test'
+  ...
+# Subtest: PG-COV-07: Cannot update nonexistent event
+ok 53 - PG-COV-07: Cannot update nonexistent event
+  ---
+  duration_ms: 2.369933
+  type: 'test'
+  ...
+# Subtest: PG-COV-08: Cannot edit cancelled event
+ok 54 - PG-COV-08: Cannot edit cancelled event
+  ---
+  duration_ms: 8.33227
+  type: 'test'
+  ...
+# Subtest: PG-COV-09: Cannot manage another organizer event
+ok 55 - PG-COV-09: Cannot manage another organizer event
+  ---
+  duration_ms: 8.216728
+  type: 'test'
+  ...
+# Subtest: GEMINI-01: Missing API key
+ok 56 - GEMINI-01: Missing API key
+  ---
+  duration_ms: 2.975156
+  type: 'test'
+  ...
+# Subtest: GEMINI-02: Missing model
+ok 57 - GEMINI-02: Missing model
+  ---
+  duration_ms: 0.557557
+  type: 'test'
+  ...
+# Subtest: GEMINI-03: Successful response
+ok 58 - GEMINI-03: Successful response
+  ---
+  duration_ms: 1.862018
+  type: 'test'
+  ...
+# Subtest: GEMINI-04: HTTP failure
+ok 59 - GEMINI-04: HTTP failure
+  ---
+  duration_ms: 0.454547
+  type: 'test'
+  ...
+# Subtest: GEMINI-05: Empty response
+ok 60 - GEMINI-05: Empty response
+  ---
+  duration_ms: 0.814368
+  type: 'test'
+  ...
+# Subtest: GEMINI-06: Invalid JSON
+ok 61 - GEMINI-06: Invalid JSON
+  ---
+  duration_ms: 0.425934
+  type: 'test'
+  ...
+# Subtest: GEMINI-07: Network failure
+ok 62 - GEMINI-07: Network failure
+  ---
+  duration_ms: 0.493032
+  type: 'test'
+  ...
+# Subtest: GOOGLE-01: Missing configuration
+ok 63 - GOOGLE-01: Missing configuration
+  ---
+  duration_ms: 2.971261
+  type: 'test'
+  ...
+# Subtest: GOOGLE-02: Login authorization request
+ok 64 - GOOGLE-02: Login authorization request
+  ---
+  duration_ms: 1.70023
+  type: 'test'
+  ...
+# Subtest: GOOGLE-03: Linking authorization request
+ok 65 - GOOGLE-03: Linking authorization request
+  ---
+  duration_ms: 0.395522
+  type: 'test'
+  ...
+# Subtest: GOOGLE-04: Invalid authorization mode
+ok 66 - GOOGLE-04: Invalid authorization mode
+  ---
+  duration_ms: 0.242631
+  type: 'test'
+  ...
+# Subtest: GOOGLE-05: Linking requires valid local user
+ok 67 - GOOGLE-05: Linking requires valid local user
+  ---
+  duration_ms: 0.326005
+  type: 'test'
+  ...
+# Subtest: GOOGLE-06: Expired or invalid flow
+ok 68 - GOOGLE-06: Expired or invalid flow
+  ---
+  duration_ms: 0.536093
+  type: 'test'
+  ...
+# Subtest: GOOGLE-07: Invalid state
+ok 69 - GOOGLE-07: Invalid state
+  ---
+  duration_ms: 0.441388
+  type: 'test'
+  ...
+# Subtest: GOOGLE-08: Invalid stored flow mode
+ok 70 - GOOGLE-08: Invalid stored flow mode
+  ---
+  duration_ms: 0.225195
+  type: 'test'
+  ...
+# Subtest: GOOGLE-09: Linking rejects invalid local session
+ok 71 - GOOGLE-09: Linking rejects invalid local session
+  ---
+  duration_ms: 0.47437
+  type: 'test'
+  ...
+# Subtest: GOOGLE-10: Missing authorization code
+ok 72 - GOOGLE-10: Missing authorization code
+  ---
+  duration_ms: 0.778645
+  type: 'test'
+  ...
+# Subtest: GOOGLE-11: Token exchange failure
+ok 73 - GOOGLE-11: Token exchange failure
+  ---
+  duration_ms: 0.626974
+  type: 'test'
+  ...
+# Subtest: GOOGLE-12: Missing ID token
+ok 74 - GOOGLE-12: Missing ID token
+  ---
+  duration_ms: 0.680037
+  type: 'test'
+  ...
+# Subtest: GOOGLE-13: Successful token exchange
+ok 75 - GOOGLE-13: Successful token exchange
+  ---
+  duration_ms: 0.417519
+  type: 'test'
+  ...
+# Subtest: GOOGLE-14: Invalid identity profile
+ok 76 - GOOGLE-14: Invalid identity profile
+  ---
+  duration_ms: 0.513422
+  type: 'test'
+  ...
+# Subtest: GOOGLE-15: Invalid issuer
+ok 77 - GOOGLE-15: Invalid issuer
+  ---
+  duration_ms: 0.221902
+  type: 'test'
+  ...
+# Subtest: GOOGLE-16: Invalid audience
+ok 78 - GOOGLE-16: Invalid audience
+  ---
+  duration_ms: 0.232542
+  type: 'test'
+  ...
+# Subtest: GOOGLE-17: Expired token
+ok 79 - GOOGLE-17: Expired token
+  ---
+  duration_ms: 2.375997
+  type: 'test'
+  ...
+# Subtest: GOOGLE-18: Unverified email
+ok 80 - GOOGLE-18: Unverified email
+  ---
+  duration_ms: 0.250773
+  type: 'test'
+  ...
+# Subtest: GOOGLE-19: Invalid nonce
+ok 81 - GOOGLE-19: Invalid nonce
+  ---
+  duration_ms: 0.209762
+  type: 'test'
+  ...
+# Subtest: GOOGLE-20: Valid identity
+ok 82 - GOOGLE-20: Valid identity
+  ---
+  duration_ms: 1.036894
+  type: 'test'
+  ...
+# Subtest: GOOGLE-21: Verify Google identity
+ok 83 - GOOGLE-21: Verify Google identity
+  ---
+  duration_ms: 0.391925
+  type: 'test'
+  ...
+# Subtest: AC-12 GOOGLE-22: Successful account linking
+ok 84 - AC-12 GOOGLE-22: Successful account linking
+  ---
+  duration_ms: 1.164024
+  type: 'test'
+  ...
+# Subtest: AC-12 GOOGLE-23: Login with linked account
+ok 85 - AC-12 GOOGLE-23: Login with linked account
+  ---
+  duration_ms: 0.443793
+  type: 'test'
+  ...
+# Subtest: GOOGLE-24: Login with unlinked account
+ok 86 - GOOGLE-24: Login with unlinked account
+  ---
+  duration_ms: 0.534917
+  type: 'test'
+  ...
+# Subtest: GOOGLE-25: Default Google client
+ok 87 - GOOGLE-25: Default Google client
+  ---
+  duration_ms: 1.040038
+  type: 'test'
+  ...
+# Subtest: GOOGLE-26: Default fetch client
+ok 88 - GOOGLE-26: Default fetch client
+  ---
+  duration_ms: 0.274501
+  type: 'test'
+  ...
+# Subtest: AC-12 GOOGLE-27: Reject login with mismatching email
+ok 89 - AC-12 GOOGLE-27: Reject login with mismatching email
+  ---
+  duration_ms: 0.476573
+  type: 'test'
+  ...
+# Subtest: AC-12 GOOGLE-28: Normalize matching login email
+ok 90 - AC-12 GOOGLE-28: Normalize matching login email
+  ---
+  duration_ms: 0.399199
+  type: 'test'
+  ...
+# Subtest: AC-12 GOOGLE-29: Reject missing local email
+ok 91 - AC-12 GOOGLE-29: Reject missing local email
+  ---
+  duration_ms: 0.430404
+  type: 'test'
+  ...
+# Subtest: HEALTH-01: Healthy PostgreSQL returns 200
+ok 92 - HEALTH-01: Healthy PostgreSQL returns 200
+  ---
+  duration_ms: 95.736397
+  type: 'test'
+  ...
+# Subtest: HEALTH-02: Database not ready returns 503
+ok 93 - HEALTH-02: Database not ready returns 503
+  ---
+  duration_ms: 5.973319
+  type: 'test'
+  ...
+# Health check failed: ECONNREFUSED
+# Subtest: HEALTH-03: Unreachable PostgreSQL returns 503
+ok 94 - HEALTH-03: Unreachable PostgreSQL returns 503
+  ---
+  duration_ms: 16.532005
+  type: 'test'
+  ...
+# Subtest: HEALTH-04: Unknown route returns 404
+ok 95 - HEALTH-04: Unknown route returns 404
+  ---
+  duration_ms: 11.283149
+  type: 'test'
+  ...
+# Subtest: HEALTH-05: Malformed JSON returns 400
+ok 96 - HEALTH-05: Malformed JSON returns 400
+  ---
+  duration_ms: 38.552056
+  type: 'test'
+  ...
+# Subtest: HEALTH-06: Unauthenticated request returns 401
+ok 97 - HEALTH-06: Unauthenticated request returns 401
+  ---
+  duration_ms: 10.512279
+  type: 'test'
+  ...
+# Subtest: HEALTH-07: Business requests blocked before migration
+ok 98 - HEALTH-07: Business requests blocked before migration
+  ---
+  duration_ms: 8.359552
+  type: 'test'
+  ...
+# Request failed: Error
+# Subtest: HEALTH-08: Internal errors hide sensitive details
+ok 99 - HEALTH-08: Internal errors hide sensitive details
+  ---
+  duration_ms: 15.718157
+  type: 'test'
+  ...
+# Subtest: HEALTH-09: Express version header is disabled
+ok 100 - HEALTH-09: Express version header is disabled
+  ---
+  duration_ms: 25.980013
+  type: 'test'
+  ...
+# Migration already applied: 001_initial_schema.sql
+# PostgreSQL migration completed successfully.
+# Subtest: HTTP-01: Login page is accessible
+ok 101 - HTTP-01: Login page is accessible
+  ---
+  duration_ms: 1047.36319
+  type: 'test'
+  ...
+# Subtest: HTTP-02: Anonymous home redirects to login
+ok 102 - HTTP-02: Anonymous home redirects to login
+  ---
+  duration_ms: 4.80514
+  type: 'test'
+  ...
+# Subtest: AC-1 HTTP-03: Authenticated home redirects to events
+ok 103 - AC-1 HTTP-03: Authenticated home redirects to events
+  ---
+  duration_ms: 3.685084
+  type: 'test'
+  ...
+# Subtest: AC-2 HTTP-04: Invalid login is rejected
+ok 104 - AC-2 HTTP-04: Invalid login is rejected
+  ---
+  duration_ms: 530.630107
+  type: 'test'
+  ...
+# Subtest: HTTP-05: Current user is returned
+ok 105 - HTTP-05: Current user is returned
+  ---
+  duration_ms: 5.026965
+  type: 'test'
+  ...
+# Subtest: HTTP-06: Anonymous current user is rejected
+ok 106 - HTTP-06: Anonymous current user is rejected
+  ---
+  duration_ms: 2.92281
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE: /events
+ok 107 - HTTP-PAGE: /events
+  ---
+  duration_ms: 3.779706
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE-AUTH: /events
+ok 108 - HTTP-PAGE-AUTH: /events
+  ---
+  duration_ms: 3.066622
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE: /my-registrations
+ok 109 - HTTP-PAGE: /my-registrations
+  ---
+  duration_ms: 6.178794
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE-AUTH: /my-registrations
+ok 110 - HTTP-PAGE-AUTH: /my-registrations
+  ---
+  duration_ms: 3.303874
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE: /clubs
+ok 111 - HTTP-PAGE: /clubs
+  ---
+  duration_ms: 3.125749
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE-AUTH: /clubs
+ok 112 - HTTP-PAGE-AUTH: /clubs
+  ---
+  duration_ms: 2.815845
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE: /recommendations
+ok 113 - HTTP-PAGE: /recommendations
+  ---
+  duration_ms: 2.924914
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE-AUTH: /recommendations
+ok 114 - HTTP-PAGE-AUTH: /recommendations
+  ---
+  duration_ms: 2.64565
+  type: 'test'
+  ...
+# Subtest: HTTP-API: /api/events
+ok 115 - HTTP-API: /api/events
+  ---
+  duration_ms: 5.743857
+  type: 'test'
+  ...
+# Subtest: HTTP-API-AUTH: /api/events
+ok 116 - HTTP-API-AUTH: /api/events
+  ---
+  duration_ms: 2.396719
+  type: 'test'
+  ...
+# Subtest: HTTP-API: /api/clubs
+ok 117 - HTTP-API: /api/clubs
+  ---
+  duration_ms: 5.868513
+  type: 'test'
+  ...
+# Subtest: HTTP-API-AUTH: /api/clubs
+ok 118 - HTTP-API-AUTH: /api/clubs
+  ---
+  duration_ms: 5.102663
+  type: 'test'
+  ...
+# Subtest: HTTP-API: /api/my-registrations
+ok 119 - HTTP-API: /api/my-registrations
+  ---
+  duration_ms: 8.315738
+  type: 'test'
+  ...
+# Subtest: HTTP-API-AUTH: /api/my-registrations
+ok 120 - HTTP-API-AUTH: /api/my-registrations
+  ---
+  duration_ms: 6.912447
+  type: 'test'
+  ...
+# Subtest: AC-14 HTTP-07: Recommendations use fallback
+ok 121 - AC-14 HTTP-07: Recommendations use fallback
+  ---
+  duration_ms: 29.29854
+  type: 'test'
+  ...
+# Subtest: HTTP-08: Member cannot manage events
+ok 122 - HTTP-08: Member cannot manage events
+  ---
+  duration_ms: 2.244111
+  type: 'test'
+  ...
+# Subtest: HTTP-09: Member cannot open organizer page
+ok 123 - HTTP-09: Member cannot open organizer page
+  ---
+  duration_ms: 2.455124
+  type: 'test'
+  ...
+# Subtest: HTTP-10: Organizer page is accessible
+ok 124 - HTTP-10: Organizer page is accessible
+  ---
+  duration_ms: 2.985645
+  type: 'test'
+  ...
+# Subtest: HTTP-11: Organizer lists events
+ok 125 - HTTP-11: Organizer lists events
+  ---
+  duration_ms: 4.297703
+  type: 'test'
+  ...
+# Subtest: AC-8 HTTP-12: Organizer creates event
+ok 126 - AC-8 HTTP-12: Organizer creates event
+  ---
+  duration_ms: 9.930933
+  type: 'test'
+  ...
+# Subtest: AC-9 HTTP-13: Organizer updates event
+ok 127 - AC-9 HTTP-13: Organizer updates event
+  ---
+  duration_ms: 7.41737
+  type: 'test'
+  ...
+# Subtest: AC-4 AC-21 HTTP-14: Member registers for event
+ok 128 - AC-4 AC-21 HTTP-14: Member registers for event
+  ---
+  duration_ms: 8.298616
+  type: 'test'
+  ...
+# Subtest: AC-6 AC-23 HTTP-15: Duplicate registration is rejected
+ok 129 - AC-6 AC-23 HTTP-15: Duplicate registration is rejected
+  ---
+  duration_ms: 4.463832
+  type: 'test'
+  ...
+# Subtest: HTTP-16: Registration belongs to current user
+ok 130 - HTTP-16: Registration belongs to current user
+  ---
+  duration_ms: 5.222229
+  type: 'test'
+  ...
+# Subtest: AC-25 HTTP-17: Another user cannot cancel registration
+ok 131 - AC-25 HTTP-17: Another user cannot cancel registration
+  ---
+  duration_ms: 12.29808
+  type: 'test'
+  ...
+# Subtest: AC-26 HTTP-18: Anonymous cancellation is rejected
+ok 132 - AC-26 HTTP-18: Anonymous cancellation is rejected
+  ---
+  duration_ms: 2.480007
+  type: 'test'
+  ...
+# Subtest: AC-7 AC-24 HTTP-19: Owner cancels registration
+ok 133 - AC-7 AC-24 HTTP-19: Owner cancels registration
+  ---
+  duration_ms: 5.218147
+  type: 'test'
+  ...
+# Subtest: AC-28 HTTP-20: Invalid registration body
+ok 134 - AC-28 HTTP-20: Invalid registration body
+  ---
+  duration_ms: 3.151981
+  type: 'test'
+  ...
+# Subtest: HTTP-ID: Reject invalid ID abc
+ok 135 - HTTP-ID: Reject invalid ID abc
+  ---
+  duration_ms: 6.582231
+  type: 'test'
+  ...
+# Subtest: HTTP-ID: Reject invalid ID 0
+ok 136 - HTTP-ID: Reject invalid ID 0
+  ---
+  duration_ms: 6.803914
+  type: 'test'
+  ...
+# Subtest: HTTP-ID: Reject invalid ID 2147483648
+ok 137 - HTTP-ID: Reject invalid ID 2147483648
+  ---
+  duration_ms: 6.316542
+  type: 'test'
+  ...
+# Subtest: AC-27 HTTP-21: Missing event returns 404
+ok 138 - AC-27 HTTP-21: Missing event returns 404
+  ---
+  duration_ms: 3.574929
+  type: 'test'
+  ...
+# Subtest: HTTP-22: Invalid event returns 422
+ok 139 - HTTP-22: Invalid event returns 422
+  ---
+  duration_ms: 3.187141
+  type: 'test'
+  ...
+# Subtest: AC-11 HTTP-23: Organizer cancels event
+ok 140 - AC-11 HTTP-23: Organizer cancels event
+  ---
+  duration_ms: 6.028924
+  type: 'test'
+  ...
+# Subtest: AC-11 AC-29 HTTP-24: Cancelled event rejects registration
+ok 141 - AC-11 AC-29 HTTP-24: Cancelled event rejects registration
+  ---
+  duration_ms: 3.231701
+  type: 'test'
+  ...
+# Event API error: Error: Internal test failure
+#     at Object.<anonymous> (/workspaces/webdev-121326022/test/postgres/http.test.js:602:15)
+#     at Object.apply (node:internal/test_runner/mock/mock:765:20)
+#     at /workspaces/webdev-121326022/src/routes/events.postgres.js:55:39
+#     at Layer.handleRequest (/workspaces/webdev-121326022/node_modules/router/lib/layer.js:169:33)
+#     at next (/workspaces/webdev-121326022/node_modules/router/lib/route.js:163:13)
+#     at requireAuth (/workspaces/webdev-121326022/src/middleware/auth.js:3:12)
+#     at Layer.handleRequest (/workspaces/webdev-121326022/node_modules/router/lib/layer.js:169:33)
+#     at next (/workspaces/webdev-121326022/node_modules/router/lib/route.js:163:13)
+#     at Route.dispatch (/workspaces/webdev-121326022/node_modules/router/lib/route.js:123:3)
+#     at handle (/workspaces/webdev-121326022/node_modules/router/index.js:449:11)
+# Subtest: HTTP-ERROR: /api/events
+ok 142 - HTTP-ERROR: /api/events
+  ---
+  duration_ms: 3.664243
+  type: 'test'
+  ...
+# Club listing failed
+# Subtest: HTTP-ERROR: /api/clubs
+ok 143 - HTTP-ERROR: /api/clubs
+  ---
+  duration_ms: 2.618619
+  type: 'test'
+  ...
+# Organizer API error: Error: Internal test failure
+#     at Object.<anonymous> (/workspaces/webdev-121326022/test/postgres/http.test.js:602:15)
+#     at Object.apply (node:internal/test_runner/mock/mock:765:20)
+#     at /workspaces/webdev-121326022/src/routes/organizer.postgres.js:67:32
+#     at Layer.handleRequest (/workspaces/webdev-121326022/node_modules/router/lib/layer.js:169:33)
+#     at next (/workspaces/webdev-121326022/node_modules/router/lib/route.js:163:13)
+#     at /workspaces/webdev-121326022/src/middleware/auth.js:18:14
+#     at requireAuth (/workspaces/webdev-121326022/src/middleware/auth.js:3:12)
+#     at requireOrganizer (/workspaces/webdev-121326022/src/middleware/auth.js:16:10)
+#     at Layer.handleRequest (/workspaces/webdev-121326022/node_modules/router/lib/layer.js:169:33)
+#     at next (/workspaces/webdev-121326022/node_modules/router/lib/route.js:163:13)
+# Subtest: HTTP-ERROR: /api/organizer/events
+ok 144 - HTTP-ERROR: /api/organizer/events
+  ---
+  duration_ms: 3.330576
+  type: 'test'
+  ...
+# Recommendation service failed
+# Subtest: HTTP-ERROR: /api/recommendations
+ok 145 - HTTP-ERROR: /api/recommendations
+  ---
+  duration_ms: 3.150082
+  type: 'test'
+  ...
+# Subtest: HTTP-ERROR: /api/auth/google/status
+ok 146 - HTTP-ERROR: /api/auth/google/status
+  ---
+  duration_ms: 3.369316
+  type: 'test'
+  ...
+# Subtest: HTTP-25: Authentication failure is sanitized
+ok 147 - HTTP-25: Authentication failure is sanitized
+  ---
+  duration_ms: 3.873318
+  type: 'test'
+  ...
+# Subtest: HTTP-26: Google status and CSRF token
+ok 148 - HTTP-26: Google status and CSRF token
+  ---
+  duration_ms: 4.4896
+  type: 'test'
+  ...
+# Subtest: HTTP-27: Anonymous Google linking is rejected
+ok 149 - HTTP-27: Anonymous Google linking is rejected
+  ---
+  duration_ms: 3.003382
+  type: 'test'
+  ...
+# Subtest: HTTP-28: Invalid CSRF token is rejected
+ok 150 - HTTP-28: Invalid CSRF token is rejected
+  ---
+  duration_ms: 6.057214
+  type: 'test'
+  ...
+# Subtest: AC-12 HTTP-29: Google linking callback
+ok 151 - AC-12 HTTP-29: Google linking callback
+  ---
+  duration_ms: 11.515416
+  type: 'test'
+  ...
+# Subtest: AC-12 HTTP-30: Google login callback
+ok 152 - AC-12 HTTP-30: Google login callback
+  ---
+  duration_ms: 8.137071
+  type: 'test'
+  ...
+# Subtest: HTTP-31: Missing OAuth flow is rejected
+ok 153 - HTTP-31: Missing OAuth flow is rejected
+  ---
+  duration_ms: 3.290801
+  type: 'test'
+  ...
+# Subtest: AC-20 HTTP-32: Logout destroys session
+ok 154 - AC-20 HTTP-32: Logout destroys session
+  ---
+  duration_ms: 4.781022
+  type: 'test'
+  ...
+# Subtest: AC-30 PostgreSQL concurrent HTTP registrations return 201 and 409
+ok 155 - AC-30 PostgreSQL concurrent HTTP registrations return 201 and 409
+  ---
+  duration_ms: 967.44773
+  type: 'test'
+  ...
+# Subtest: AC-27 PostgreSQL nonexistent records return 404 without database changes
+ok 156 - AC-27 PostgreSQL nonexistent records return 404 without database changes
+  ---
+  duration_ms: 1075.585277
+  type: 'test'
+  ...
+# Subtest: REQ-19: HTTP event details use the shared service
+ok 157 - REQ-19: HTTP event details use the shared service
+  ---
+  duration_ms: 688.898609
+  type: 'test'
+  ...
+# Subtest: REQ-19: HTTP available places use the shared service
+ok 158 - REQ-19: HTTP available places use the shared service
+  ---
+  duration_ms: 599.254397
+  type: 'test'
+  ...
+# Subtest: REQ-19: Event detail endpoints require authentication
+ok 159 - REQ-19: Event detail endpoints require authentication
+  ---
+  duration_ms: 3.061645
+  type: 'test'
+  ...
+# Subtest: REQ-19: Event detail endpoints reject invalid IDs
+ok 160 - REQ-19: Event detail endpoints reject invalid IDs
+  ---
+  duration_ms: 486.414656
+  type: 'test'
+  ...
+# Subtest: REQ-19: Event detail endpoints hide nonexistent events
+ok 161 - REQ-19: Event detail endpoints hide nonexistent events
+  ---
+  duration_ms: 511.632223
+  type: 'test'
+  ...
+# Subtest: REQ-19: HTTP hides unpublished and cancelled events
+ok 162 - REQ-19: HTTP hides unpublished and cancelled events
+  ---
+  duration_ms: 1047.321806
+  type: 'test'
+  ...
+# Subtest: REQ-19: Real service returns visible event details
+ok 163 - REQ-19: Real service returns visible event details
+  ---
+  duration_ms: 488.922461
+  type: 'test'
+  ...
+# Subtest: REQ-19: Real service returns available places
+ok 164 - REQ-19: Real service returns available places
+  ---
+  duration_ms: 586.495904
+  type: 'test'
+  ...
+# Subtest: AC-15 PG-MCP-01: List upcoming events
+ok 165 - AC-15 PG-MCP-01: List upcoming events
+  ---
+  duration_ms: 114.689428
+  type: 'test'
+  ...
+# Subtest: AC-15 PG-MCP-02: Get event details
+ok 166 - AC-15 PG-MCP-02: Get event details
+  ---
+  duration_ms: 83.643317
+  type: 'test'
+  ...
+# Subtest: AC-15 PG-MCP-03: Get available places
+ok 167 - AC-15 PG-MCP-03: Get available places
+  ---
+  duration_ms: 122.603484
+  type: 'test'
+  ...
+# Subtest: PG-MCP-04: List active clubs
+ok 168 - PG-MCP-04: List active clubs
+  ---
+  duration_ms: 84.885575
+  type: 'test'
+  ...
+# Subtest: PG-MCP-05: Reject missing token
+ok 169 - PG-MCP-05: Reject missing token
+  ---
+  duration_ms: 78.400295
+  type: 'test'
+  ...
+# Subtest: PG-MCP-06: Reject invalid token
+ok 170 - PG-MCP-06: Reject invalid token
+  ---
+  duration_ms: 70.871345
+  type: 'test'
+  ...
+# Subtest: PG-MCP-07: Reject nonexistent user
+ok 171 - PG-MCP-07: Reject nonexistent user
+  ---
+  duration_ms: 80.479967
+  type: 'test'
+  ...
+# Subtest: PG-MCP-08: Reject invalid event ID
+ok 172 - PG-MCP-08: Reject invalid event ID
+  ---
+  duration_ms: 79.793699
+  type: 'test'
+  ...
+# Subtest: PG-MCP-09: Reject unexpected arguments
+ok 173 - PG-MCP-09: Reject unexpected arguments
+  ---
+  duration_ms: 83.650744
+  type: 'test'
+  ...
+# Subtest: PG-MCP-10: Reject nonexistent event
+ok 174 - PG-MCP-10: Reject nonexistent event
+  ---
+  duration_ms: 90.15129
+  type: 'test'
+  ...
+# Subtest: PG-MCP-11: Reject cancelled event
+ok 175 - PG-MCP-11: Reject cancelled event
+  ---
+  duration_ms: 131.869736
+  type: 'test'
+  ...
+# Subtest: PG-MCP-12: All project tools require authentication
+ok 176 - PG-MCP-12: All project tools require authentication
+  ---
+  duration_ms: 249.019809
+  type: 'test'
+  ...
+# Subtest: AC-12 PG-OAUTH-01: Link Google account
+ok 177 - AC-12 PG-OAUTH-01: Link Google account
+  ---
+  duration_ms: 38.276401
+  type: 'test'
+  ...
+# Subtest: AC-12 PG-OAUTH-02: Find linked user
+ok 178 - AC-12 PG-OAUTH-02: Find linked user
+  ---
+  duration_ms: 6.388124
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-03: Unknown Google identity
+ok 179 - PG-OAUTH-03: Unknown Google identity
+  ---
+  duration_ms: 1.286165
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-04: Reject account linked to another user
+ok 180 - PG-OAUTH-04: Reject account linked to another user
+  ---
+  duration_ms: 9.589026
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-05: Reject a different Google account
+ok 181 - PG-OAUTH-05: Reject a different Google account
+  ---
+  duration_ms: 8.184922
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-06: Repeated linking is idempotent
+ok 182 - PG-OAUTH-06: Repeated linking is idempotent
+  ---
+  duration_ms: 9.117599
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-07: Reject nonexistent local user
+ok 183 - PG-OAUTH-07: Reject nonexistent local user
+  ---
+  duration_ms: 2.044108
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-08: Concurrent account linking
+ok 184 - PG-OAUTH-08: Concurrent account linking
+  ---
+  duration_ms: 15.853371
+  type: 'test'
+  ...
+# Subtest: AC-12 PG-OAUTH-09: Reject mismatching Google email
+ok 185 - AC-12 PG-OAUTH-09: Reject mismatching Google email
+  ---
+  duration_ms: 4.813956
+  type: 'test'
+  ...
+# Subtest: AC-12 PG-OAUTH-10: Reject unverified Google email
+ok 186 - AC-12 PG-OAUTH-10: Reject unverified Google email
+  ---
+  duration_ms: 8.275414
+  type: 'test'
+  ...
+# Subtest: AC-12 PG-OAUTH-11: Normalize matching Google email
+ok 187 - AC-12 PG-OAUTH-11: Normalize matching Google email
+  ---
+  duration_ms: 9.023284
+  type: 'test'
+  ...
+# Subtest: AC-12 PG-OAUTH-12: Reject invalid Google email type
+ok 188 - AC-12 PG-OAUTH-12: Reject invalid Google email type
+  ---
+  duration_ms: 4.399433
+  type: 'test'
+  ...
+# Subtest: REC-01: Filter ineligible events and sort results
+ok 189 - REC-01: Filter ineligible events and sort results
+  ---
+  duration_ms: 9.281602
+  type: 'test'
+  ...
+# Subtest: REC-02: Fallback returns at most three events
+ok 190 - REC-02: Fallback returns at most three events
+  ---
+  duration_ms: 0.19503
+  type: 'test'
+  ...
+# Subtest: REC-03: Invalid model response
+ok 191 - REC-03: Invalid model response
+  ---
+  duration_ms: 1.333596
+  type: 'test'
+  ...
+# Subtest: REC-04: Invalid recommendation count
+ok 192 - REC-04: Invalid recommendation count
+  ---
+  duration_ms: 0.185108
+  type: 'test'
+  ...
+# Subtest: REC-05: Duplicate event IDs
+ok 193 - REC-05: Duplicate event IDs
+  ---
+  duration_ms: 0.133503
+  type: 'test'
+  ...
+# Subtest: REC-06: Invalid event IDs
+ok 194 - REC-06: Invalid event IDs
+  ---
+  duration_ms: 0.205235
+  type: 'test'
+  ...
+# Subtest: REC-07: Valid model response
+ok 195 - REC-07: Valid model response
+  ---
+  duration_ms: 0.138564
+  type: 'test'
+  ...
+# Subtest: REC-08: No eligible events
+ok 196 - REC-08: No eligible events
+  ---
+  duration_ms: 0.343978
+  type: 'test'
+  ...
+# Subtest: AC-13 REC-09: Successful AI recommendations
+ok 197 - AC-13 REC-09: Successful AI recommendations
+  ---
+  duration_ms: 0.494749
+  type: 'test'
+  ...
+# Subtest: AC-14 REC-10: Model failure uses fallback
+ok 198 - AC-14 REC-10: Model failure uses fallback
+  ---
+  duration_ms: 0.368003
+  type: 'test'
+  ...
+# Subtest: AC-14 REC-11: Invalid model output uses fallback
+ok 199 - AC-14 REC-11: Invalid model output uses fallback
+  ---
+  duration_ms: 0.232463
+  type: 'test'
+  ...
+# Subtest: REC-12: Event becomes unavailable during AI request
+ok 200 - REC-12: Event becomes unavailable during AI request
+  ---
+  duration_ms: 0.278705
+  type: 'test'
+  ...
+# Subtest: REC-13: Partially available recommendations
+ok 201 - REC-13: Partially available recommendations
+  ---
+  duration_ms: 0.408713
+  type: 'test'
+  ...
+# Subtest: REC-14: Model receives only public event fields
+ok 202 - REC-14: Model receives only public event fields
+  ---
+  duration_ms: 0.342929
+  type: 'test'
+  ...
+# Subtest: REC-15: Default model client
+ok 203 - REC-15: Default model client
+  ---
+  duration_ms: 0.273271
+  type: 'test'
+  ...
+1..203
+# tests 203
+# suites 0
+# pass 203
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13650.203546
+# start of coverage report
+# ----------------------------------------------------------------------------
+# file                        | line % | branch % | funcs % | uncovered lines
+# ----------------------------------------------------------------------------
+# src                         |        |          |         |
+#  services                   |        |          |         |
+#   postgres                  |        |          |         |
+#    authService.js           | 100.00 |   100.00 |  100.00 |
+#    clubService.js           | 100.00 |   100.00 |  100.00 |
+#    eventService.js          | 100.00 |   100.00 |  100.00 |
+#    googleOAuthService.js    | 100.00 |   100.00 |  100.00 |
+#    mcpAuthService.js        | 100.00 |   100.00 |  100.00 |
+#    organizerService.js      | 100.00 |   100.00 |  100.00 |
+#    recommendationService.js | 100.00 |   100.00 |  100.00 |
+# ----------------------------------------------------------------------------
+# all files                   | 100.00 |   100.00 |  100.00 |
+# ----------------------------------------------------------------------------
+# end of coverage report
+
+> webdev-121326022@1.0.0 coverage:app
+> node --test --experimental-test-coverage --test-coverage-include='src/**' --test-coverage-lines=80 test/*.test.js test/postgres/*.test.js
+
+TAP version 13
+# ◇ injected env (17) from .env
+# ◇ injected env (0) from .env
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Subtest: Auth Service rejects missing email
+ok 1 - Auth Service rejects missing email
+  ---
+  duration_ms: 0.918071
+  type: 'test'
+  ...
+# Subtest: Auth Service rejects missing password
+ok 2 - Auth Service rejects missing password
+  ---
+  duration_ms: 0.704923
+  type: 'test'
+  ...
+# Subtest: Auth Service rejects nonexistent user
+ok 3 - Auth Service rejects nonexistent user
+  ---
+  duration_ms: 0.710959
+  type: 'test'
+  ...
+# Subtest: AC-2 Auth Service rejects incorrect password
+ok 4 - AC-2 Auth Service rejects incorrect password
+  ---
+  duration_ms: 462.919744
+  type: 'test'
+  ...
+# Subtest: AC-1 Auth Service authenticates valid member
+ok 5 - AC-1 Auth Service authenticates valid member
+  ---
+  duration_ms: 485.235185
+  type: 'test'
+  ...
+# Subtest: Auth Service does not expose password hash
+ok 6 - Auth Service does not expose password hash
+  ---
+  duration_ms: 446.932809
+  type: 'test'
+  ...
+# ◇ injected env (12) from .env
+# ◇ injected env (0) from .env
+# ◇ injected env (0) from .env
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Migration already applied: 002_create_registrations.sql
+# Migration already applied: 003_add_event_cancelled.sql
+# Migration already applied: 004_add_event_owner.sql
+# Migration already applied: 005_create_oauth_accounts.sql
+# Migration already applied: 006_create_clubs.sql
+# Database migration completed successfully.
+# Migration already applied: 002_create_registrations.sql
+# Migration already applied: 003_add_event_cancelled.sql
+# Migration already applied: 004_add_event_owner.sql
+# Migration already applied: 005_create_oauth_accounts.sql
+# Migration already applied: 006_create_clubs.sql
+# Database migration completed successfully.
+# Demonstration clubs seeded successfully.
+# Demonstration clubs seeded successfully.
+# Subtest: Migration 006 creates clubs table
+ok 7 - Migration 006 creates clubs table
+  ---
+  duration_ms: 659.558557
+  type: 'test'
+  ...
+# Subtest: Clubs migration is idempotent
+ok 8 - Clubs migration is idempotent
+  ---
+  duration_ms: 1.824178
+  type: 'test'
+  ...
+# Subtest: Seed creates five demonstration clubs
+ok 9 - Seed creates five demonstration clubs
+  ---
+  duration_ms: 1.194353
+  type: 'test'
+  ...
+# Subtest: Repeated seed does not duplicate clubs
+ok 10 - Repeated seed does not duplicate clubs
+  ---
+  duration_ms: 5.867396
+  type: 'test'
+  ...
+# Subtest: Club names must be unique
+ok 11 - Club names must be unique
+  ---
+  duration_ms: 1.048316
+  type: 'test'
+  ...
+# Subtest: Club active field rejects invalid values
+ok 12 - Club active field rejects invalid values
+  ---
+  duration_ms: 0.793379
+  type: 'test'
+  ...
+# Subtest: Club Service excludes inactive clubs
+ok 13 - Club Service excludes inactive clubs
+  ---
+  duration_ms: 4.206319
+  type: 'test'
+  ...
+# Subtest: Club Service exposes only public fields
+ok 14 - Club Service exposes only public fields
+  ---
+  duration_ms: 2.056329
+  type: 'test'
+  ...
+# Subtest: Clubs API requires authentication
+ok 15 - Clubs API requires authentication
+  ---
+  duration_ms: 12.215012
+  type: 'test'
+  ...
+# Subtest: Authenticated Clubs API reuses Club Service
+ok 16 - Authenticated Clubs API reuses Club Service
+  ---
+  duration_ms: 8.621142
+  type: 'test'
+  ...
+# Club listing failed
+# Subtest: Clubs API handles service failure
+ok 17 - Clubs API handles service failure
+  ---
+  duration_ms: 5.689691
+  type: 'test'
+  ...
+# Subtest: Club Service returns an empty list when no clubs are active
+ok 18 - Club Service returns an empty list when no clubs are active
+  ---
+  duration_ms: 10.647147
+  type: 'test'
+  ...
+# Subtest: Missing SESSION_SECRET is rejected
+ok 19 - Missing SESSION_SECRET is rejected
+  ---
+  duration_ms: 2.972796
+  type: 'test'
+  ...
+# Subtest: Empty SESSION_SECRET is rejected
+ok 20 - Empty SESSION_SECRET is rejected
+  ---
+  duration_ms: 0.397301
+  type: 'test'
+  ...
+# Subtest: Whitespace SESSION_SECRET is rejected
+ok 21 - Whitespace SESSION_SECRET is rejected
+  ---
+  duration_ms: 1.817659
+  type: 'test'
+  ...
+# Subtest: Insecure SESSION_SECRET is rejected
+ok 22 - Insecure SESSION_SECRET is rejected
+  ---
+  duration_ms: 0.21944
+  type: 'test'
+  ...
+# Subtest: Invalid SESSION_SECRET type is rejected
+ok 23 - Invalid SESSION_SECRET type is rejected
+  ---
+  duration_ms: 0.192943
+  type: 'test'
+  ...
+# Subtest: Valid SESSION_SECRET is accepted
+ok 24 - Valid SESSION_SECRET is accepted
+  ---
+  duration_ms: 0.187704
+  type: 'test'
+  ...
+# Subtest: Google OAuth configuration is optional
+ok 25 - Google OAuth configuration is optional
+  ---
+  duration_ms: 0.165716
+  type: 'test'
+  ...
+# Subtest: Gemini configuration is optional
+ok 26 - Gemini configuration is optional
+  ---
+  duration_ms: 0.24056
+  type: 'test'
+  ...
+# Subtest: Invalid startup exits before database migration
+ok 27 - Invalid startup exits before database migration
+  ---
+  duration_ms: 54.711383
+  type: 'test'
+  ...
+# ◇ injected env (18) from .env
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Subtest: database seed creates a regular user, an administrator, and three upcoming events
+ok 28 - database seed creates a regular user, an administrator, and three upcoming events
+  ---
+  duration_ms: 1117.454031
+  type: 'test'
+  ...
+# Subtest: AC-18 deleted event disappears after reload
+ok 29 - AC-18 deleted event disappears after reload
+  ---
+  duration_ms: 964.371127
+  type: 'test'
+  ...
+# ◇ injected env (13) from .env
+# ◇ injected env (0) from .env
+# ◇ injected env (0) from .env
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Subtest: AC-12 Linking verified Google identity preserves internal user ID
+ok 30 - AC-12 Linking verified Google identity preserves internal user ID
+  ---
+  duration_ms: 749.957033
+  type: 'test'
+  ...
+# Subtest: AC-12 Google login returns the previously linked user ID
+ok 31 - AC-12 Google login returns the previously linked user ID
+  ---
+  duration_ms: 565.394734
+  type: 'test'
+  ...
+# Subtest: OAuth rejects invalid state
+ok 32 - OAuth rejects invalid state
+  ---
+  duration_ms: 564.511023
+  type: 'test'
+  ...
+# Subtest: OAuth rejects invalid nonce
+ok 33 - OAuth rejects invalid nonce
+  ---
+  duration_ms: 718.465085
+  type: 'test'
+  ...
+# Subtest: OAuth rejects an unverified Google email
+ok 34 - OAuth rejects an unverified Google email
+  ---
+  duration_ms: 612.167809
+  type: 'test'
+  ...
+# Subtest: Google account linking requires local authentication
+ok 35 - Google account linking requires local authentication
+  ---
+  duration_ms: 3.239406
+  type: 'test'
+  ...
+# Subtest: Google account linking rejects an invalid CSRF token
+ok 36 - Google account linking rejects an invalid CSRF token
+  ---
+  duration_ms: 456.590577
+  type: 'test'
+  ...
+# Subtest: OAuth callback cannot be reused
+ok 37 - OAuth callback cannot be reused
+  ---
+  duration_ms: 468.631082
+  type: 'test'
+  ...
+# Subtest: OAuth refuses Google identity linked to another local user
+ok 38 - OAuth refuses Google identity linked to another local user
+  ---
+  duration_ms: 982.112769
+  type: 'test'
+  ...
+# Subtest: Google login refuses an unlinked identity even when email matches
+ok 39 - Google login refuses an unlinked identity even when email matches
+  ---
+  duration_ms: 8.34048
+  type: 'test'
+  ...
+# Subtest: Concurrent OAuth callbacks are processed only once
+ok 40 - Concurrent OAuth callbacks are processed only once
+  ---
+  duration_ms: 631.192353
+  type: 'test'
+  ...
+# Subtest: Google login returns 503 when configuration is missing
+ok 41 - Google login returns 503 when configuration is missing
+  ---
+  duration_ms: 5.063917
+  type: 'test'
+  ...
+# ◇ injected env (17) from .env
+# ◇ injected env (0) from .env
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Subtest: MCP server supports initialize
+ok 42 - MCP server supports initialize
+  ---
+  duration_ms: 77.090938
+  type: 'test'
+  ...
+# Subtest: MCP preserves Exercise 1 tools and lists project tools
+ok 43 - MCP preserves Exercise 1 tools and lists project tools
+  ---
+  duration_ms: 64.866573
+  type: 'test'
+  ...
+# Subtest: Exercise 1 lecture tool works without project authentication
+ok 44 - Exercise 1 lecture tool works without project authentication
+  ---
+  duration_ms: 65.317254
+  type: 'test'
+  ...
+# Subtest: AC-15 authenticated MCP lists events through Event Service
+ok 45 - AC-15 authenticated MCP lists events through Event Service
+  ---
+  duration_ms: 76.023382
+  type: 'test'
+  ...
+# Subtest: AC-15 authenticated MCP retrieves event details
+ok 46 - AC-15 authenticated MCP retrieves event details
+  ---
+  duration_ms: 61.33884
+  type: 'test'
+  ...
+# Subtest: AC-15 authenticated MCP retrieves available places
+ok 47 - AC-15 authenticated MCP retrieves available places
+  ---
+  duration_ms: 78.691241
+  type: 'test'
+  ...
+# Subtest: AC-15 available places reflect a real registration
+ok 48 - AC-15 available places reflect a real registration
+  ---
+  duration_ms: 70.056842
+  type: 'test'
+  ...
+# Subtest: AC-15 list_upcoming_events refuses unauthenticated callers
+ok 49 - AC-15 list_upcoming_events refuses unauthenticated callers
+  ---
+  duration_ms: 54.961519
+  type: 'test'
+  ...
+# Subtest: AC-15 get_event_details refuses unauthenticated callers
+ok 50 - AC-15 get_event_details refuses unauthenticated callers
+  ---
+  duration_ms: 61.670002
+  type: 'test'
+  ...
+# Subtest: AC-15 get_available_places refuses unauthenticated callers
+ok 51 - AC-15 get_available_places refuses unauthenticated callers
+  ---
+  duration_ms: 55.096604
+  type: 'test'
+  ...
+# Subtest: AC-15 invalid MCP credentials are refused
+ok 52 - AC-15 invalid MCP credentials are refused
+  ---
+  duration_ms: 61.203315
+  type: 'test'
+  ...
+# Subtest: AC-15 nonexistent MCP user is refused
+ok 53 - AC-15 nonexistent MCP user is refused
+  ---
+  duration_ms: 67.295005
+  type: 'test'
+  ...
+# Subtest: AC-15 tool arguments cannot override caller identity
+ok 54 - AC-15 tool arguments cannot override caller identity
+  ---
+  duration_ms: 56.411576
+  type: 'test'
+  ...
+# Subtest: AC-15 invalid event ID is refused
+ok 55 - AC-15 invalid event ID is refused
+  ---
+  duration_ms: 65.602227
+  type: 'test'
+  ...
+# Subtest: AC-15 nonexistent event is refused
+ok 56 - AC-15 nonexistent event is refused
+  ---
+  duration_ms: 63.981998
+  type: 'test'
+  ...
+# Subtest: AC-15 unpublished event details are protected
+ok 57 - AC-15 unpublished event details are protected
+  ---
+  duration_ms: 60.538421
+  type: 'test'
+  ...
+# Subtest: AC-15 cancelled event details are protected
+ok 58 - AC-15 cancelled event details are protected
+  ---
+  duration_ms: 63.901241
+  type: 'test'
+  ...
+# Subtest: AC-15 hidden event capacity is protected
+ok 59 - AC-15 hidden event capacity is protected
+  ---
+  duration_ms: 60.911778
+  type: 'test'
+  ...
+# Subtest: Unknown MCP tool returns protocol error
+ok 60 - Unknown MCP tool returns protocol error
+  ---
+  duration_ms: 56.713808
+  type: 'test'
+  ...
+# Subtest: AC-15 authenticated MCP lists active clubs
+ok 61 - AC-15 authenticated MCP lists active clubs
+  ---
+  duration_ms: 70.971441
+  type: 'test'
+  ...
+# Subtest: AC-15 list_clubs refuses unauthenticated callers
+ok 62 - AC-15 list_clubs refuses unauthenticated callers
+  ---
+  duration_ms: 55.459333
+  type: 'test'
+  ...
+# Subtest: AC-15 list_clubs refuses invalid credentials
+ok 63 - AC-15 list_clubs refuses invalid credentials
+  ---
+  duration_ms: 59.618317
+  type: 'test'
+  ...
+# Subtest: AC-15 list_clubs refuses forged caller identity
+ok 64 - AC-15 list_clubs refuses forged caller identity
+  ---
+  duration_ms: 55.463974
+  type: 'test'
+  ...
+# Subtest: AC-15 list_clubs excludes inactive clubs
+ok 65 - AC-15 list_clubs excludes inactive clubs
+  ---
+  duration_ms: 64.184054
+  type: 'test'
+  ...
+# ◇ injected env (18) from .env
+# ◇ injected env (0) from .env
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Migration already applied: 002_create_registrations.sql
+# Migration already applied: 003_add_event_cancelled.sql
+# Migration already applied: 004_add_event_owner.sql
+# Migration already applied: 005_create_oauth_accounts.sql
+# Migration already applied: 006_create_clubs.sql
+# Database migration completed successfully.
+# Subtest: migration creates registrations table and index on fresh temporary database
+ok 66 - migration creates registrations table and index on fresh temporary database
+  ---
+  duration_ms: 967.963945
+  type: 'test'
+  ...
+# Subtest: registrations table enforces unique user_id and event_id constraint
+ok 67 - registrations table enforces unique user_id and event_id constraint
+  ---
+  duration_ms: 943.909473
+  type: 'test'
+  ...
+# Subtest: foreign key enforcement and cascade deletion work on registrations
+ok 68 - foreign key enforcement and cascade deletion work on registrations
+  ---
+  duration_ms: 941.476222
+  type: 'test'
+  ...
+# Subtest: migration preserves existing users and events
+ok 69 - migration preserves existing users and events
+  ---
+  duration_ms: 1107.547959
+  type: 'test'
+  ...
+# Subtest: migration 003 adds cancelled column with default 0, supports cancellation, and rejects invalid values
+ok 70 - migration 003 adds cancelled column with default 0, supports cancellation, and rejects invalid values
+  ---
+  duration_ms: 994.508698
+  type: 'test'
+  ...
+# Subtest: repeated migration execution is safe and idempotent
+ok 71 - repeated migration execution is safe and idempotent
+  ---
+  duration_ms: 956.835793
+  type: 'test'
+  ...
+# ◇ injected env (17) from .env
+# ◇ injected env (0) from .env
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Subtest: Migration 005 creates the OAuth accounts table
+ok 72 - Migration 005 creates the OAuth accounts table
+  ---
+  duration_ms: 2.784524
+  type: 'test'
+  ...
+# Subtest: Linking a Google account preserves the local user ID
+ok 73 - Linking a Google account preserves the local user ID
+  ---
+  duration_ms: 4.368828
+  type: 'test'
+  ...
+# Subtest: A linked account can be retrieved by local user ID
+ok 74 - A linked account can be retrieved by local user ID
+  ---
+  duration_ms: 3.588816
+  type: 'test'
+  ...
+# Subtest: Linking the same account twice is idempotent
+ok 75 - Linking the same account twice is idempotent
+  ---
+  duration_ms: 3.889677
+  type: 'test'
+  ...
+# Subtest: A Google account cannot belong to two local users
+ok 76 - A Google account cannot belong to two local users
+  ---
+  duration_ms: 3.924176
+  type: 'test'
+  ...
+# Subtest: A different Google account cannot replace an existing link
+ok 77 - A different Google account cannot replace an existing link
+  ---
+  duration_ms: 3.876055
+  type: 'test'
+  ...
+# Subtest: Linking to a nonexistent local user is refused
+ok 78 - Linking to a nonexistent local user is refused
+  ---
+  duration_ms: 2.087694
+  type: 'test'
+  ...
+# Subtest: An unknown Google identity returns no user
+ok 79 - An unknown Google identity returns no user
+  ---
+  duration_ms: 0.883292
+  type: 'test'
+  ...
+# Subtest: OAuth account is deleted when its local user is deleted
+ok 80 - OAuth account is deleted when its local user is deleted
+  ---
+  duration_ms: 3.098075
+  type: 'test'
+  ...
+# ◇ injected env (16) from .env
+# ◇ injected env (0) from .env
+# ◇ injected env (0) from .env
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Subtest: Migration 004 adds organizer ownership and enforces foreign keys
+ok 81 - Migration 004 adds organizer ownership and enforces foreign keys
+  ---
+  duration_ms: 1256.781824
+  type: 'test'
+  ...
+# Subtest: AC-8 Organizer creates an event and members can see it
+ok 82 - AC-8 Organizer creates an event and members can see it
+  ---
+  duration_ms: 15.589698
+  type: 'test'
+  ...
+# Subtest: AC-9 Organizer updates their own event
+ok 83 - AC-9 Organizer updates their own event
+  ---
+  duration_ms: 14.389943
+  type: 'test'
+  ...
+# Subtest: AC-10 Regular member cannot create an organizer event
+ok 84 - AC-10 Regular member cannot create an organizer event
+  ---
+  duration_ms: 5.570467
+  type: 'test'
+  ...
+# Subtest: AC-11 Organizer cancels an event and members cannot register
+ok 85 - AC-11 Organizer cancels an event and members cannot register
+  ---
+  duration_ms: 16.793902
+  type: 'test'
+  ...
+# Subtest: Unauthenticated organizer requests return 401
+ok 86 - Unauthenticated organizer requests return 401
+  ---
+  duration_ms: 8.952996
+  type: 'test'
+  ...
+# Subtest: Another organizer cannot edit an event they do not own
+ok 87 - Another organizer cannot edit an event they do not own
+  ---
+  duration_ms: 8.837378
+  type: 'test'
+  ...
+# Subtest: Another organizer cannot cancel an event they do not own
+ok 88 - Another organizer cannot cancel an event they do not own
+  ---
+  duration_ms: 10.061984
+  type: 'test'
+  ...
+# Subtest: Organizer list contains only owned events
+ok 89 - Organizer list contains only owned events
+  ---
+  duration_ms: 13.842649
+  type: 'test'
+  ...
+# Subtest: Organizer cannot create an event with invalid capacity
+ok 90 - Organizer cannot create an event with invalid capacity
+  ---
+  duration_ms: 4.73748
+  type: 'test'
+  ...
+# Subtest: Organizer cannot create an event with an invalid date
+ok 91 - Organizer cannot create an event with an invalid date
+  ---
+  duration_ms: 4.905215
+  type: 'test'
+  ...
+# Subtest: Organizer receives 404 for a nonexistent event
+ok 92 - Organizer receives 404 for a nonexistent event
+  ---
+  duration_ms: 5.420878
+  type: 'test'
+  ...
+# Subtest: Organizer receives 422 for an invalid event ID
+ok 93 - Organizer receives 422 for an invalid event ID
+  ---
+  duration_ms: 3.287367
+  type: 'test'
+  ...
+# Subtest: Organizer cannot reduce capacity below existing registrations
+ok 94 - Organizer cannot reduce capacity below existing registrations
+  ---
+  duration_ms: 19.283351
+  type: 'test'
+  ...
+# Subtest: Cancelled events cannot be edited
+ok 95 - Cancelled events cannot be edited
+  ---
+  duration_ms: 13.937395
+  type: 'test'
+  ...
+# Subtest: Logged-out organizer cannot reuse their previous session
+ok 96 - Logged-out organizer cannot reuse their previous session
+  ---
+  duration_ms: 472.528759
+  type: 'test'
+  ...
+# Subtest: Organizer page redirects unauthenticated visitors to login
+ok 97 - Organizer page redirects unauthenticated visitors to login
+  ---
+  duration_ms: 3.573379
+  type: 'test'
+  ...
+# Subtest: AC-10 Regular member cannot access organizer dashboard
+ok 98 - AC-10 Regular member cannot access organizer dashboard
+  ---
+  duration_ms: 2.438623
+  type: 'test'
+  ...
+# Subtest: Authenticated organizer can access the organizer dashboard
+ok 99 - Authenticated organizer can access the organizer dashboard
+  ---
+  duration_ms: 7.922583
+  type: 'test'
+  ...
+# Subtest: Second organizer can access the organizer dashboard
+ok 100 - Second organizer can access the organizer dashboard
+  ---
+  duration_ms: 3.156365
+  type: 'test'
+  ...
+# Subtest: Direct organizer HTML access cannot bypass authentication
+ok 101 - Direct organizer HTML access cannot bypass authentication
+  ---
+  duration_ms: 2.657491
+  type: 'test'
+  ...
+# Subtest: AC-8 AC-9 Organizer can publish a draft event
+ok 102 - AC-8 AC-9 Organizer can publish a draft event
+  ---
+  duration_ms: 15.333835
+  type: 'test'
+  ...
+# Subtest: AUTH-01: Valid member credentials
+ok 103 - AUTH-01: Valid member credentials
+  ---
+  duration_ms: 463.556362
+  type: 'test'
+  ...
+# Subtest: AUTH-02: Valid organizer credentials
+ok 104 - AUTH-02: Valid organizer credentials
+  ---
+  duration_ms: 469.334831
+  type: 'test'
+  ...
+# Subtest: AUTH-03: Missing email
+ok 105 - AUTH-03: Missing email
+  ---
+  duration_ms: 0.287702
+  type: 'test'
+  ...
+# Subtest: AUTH-04: Missing password
+ok 106 - AUTH-04: Missing password
+  ---
+  duration_ms: 0.130111
+  type: 'test'
+  ...
+# Subtest: AUTH-05: Unknown user
+ok 107 - AUTH-05: Unknown user
+  ---
+  duration_ms: 3.948009
+  type: 'test'
+  ...
+# Subtest: AUTH-06: Incorrect password
+ok 108 - AUTH-06: Incorrect password
+  ---
+  duration_ms: 463.988208
+  type: 'test'
+  ...
+# Subtest: CLUB-01: Returns public club information
+ok 109 - CLUB-01: Returns public club information
+  ---
+  duration_ms: 4.703252
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-01: Valid credentials
+ok 110 - MCP-AUTH-01: Valid credentials
+  ---
+  duration_ms: 2.695369
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-02.1: Invalid MCP_TOKEN
+ok 111 - MCP-AUTH-02.1: Invalid MCP_TOKEN
+  ---
+  duration_ms: 2.229632
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-02.2: Invalid MCP_TOKEN_SHA256
+ok 112 - MCP-AUTH-02.2: Invalid MCP_TOKEN_SHA256
+  ---
+  duration_ms: 1.265559
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-02.3: Invalid MCP_TOKEN_SHA256
+ok 113 - MCP-AUTH-02.3: Invalid MCP_TOKEN_SHA256
+  ---
+  duration_ms: 1.477429
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-02.4: Invalid MCP_USER_ID
+ok 114 - MCP-AUTH-02.4: Invalid MCP_USER_ID
+  ---
+  duration_ms: 1.159318
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-02.5: Invalid MCP_USER_ID
+ok 115 - MCP-AUTH-02.5: Invalid MCP_USER_ID
+  ---
+  duration_ms: 1.25803
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-02.6: Invalid MCP_USER_ID
+ok 116 - MCP-AUTH-02.6: Invalid MCP_USER_ID
+  ---
+  duration_ms: 1.246868
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-02.7: Invalid MCP_USER_ID
+ok 117 - MCP-AUTH-02.7: Invalid MCP_USER_ID
+  ---
+  duration_ms: 0.972371
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-03: Incorrect token
+ok 118 - MCP-AUTH-03: Incorrect token
+  ---
+  duration_ms: 2.144222
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-04: Missing user
+ok 119 - MCP-AUTH-04: Missing user
+  ---
+  duration_ms: 1.707185
+  type: 'test'
+  ...
+# Subtest: MCP-AUTH-05: Unsupported role
+ok 120 - MCP-AUTH-05: Unsupported role
+  ---
+  duration_ms: 1.769814
+  type: 'test'
+  ...
+# Subtest: PG-01 Organizer creates an event
+ok 121 - PG-01 Organizer creates an event
+  ---
+  duration_ms: 36.131399
+  type: 'test'
+  ...
+# Subtest: PG-02 Organizer updates an event
+ok 122 - PG-02 Organizer updates an event
+  ---
+  duration_ms: 10.062136
+  type: 'test'
+  ...
+# Subtest: PG-03 Member cannot create events
+ok 123 - PG-03 Member cannot create events
+  ---
+  duration_ms: 2.091497
+  type: 'test'
+  ...
+# Subtest: PG-04 Organizer cancels an event
+ok 124 - PG-04 Organizer cancels an event
+  ---
+  duration_ms: 8.454372
+  type: 'test'
+  ...
+# Subtest: AC-21 PostgreSQL successful registration
+ok 125 - AC-21 PostgreSQL successful registration
+  ---
+  duration_ms: 11.876135
+  type: 'test'
+  ...
+# Subtest: AC-22 PostgreSQL full event
+ok 126 - AC-22 PostgreSQL full event
+  ---
+  duration_ms: 9.065175
+  type: 'test'
+  ...
+# Subtest: AC-23 PostgreSQL duplicate registration
+ok 127 - AC-23 PostgreSQL duplicate registration
+  ---
+  duration_ms: 7.856802
+  type: 'test'
+  ...
+# Subtest: AC-24 PostgreSQL cancellation restores capacity
+ok 128 - AC-24 PostgreSQL cancellation restores capacity
+  ---
+  duration_ms: 16.279739
+  type: 'test'
+  ...
+# Subtest: AC-25 PostgreSQL unauthorized cancellation
+ok 129 - AC-25 PostgreSQL unauthorized cancellation
+  ---
+  duration_ms: 8.546086
+  type: 'test'
+  ...
+# Subtest: AC-27 PostgreSQL nonexistent records
+ok 130 - AC-27 PostgreSQL nonexistent records
+  ---
+  duration_ms: 2.737168
+  type: 'test'
+  ...
+# Subtest: AC-29 PostgreSQL unpublished event
+ok 131 - AC-29 PostgreSQL unpublished event
+  ---
+  duration_ms: 7.162798
+  type: 'test'
+  ...
+# Subtest: AC-29 PostgreSQL cancelled event
+ok 132 - AC-29 PostgreSQL cancelled event
+  ---
+  duration_ms: 7.731248
+  type: 'test'
+  ...
+# Subtest: PG-05 Capacity cannot be below registrations
+ok 133 - PG-05 Capacity cannot be below registrations
+  ---
+  duration_ms: 16.103941
+  type: 'test'
+  ...
+# Subtest: AC-30 PostgreSQL concurrent registrations
+ok 134 - AC-30 PostgreSQL concurrent registrations
+  ---
+  duration_ms: 110.020601
+  type: 'test'
+  ...
+# Subtest: PG-COV-01: Available places rejects missing event
+ok 135 - PG-COV-01: Available places rejects missing event
+  ---
+  duration_ms: 1.838828
+  type: 'test'
+  ...
+# Subtest: PG-COV-02: Organizer lists owned events
+ok 136 - PG-COV-02: Organizer lists owned events
+  ---
+  duration_ms: 4.738188
+  type: 'test'
+  ...
+# Subtest: PG-COV-03: Missing organizer is rejected
+ok 137 - PG-COV-03: Missing organizer is rejected
+  ---
+  duration_ms: 1.107691
+  type: 'test'
+  ...
+# Subtest: PG-COV-04: Member cannot list organizer events
+ok 138 - PG-COV-04: Member cannot list organizer events
+  ---
+  duration_ms: 1.076598
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.1: Invalid event input
+ok 139 - PG-COV-05.1: Invalid event input
+  ---
+  duration_ms: 1.036355
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.2: Invalid event input
+ok 140 - PG-COV-05.2: Invalid event input
+  ---
+  duration_ms: 1.844932
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.3: Invalid event input
+ok 141 - PG-COV-05.3: Invalid event input
+  ---
+  duration_ms: 2.203506
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.4: Invalid event input
+ok 142 - PG-COV-05.4: Invalid event input
+  ---
+  duration_ms: 0.942721
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.5: Invalid event input
+ok 143 - PG-COV-05.5: Invalid event input
+  ---
+  duration_ms: 0.973129
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.6: Invalid event input
+ok 144 - PG-COV-05.6: Invalid event input
+  ---
+  duration_ms: 1.038794
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.7: Invalid event input
+ok 145 - PG-COV-05.7: Invalid event input
+  ---
+  duration_ms: 1.026188
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.8: Invalid event input
+ok 146 - PG-COV-05.8: Invalid event input
+  ---
+  duration_ms: 0.896226
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.9: Invalid event input
+ok 147 - PG-COV-05.9: Invalid event input
+  ---
+  duration_ms: 1.070205
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.10: Invalid event input
+ok 148 - PG-COV-05.10: Invalid event input
+  ---
+  duration_ms: 1.013827
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.11: Invalid event input
+ok 149 - PG-COV-05.11: Invalid event input
+  ---
+  duration_ms: 0.686763
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.12: Invalid event input
+ok 150 - PG-COV-05.12: Invalid event input
+  ---
+  duration_ms: 0.664196
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.13: Invalid event input
+ok 151 - PG-COV-05.13: Invalid event input
+  ---
+  duration_ms: 1.063223
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.14: Invalid event input
+ok 152 - PG-COV-05.14: Invalid event input
+  ---
+  duration_ms: 2.943007
+  type: 'test'
+  ...
+# Subtest: PG-COV-05.15: Invalid event input
+ok 153 - PG-COV-05.15: Invalid event input
+  ---
+  duration_ms: 1.804376
+  type: 'test'
+  ...
+# Subtest: PG-COV-06: Published defaults to 1
+ok 154 - PG-COV-06: Published defaults to 1
+  ---
+  duration_ms: 5.301109
+  type: 'test'
+  ...
+# Subtest: PG-COV-07: Cannot update nonexistent event
+ok 155 - PG-COV-07: Cannot update nonexistent event
+  ---
+  duration_ms: 1.904087
+  type: 'test'
+  ...
+# Subtest: PG-COV-08: Cannot edit cancelled event
+ok 156 - PG-COV-08: Cannot edit cancelled event
+  ---
+  duration_ms: 6.518317
+  type: 'test'
+  ...
+# Subtest: PG-COV-09: Cannot manage another organizer event
+ok 157 - PG-COV-09: Cannot manage another organizer event
+  ---
+  duration_ms: 6.536937
+  type: 'test'
+  ...
+# Subtest: GEMINI-01: Missing API key
+ok 158 - GEMINI-01: Missing API key
+  ---
+  duration_ms: 1.845391
+  type: 'test'
+  ...
+# Subtest: GEMINI-02: Missing model
+ok 159 - GEMINI-02: Missing model
+  ---
+  duration_ms: 0.358318
+  type: 'test'
+  ...
+# Subtest: GEMINI-03: Successful response
+ok 160 - GEMINI-03: Successful response
+  ---
+  duration_ms: 1.242108
+  type: 'test'
+  ...
+# Subtest: GEMINI-04: HTTP failure
+ok 161 - GEMINI-04: HTTP failure
+  ---
+  duration_ms: 0.283168
+  type: 'test'
+  ...
+# Subtest: GEMINI-05: Empty response
+ok 162 - GEMINI-05: Empty response
+  ---
+  duration_ms: 0.477035
+  type: 'test'
+  ...
+# Subtest: GEMINI-06: Invalid JSON
+ok 163 - GEMINI-06: Invalid JSON
+  ---
+  duration_ms: 0.339784
+  type: 'test'
+  ...
+# Subtest: GEMINI-07: Network failure
+ok 164 - GEMINI-07: Network failure
+  ---
+  duration_ms: 0.28927
+  type: 'test'
+  ...
+# Subtest: GOOGLE-01: Missing configuration
+ok 165 - GOOGLE-01: Missing configuration
+  ---
+  duration_ms: 2.910979
+  type: 'test'
+  ...
+# Subtest: GOOGLE-02: Login authorization request
+ok 166 - GOOGLE-02: Login authorization request
+  ---
+  duration_ms: 1.537344
+  type: 'test'
+  ...
+# Subtest: GOOGLE-03: Linking authorization request
+ok 167 - GOOGLE-03: Linking authorization request
+  ---
+  duration_ms: 0.392653
+  type: 'test'
+  ...
+# Subtest: GOOGLE-04: Invalid authorization mode
+ok 168 - GOOGLE-04: Invalid authorization mode
+  ---
+  duration_ms: 0.402686
+  type: 'test'
+  ...
+# Subtest: GOOGLE-05: Linking requires valid local user
+ok 169 - GOOGLE-05: Linking requires valid local user
+  ---
+  duration_ms: 0.31366
+  type: 'test'
+  ...
+# Subtest: GOOGLE-06: Expired or invalid flow
+ok 170 - GOOGLE-06: Expired or invalid flow
+  ---
+  duration_ms: 0.56661
+  type: 'test'
+  ...
+# Subtest: GOOGLE-07: Invalid state
+ok 171 - GOOGLE-07: Invalid state
+  ---
+  duration_ms: 0.409013
+  type: 'test'
+  ...
+# Subtest: GOOGLE-08: Invalid stored flow mode
+ok 172 - GOOGLE-08: Invalid stored flow mode
+  ---
+  duration_ms: 0.226833
+  type: 'test'
+  ...
+# Subtest: GOOGLE-09: Linking rejects invalid local session
+ok 173 - GOOGLE-09: Linking rejects invalid local session
+  ---
+  duration_ms: 2.145273
+  type: 'test'
+  ...
+# Subtest: GOOGLE-10: Missing authorization code
+ok 174 - GOOGLE-10: Missing authorization code
+  ---
+  duration_ms: 0.779189
+  type: 'test'
+  ...
+# Subtest: GOOGLE-11: Token exchange failure
+ok 175 - GOOGLE-11: Token exchange failure
+  ---
+  duration_ms: 0.622417
+  type: 'test'
+  ...
+# Subtest: GOOGLE-12: Missing ID token
+ok 176 - GOOGLE-12: Missing ID token
+  ---
+  duration_ms: 0.441401
+  type: 'test'
+  ...
+# Subtest: GOOGLE-13: Successful token exchange
+ok 177 - GOOGLE-13: Successful token exchange
+  ---
+  duration_ms: 0.275573
+  type: 'test'
+  ...
+# Subtest: GOOGLE-14: Invalid identity profile
+ok 178 - GOOGLE-14: Invalid identity profile
+  ---
+  duration_ms: 0.313633
+  type: 'test'
+  ...
+# Subtest: GOOGLE-15: Invalid issuer
+ok 179 - GOOGLE-15: Invalid issuer
+  ---
+  duration_ms: 0.133835
+  type: 'test'
+  ...
+# Subtest: GOOGLE-16: Invalid audience
+ok 180 - GOOGLE-16: Invalid audience
+  ---
+  duration_ms: 0.17447
+  type: 'test'
+  ...
+# Subtest: GOOGLE-17: Expired token
+ok 181 - GOOGLE-17: Expired token
+  ---
+  duration_ms: 0.242403
+  type: 'test'
+  ...
+# Subtest: GOOGLE-18: Unverified email
+ok 182 - GOOGLE-18: Unverified email
+  ---
+  duration_ms: 0.135343
+  type: 'test'
+  ...
+# Subtest: GOOGLE-19: Invalid nonce
+ok 183 - GOOGLE-19: Invalid nonce
+  ---
+  duration_ms: 0.115
+  type: 'test'
+  ...
+# Subtest: GOOGLE-20: Valid identity
+ok 184 - GOOGLE-20: Valid identity
+  ---
+  duration_ms: 0.679642
+  type: 'test'
+  ...
+# Subtest: GOOGLE-21: Verify Google identity
+ok 185 - GOOGLE-21: Verify Google identity
+  ---
+  duration_ms: 0.24149
+  type: 'test'
+  ...
+# Subtest: AC-12 GOOGLE-22: Successful account linking
+ok 186 - AC-12 GOOGLE-22: Successful account linking
+  ---
+  duration_ms: 0.749847
+  type: 'test'
+  ...
+# Subtest: AC-12 GOOGLE-23: Login with linked account
+ok 187 - AC-12 GOOGLE-23: Login with linked account
+  ---
+  duration_ms: 0.264568
+  type: 'test'
+  ...
+# Subtest: GOOGLE-24: Login with unlinked account
+ok 188 - GOOGLE-24: Login with unlinked account
+  ---
+  duration_ms: 0.371726
+  type: 'test'
+  ...
+# Subtest: GOOGLE-25: Default Google client
+ok 189 - GOOGLE-25: Default Google client
+  ---
+  duration_ms: 0.677486
+  type: 'test'
+  ...
+# Subtest: GOOGLE-26: Default fetch client
+ok 190 - GOOGLE-26: Default fetch client
+  ---
+  duration_ms: 0.196252
+  type: 'test'
+  ...
+# Subtest: AC-12 GOOGLE-27: Reject login with mismatching email
+ok 191 - AC-12 GOOGLE-27: Reject login with mismatching email
+  ---
+  duration_ms: 0.293944
+  type: 'test'
+  ...
+# Subtest: AC-12 GOOGLE-28: Normalize matching login email
+ok 192 - AC-12 GOOGLE-28: Normalize matching login email
+  ---
+  duration_ms: 0.217471
+  type: 'test'
+  ...
+# Subtest: AC-12 GOOGLE-29: Reject missing local email
+ok 193 - AC-12 GOOGLE-29: Reject missing local email
+  ---
+  duration_ms: 0.282302
+  type: 'test'
+  ...
+# Subtest: HEALTH-01: Healthy PostgreSQL returns 200
+ok 194 - HEALTH-01: Healthy PostgreSQL returns 200
+  ---
+  duration_ms: 77.132778
+  type: 'test'
+  ...
+# Subtest: HEALTH-02: Database not ready returns 503
+ok 195 - HEALTH-02: Database not ready returns 503
+  ---
+  duration_ms: 4.766895
+  type: 'test'
+  ...
+# Health check failed: ECONNREFUSED
+# Subtest: HEALTH-03: Unreachable PostgreSQL returns 503
+ok 196 - HEALTH-03: Unreachable PostgreSQL returns 503
+  ---
+  duration_ms: 8.106576
+  type: 'test'
+  ...
+# Subtest: HEALTH-04: Unknown route returns 404
+ok 197 - HEALTH-04: Unknown route returns 404
+  ---
+  duration_ms: 9.651844
+  type: 'test'
+  ...
+# Subtest: HEALTH-05: Malformed JSON returns 400
+ok 198 - HEALTH-05: Malformed JSON returns 400
+  ---
+  duration_ms: 18.663788
+  type: 'test'
+  ...
+# Subtest: HEALTH-06: Unauthenticated request returns 401
+ok 199 - HEALTH-06: Unauthenticated request returns 401
+  ---
+  duration_ms: 3.281927
+  type: 'test'
+  ...
+# Subtest: HEALTH-07: Business requests blocked before migration
+ok 200 - HEALTH-07: Business requests blocked before migration
+  ---
+  duration_ms: 3.13647
+  type: 'test'
+  ...
+# Request failed: Error
+# Subtest: HEALTH-08: Internal errors hide sensitive details
+ok 201 - HEALTH-08: Internal errors hide sensitive details
+  ---
+  duration_ms: 6.826007
+  type: 'test'
+  ...
+# Subtest: HEALTH-09: Express version header is disabled
+ok 202 - HEALTH-09: Express version header is disabled
+  ---
+  duration_ms: 16.932146
+  type: 'test'
+  ...
+# Migration already applied: 001_initial_schema.sql
+# PostgreSQL migration completed successfully.
+# Subtest: HTTP-01: Login page is accessible
+ok 203 - HTTP-01: Login page is accessible
+  ---
+  duration_ms: 1139.24362
+  type: 'test'
+  ...
+# Subtest: HTTP-02: Anonymous home redirects to login
+ok 204 - HTTP-02: Anonymous home redirects to login
+  ---
+  duration_ms: 10.878139
+  type: 'test'
+  ...
+# Subtest: AC-1 HTTP-03: Authenticated home redirects to events
+ok 205 - AC-1 HTTP-03: Authenticated home redirects to events
+  ---
+  duration_ms: 6.222966
+  type: 'test'
+  ...
+# Subtest: AC-2 HTTP-04: Invalid login is rejected
+ok 206 - AC-2 HTTP-04: Invalid login is rejected
+  ---
+  duration_ms: 517.015846
+  type: 'test'
+  ...
+# Subtest: HTTP-05: Current user is returned
+ok 207 - HTTP-05: Current user is returned
+  ---
+  duration_ms: 5.036575
+  type: 'test'
+  ...
+# Subtest: HTTP-06: Anonymous current user is rejected
+ok 208 - HTTP-06: Anonymous current user is rejected
+  ---
+  duration_ms: 2.879097
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE: /events
+ok 209 - HTTP-PAGE: /events
+  ---
+  duration_ms: 3.56554
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE-AUTH: /events
+ok 210 - HTTP-PAGE-AUTH: /events
+  ---
+  duration_ms: 2.330835
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE: /my-registrations
+ok 211 - HTTP-PAGE: /my-registrations
+  ---
+  duration_ms: 4.581033
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE-AUTH: /my-registrations
+ok 212 - HTTP-PAGE-AUTH: /my-registrations
+  ---
+  duration_ms: 2.139466
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE: /clubs
+ok 213 - HTTP-PAGE: /clubs
+  ---
+  duration_ms: 3.161583
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE-AUTH: /clubs
+ok 214 - HTTP-PAGE-AUTH: /clubs
+  ---
+  duration_ms: 2.2701
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE: /recommendations
+ok 215 - HTTP-PAGE: /recommendations
+  ---
+  duration_ms: 3.185684
+  type: 'test'
+  ...
+# Subtest: HTTP-PAGE-AUTH: /recommendations
+ok 216 - HTTP-PAGE-AUTH: /recommendations
+  ---
+  duration_ms: 5.249365
+  type: 'test'
+  ...
+# Subtest: HTTP-API: /api/events
+ok 217 - HTTP-API: /api/events
+  ---
+  duration_ms: 5.137357
+  type: 'test'
+  ...
+# Subtest: HTTP-API-AUTH: /api/events
+ok 218 - HTTP-API-AUTH: /api/events
+  ---
+  duration_ms: 1.964854
+  type: 'test'
+  ...
+# Subtest: HTTP-API: /api/clubs
+ok 219 - HTTP-API: /api/clubs
+  ---
+  duration_ms: 4.241332
+  type: 'test'
+  ...
+# Subtest: HTTP-API-AUTH: /api/clubs
+ok 220 - HTTP-API-AUTH: /api/clubs
+  ---
+  duration_ms: 3.522082
+  type: 'test'
+  ...
+# Subtest: HTTP-API: /api/my-registrations
+ok 221 - HTTP-API: /api/my-registrations
+  ---
+  duration_ms: 5.028799
+  type: 'test'
+  ...
+# Subtest: HTTP-API-AUTH: /api/my-registrations
+ok 222 - HTTP-API-AUTH: /api/my-registrations
+  ---
+  duration_ms: 2.531545
+  type: 'test'
+  ...
+# Subtest: AC-14 HTTP-07: Recommendations use fallback
+ok 223 - AC-14 HTTP-07: Recommendations use fallback
+  ---
+  duration_ms: 68.312541
+  type: 'test'
+  ...
+# Subtest: HTTP-08: Member cannot manage events
+ok 224 - HTTP-08: Member cannot manage events
+  ---
+  duration_ms: 2.338567
+  type: 'test'
+  ...
+# Subtest: HTTP-09: Member cannot open organizer page
+ok 225 - HTTP-09: Member cannot open organizer page
+  ---
+  duration_ms: 2.357475
+  type: 'test'
+  ...
+# Subtest: HTTP-10: Organizer page is accessible
+ok 226 - HTTP-10: Organizer page is accessible
+  ---
+  duration_ms: 3.878885
+  type: 'test'
+  ...
+# Subtest: HTTP-11: Organizer lists events
+ok 227 - HTTP-11: Organizer lists events
+  ---
+  duration_ms: 7.164716
+  type: 'test'
+  ...
+# Subtest: AC-8 HTTP-12: Organizer creates event
+ok 228 - AC-8 HTTP-12: Organizer creates event
+  ---
+  duration_ms: 9.923684
+  type: 'test'
+  ...
+# Subtest: AC-9 HTTP-13: Organizer updates event
+ok 229 - AC-9 HTTP-13: Organizer updates event
+  ---
+  duration_ms: 7.797746
+  type: 'test'
+  ...
+# Subtest: AC-4 AC-21 HTTP-14: Member registers for event
+ok 230 - AC-4 AC-21 HTTP-14: Member registers for event
+  ---
+  duration_ms: 12.224552
+  type: 'test'
+  ...
+# Subtest: AC-6 AC-23 HTTP-15: Duplicate registration is rejected
+ok 231 - AC-6 AC-23 HTTP-15: Duplicate registration is rejected
+  ---
+  duration_ms: 5.568608
+  type: 'test'
+  ...
+# Subtest: HTTP-16: Registration belongs to current user
+ok 232 - HTTP-16: Registration belongs to current user
+  ---
+  duration_ms: 4.065907
+  type: 'test'
+  ...
+# Subtest: AC-25 HTTP-17: Another user cannot cancel registration
+ok 233 - AC-25 HTTP-17: Another user cannot cancel registration
+  ---
+  duration_ms: 3.915613
+  type: 'test'
+  ...
+# Subtest: AC-26 HTTP-18: Anonymous cancellation is rejected
+ok 234 - AC-26 HTTP-18: Anonymous cancellation is rejected
+  ---
+  duration_ms: 1.894506
+  type: 'test'
+  ...
+# Subtest: AC-7 AC-24 HTTP-19: Owner cancels registration
+ok 235 - AC-7 AC-24 HTTP-19: Owner cancels registration
+  ---
+  duration_ms: 3.863468
+  type: 'test'
+  ...
+# Subtest: AC-28 HTTP-20: Invalid registration body
+ok 236 - AC-28 HTTP-20: Invalid registration body
+  ---
+  duration_ms: 2.297776
+  type: 'test'
+  ...
+# Subtest: HTTP-ID: Reject invalid ID abc
+ok 237 - HTTP-ID: Reject invalid ID abc
+  ---
+  duration_ms: 6.665317
+  type: 'test'
+  ...
+# Subtest: HTTP-ID: Reject invalid ID 0
+ok 238 - HTTP-ID: Reject invalid ID 0
+  ---
+  duration_ms: 6.487788
+  type: 'test'
+  ...
+# Subtest: HTTP-ID: Reject invalid ID 2147483648
+ok 239 - HTTP-ID: Reject invalid ID 2147483648
+  ---
+  duration_ms: 9.982924
+  type: 'test'
+  ...
+# Subtest: AC-27 HTTP-21: Missing event returns 404
+ok 240 - AC-27 HTTP-21: Missing event returns 404
+  ---
+  duration_ms: 3.409238
+  type: 'test'
+  ...
+# Subtest: HTTP-22: Invalid event returns 422
+ok 241 - HTTP-22: Invalid event returns 422
+  ---
+  duration_ms: 2.92278
+  type: 'test'
+  ...
+# Subtest: AC-11 HTTP-23: Organizer cancels event
+ok 242 - AC-11 HTTP-23: Organizer cancels event
+  ---
+  duration_ms: 5.942446
+  type: 'test'
+  ...
+# Subtest: AC-11 AC-29 HTTP-24: Cancelled event rejects registration
+ok 243 - AC-11 AC-29 HTTP-24: Cancelled event rejects registration
+  ---
+  duration_ms: 3.074708
+  type: 'test'
+  ...
+# Event API error: Error: Internal test failure
+#     at Object.<anonymous> (/workspaces/webdev-121326022/test/postgres/http.test.js:602:15)
+#     at Object.apply (node:internal/test_runner/mock/mock:765:20)
+#     at /workspaces/webdev-121326022/src/routes/events.postgres.js:55:39
+#     at Layer.handleRequest (/workspaces/webdev-121326022/node_modules/router/lib/layer.js:169:33)
+#     at next (/workspaces/webdev-121326022/node_modules/router/lib/route.js:163:13)
+#     at requireAuth (/workspaces/webdev-121326022/src/middleware/auth.js:3:12)
+#     at Layer.handleRequest (/workspaces/webdev-121326022/node_modules/router/lib/layer.js:169:33)
+#     at next (/workspaces/webdev-121326022/node_modules/router/lib/route.js:163:13)
+#     at Route.dispatch (/workspaces/webdev-121326022/node_modules/router/lib/route.js:123:3)
+#     at handle (/workspaces/webdev-121326022/node_modules/router/index.js:449:11)
+# Subtest: HTTP-ERROR: /api/events
+ok 244 - HTTP-ERROR: /api/events
+  ---
+  duration_ms: 3.562657
+  type: 'test'
+  ...
+# Club listing failed
+# Subtest: HTTP-ERROR: /api/clubs
+ok 245 - HTTP-ERROR: /api/clubs
+  ---
+  duration_ms: 3.264716
+  type: 'test'
+  ...
+# Organizer API error: Error: Internal test failure
+#     at Object.<anonymous> (/workspaces/webdev-121326022/test/postgres/http.test.js:602:15)
+#     at Object.apply (node:internal/test_runner/mock/mock:765:20)
+#     at /workspaces/webdev-121326022/src/routes/organizer.postgres.js:67:32
+#     at Layer.handleRequest (/workspaces/webdev-121326022/node_modules/router/lib/layer.js:169:33)
+#     at next (/workspaces/webdev-121326022/node_modules/router/lib/route.js:163:13)
+#     at /workspaces/webdev-121326022/src/middleware/auth.js:18:14
+#     at requireAuth (/workspaces/webdev-121326022/src/middleware/auth.js:3:12)
+#     at requireOrganizer (/workspaces/webdev-121326022/src/middleware/auth.js:16:10)
+#     at Layer.handleRequest (/workspaces/webdev-121326022/node_modules/router/lib/layer.js:169:33)
+#     at next (/workspaces/webdev-121326022/node_modules/router/lib/route.js:163:13)
+# Subtest: HTTP-ERROR: /api/organizer/events
+ok 246 - HTTP-ERROR: /api/organizer/events
+  ---
+  duration_ms: 3.159867
+  type: 'test'
+  ...
+# Recommendation service failed
+# Subtest: HTTP-ERROR: /api/recommendations
+ok 247 - HTTP-ERROR: /api/recommendations
+  ---
+  duration_ms: 2.962992
+  type: 'test'
+  ...
+# Subtest: HTTP-ERROR: /api/auth/google/status
+ok 248 - HTTP-ERROR: /api/auth/google/status
+  ---
+  duration_ms: 3.083366
+  type: 'test'
+  ...
+# Subtest: HTTP-25: Authentication failure is sanitized
+ok 249 - HTTP-25: Authentication failure is sanitized
+  ---
+  duration_ms: 4.006202
+  type: 'test'
+  ...
+# Subtest: HTTP-26: Google status and CSRF token
+ok 250 - HTTP-26: Google status and CSRF token
+  ---
+  duration_ms: 4.322378
+  type: 'test'
+  ...
+# Subtest: HTTP-27: Anonymous Google linking is rejected
+ok 251 - HTTP-27: Anonymous Google linking is rejected
+  ---
+  duration_ms: 2.579992
+  type: 'test'
+  ...
+# Subtest: HTTP-28: Invalid CSRF token is rejected
+ok 252 - HTTP-28: Invalid CSRF token is rejected
+  ---
+  duration_ms: 2.468705
+  type: 'test'
+  ...
+# Subtest: AC-12 HTTP-29: Google linking callback
+ok 253 - AC-12 HTTP-29: Google linking callback
+  ---
+  duration_ms: 11.057801
+  type: 'test'
+  ...
+# Subtest: AC-12 HTTP-30: Google login callback
+ok 254 - AC-12 HTTP-30: Google login callback
+  ---
+  duration_ms: 7.615739
+  type: 'test'
+  ...
+# Subtest: HTTP-31: Missing OAuth flow is rejected
+ok 255 - HTTP-31: Missing OAuth flow is rejected
+  ---
+  duration_ms: 1.942519
+  type: 'test'
+  ...
+# Subtest: AC-20 HTTP-32: Logout destroys session
+ok 256 - AC-20 HTTP-32: Logout destroys session
+  ---
+  duration_ms: 3.63879
+  type: 'test'
+  ...
+# Subtest: AC-30 PostgreSQL concurrent HTTP registrations return 201 and 409
+ok 257 - AC-30 PostgreSQL concurrent HTTP registrations return 201 and 409
+  ---
+  duration_ms: 986.976944
+  type: 'test'
+  ...
+# Subtest: AC-27 PostgreSQL nonexistent records return 404 without database changes
+ok 258 - AC-27 PostgreSQL nonexistent records return 404 without database changes
+  ---
+  duration_ms: 1111.172894
+  type: 'test'
+  ...
+# Subtest: REQ-19: HTTP event details use the shared service
+ok 259 - REQ-19: HTTP event details use the shared service
+  ---
+  duration_ms: 542.88084
+  type: 'test'
+  ...
+# Subtest: REQ-19: HTTP available places use the shared service
+ok 260 - REQ-19: HTTP available places use the shared service
+  ---
+  duration_ms: 505.867218
+  type: 'test'
+  ...
+# Subtest: REQ-19: Event detail endpoints require authentication
+ok 261 - REQ-19: Event detail endpoints require authentication
+  ---
+  duration_ms: 6.172026
+  type: 'test'
+  ...
+# Subtest: REQ-19: Event detail endpoints reject invalid IDs
+ok 262 - REQ-19: Event detail endpoints reject invalid IDs
+  ---
+  duration_ms: 526.820468
+  type: 'test'
+  ...
+# Subtest: REQ-19: Event detail endpoints hide nonexistent events
+ok 263 - REQ-19: Event detail endpoints hide nonexistent events
+  ---
+  duration_ms: 546.557007
+  type: 'test'
+  ...
+# Subtest: REQ-19: HTTP hides unpublished and cancelled events
+ok 264 - REQ-19: HTTP hides unpublished and cancelled events
+  ---
+  duration_ms: 1040.81277
+  type: 'test'
+  ...
+# Subtest: REQ-19: Real service returns visible event details
+ok 265 - REQ-19: Real service returns visible event details
+  ---
+  duration_ms: 467.339531
+  type: 'test'
+  ...
+# Subtest: REQ-19: Real service returns available places
+ok 266 - REQ-19: Real service returns available places
+  ---
+  duration_ms: 488.790242
+  type: 'test'
+  ...
+# Subtest: AC-15 PG-MCP-01: List upcoming events
+ok 267 - AC-15 PG-MCP-01: List upcoming events
+  ---
+  duration_ms: 89.598133
+  type: 'test'
+  ...
+# Subtest: AC-15 PG-MCP-02: Get event details
+ok 268 - AC-15 PG-MCP-02: Get event details
+  ---
+  duration_ms: 85.318462
+  type: 'test'
+  ...
+# Subtest: AC-15 PG-MCP-03: Get available places
+ok 269 - AC-15 PG-MCP-03: Get available places
+  ---
+  duration_ms: 104.915006
+  type: 'test'
+  ...
+# Subtest: PG-MCP-04: List active clubs
+ok 270 - PG-MCP-04: List active clubs
+  ---
+  duration_ms: 106.713845
+  type: 'test'
+  ...
+# Subtest: PG-MCP-05: Reject missing token
+ok 271 - PG-MCP-05: Reject missing token
+  ---
+  duration_ms: 74.087498
+  type: 'test'
+  ...
+# Subtest: PG-MCP-06: Reject invalid token
+ok 272 - PG-MCP-06: Reject invalid token
+  ---
+  duration_ms: 77.823667
+  type: 'test'
+  ...
+# Subtest: PG-MCP-07: Reject nonexistent user
+ok 273 - PG-MCP-07: Reject nonexistent user
+  ---
+  duration_ms: 82.113408
+  type: 'test'
+  ...
+# Subtest: PG-MCP-08: Reject invalid event ID
+ok 274 - PG-MCP-08: Reject invalid event ID
+  ---
+  duration_ms: 92.777798
+  type: 'test'
+  ...
+# Subtest: PG-MCP-09: Reject unexpected arguments
+ok 275 - PG-MCP-09: Reject unexpected arguments
+  ---
+  duration_ms: 81.95611
+  type: 'test'
+  ...
+# Subtest: PG-MCP-10: Reject nonexistent event
+ok 276 - PG-MCP-10: Reject nonexistent event
+  ---
+  duration_ms: 89.723894
+  type: 'test'
+  ...
+# Subtest: PG-MCP-11: Reject cancelled event
+ok 277 - PG-MCP-11: Reject cancelled event
+  ---
+  duration_ms: 136.253098
+  type: 'test'
+  ...
+# Subtest: PG-MCP-12: All project tools require authentication
+ok 278 - PG-MCP-12: All project tools require authentication
+  ---
+  duration_ms: 255.372222
+  type: 'test'
+  ...
+# Subtest: AC-12 PG-OAUTH-01: Link Google account
+ok 279 - AC-12 PG-OAUTH-01: Link Google account
+  ---
+  duration_ms: 36.188385
+  type: 'test'
+  ...
+# Subtest: AC-12 PG-OAUTH-02: Find linked user
+ok 280 - AC-12 PG-OAUTH-02: Find linked user
+  ---
+  duration_ms: 6.781884
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-03: Unknown Google identity
+ok 281 - PG-OAUTH-03: Unknown Google identity
+  ---
+  duration_ms: 1.21734
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-04: Reject account linked to another user
+ok 282 - PG-OAUTH-04: Reject account linked to another user
+  ---
+  duration_ms: 8.967772
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-05: Reject a different Google account
+ok 283 - PG-OAUTH-05: Reject a different Google account
+  ---
+  duration_ms: 9.435866
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-06: Repeated linking is idempotent
+ok 284 - PG-OAUTH-06: Repeated linking is idempotent
+  ---
+  duration_ms: 8.591256
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-07: Reject nonexistent local user
+ok 285 - PG-OAUTH-07: Reject nonexistent local user
+  ---
+  duration_ms: 2.012392
+  type: 'test'
+  ...
+# Subtest: PG-OAUTH-08: Concurrent account linking
+ok 286 - PG-OAUTH-08: Concurrent account linking
+  ---
+  duration_ms: 15.894124
+  type: 'test'
+  ...
+# Subtest: AC-12 PG-OAUTH-09: Reject mismatching Google email
+ok 287 - AC-12 PG-OAUTH-09: Reject mismatching Google email
+  ---
+  duration_ms: 4.588159
+  type: 'test'
+  ...
+# Subtest: AC-12 PG-OAUTH-10: Reject unverified Google email
+ok 288 - AC-12 PG-OAUTH-10: Reject unverified Google email
+  ---
+  duration_ms: 6.459666
+  type: 'test'
+  ...
+# Subtest: AC-12 PG-OAUTH-11: Normalize matching Google email
+ok 289 - AC-12 PG-OAUTH-11: Normalize matching Google email
+  ---
+  duration_ms: 9.280594
+  type: 'test'
+  ...
+# Subtest: AC-12 PG-OAUTH-12: Reject invalid Google email type
+ok 290 - AC-12 PG-OAUTH-12: Reject invalid Google email type
+  ---
+  duration_ms: 5.620026
+  type: 'test'
+  ...
+# Subtest: REC-01: Filter ineligible events and sort results
+ok 291 - REC-01: Filter ineligible events and sort results
+  ---
+  duration_ms: 9.486422
+  type: 'test'
+  ...
+# Subtest: REC-02: Fallback returns at most three events
+ok 292 - REC-02: Fallback returns at most three events
+  ---
+  duration_ms: 0.198259
+  type: 'test'
+  ...
+# Subtest: REC-03: Invalid model response
+ok 293 - REC-03: Invalid model response
+  ---
+  duration_ms: 0.589717
+  type: 'test'
+  ...
+# Subtest: REC-04: Invalid recommendation count
+ok 294 - REC-04: Invalid recommendation count
+  ---
+  duration_ms: 0.209598
+  type: 'test'
+  ...
+# Subtest: REC-05: Duplicate event IDs
+ok 295 - REC-05: Duplicate event IDs
+  ---
+  duration_ms: 0.140641
+  type: 'test'
+  ...
+# Subtest: REC-06: Invalid event IDs
+ok 296 - REC-06: Invalid event IDs
+  ---
+  duration_ms: 0.220567
+  type: 'test'
+  ...
+# Subtest: REC-07: Valid model response
+ok 297 - REC-07: Valid model response
+  ---
+  duration_ms: 0.144783
+  type: 'test'
+  ...
+# Subtest: REC-08: No eligible events
+ok 298 - REC-08: No eligible events
+  ---
+  duration_ms: 0.390136
+  type: 'test'
+  ...
+# Subtest: AC-13 REC-09: Successful AI recommendations
+ok 299 - AC-13 REC-09: Successful AI recommendations
+  ---
+  duration_ms: 0.504821
+  type: 'test'
+  ...
+# Subtest: AC-14 REC-10: Model failure uses fallback
+ok 300 - AC-14 REC-10: Model failure uses fallback
+  ---
+  duration_ms: 0.374344
+  type: 'test'
+  ...
+# Subtest: AC-14 REC-11: Invalid model output uses fallback
+ok 301 - AC-14 REC-11: Invalid model output uses fallback
+  ---
+  duration_ms: 0.230781
+  type: 'test'
+  ...
+# Subtest: REC-12: Event becomes unavailable during AI request
+ok 302 - REC-12: Event becomes unavailable during AI request
+  ---
+  duration_ms: 0.28358
+  type: 'test'
+  ...
+# Subtest: REC-13: Partially available recommendations
+ok 303 - REC-13: Partially available recommendations
+  ---
+  duration_ms: 0.426079
+  type: 'test'
+  ...
+# Subtest: REC-14: Model receives only public event fields
+ok 304 - REC-14: Model receives only public event fields
+  ---
+  duration_ms: 0.34681
+  type: 'test'
+  ...
+# Subtest: REC-15: Default model client
+ok 305 - REC-15: Default model client
+  ---
+  duration_ms: 0.281026
+  type: 'test'
+  ...
+# ◇ injected env (17) from .env
+# ◇ injected env (0) from .env
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Subtest: AC-13 Gemini recommends existing eligible events
+ok 306 - AC-13 Gemini recommends existing eligible events
+  ---
+  duration_ms: 22.821779
+  type: 'test'
+  ...
+# Subtest: AC-14 provider failure returns deterministic fallback
+ok 307 - AC-14 provider failure returns deterministic fallback
+  ---
+  duration_ms: 7.110521
+  type: 'test'
+  ...
+# Subtest: AC-14 missing API key uses fallback without network calls
+ok 308 - AC-14 missing API key uses fallback without network calls
+  ---
+  duration_ms: 5.776402
+  type: 'test'
+  ...
+# Subtest: AC-14 timeout triggers fallback
+ok 309 - AC-14 timeout triggers fallback
+  ---
+  duration_ms: 29.514152
+  type: 'test'
+  ...
+# Subtest: AC-14 invented event ID triggers fallback
+ok 310 - AC-14 invented event ID triggers fallback
+  ---
+  duration_ms: 7.718877
+  type: 'test'
+  ...
+# Subtest: Duplicate AI event IDs trigger fallback
+ok 311 - Duplicate AI event IDs trigger fallback
+  ---
+  duration_ms: 8.548042
+  type: 'test'
+  ...
+# Subtest: Invalid AI response structure triggers fallback
+ok 312 - Invalid AI response structure triggers fallback
+  ---
+  duration_ms: 5.330546
+  type: 'test'
+  ...
+# Subtest: AC-14 HTTP 429 triggers fallback
+ok 313 - AC-14 HTTP 429 triggers fallback
+  ---
+  duration_ms: 43.961343
+  type: 'test'
+  ...
+# Subtest: AC-14 HTTP 500 triggers fallback
+ok 314 - AC-14 HTTP 500 triggers fallback
+  ---
+  duration_ms: 6.088143
+  type: 'test'
+  ...
+# Subtest: Recommendations exclude cancelled and unpublished events
+ok 315 - Recommendations exclude cancelled and unpublished events
+  ---
+  duration_ms: 7.389706
+  type: 'test'
+  ...
+# Subtest: Recommendations exclude already registered events
+ok 316 - Recommendations exclude already registered events
+  ---
+  duration_ms: 7.773496
+  type: 'test'
+  ...
+# Subtest: No eligible events returns an empty list without calling AI
+ok 317 - No eligible events returns an empty list without calling AI
+  ---
+  duration_ms: 4.868049
+  type: 'test'
+  ...
+# Subtest: Gemini client parses a valid provider response
+ok 318 - Gemini client parses a valid provider response
+  ---
+  duration_ms: 5.688004
+  type: 'test'
+  ...
+# Subtest: AC-14 malformed Gemini JSON triggers fallback
+ok 319 - AC-14 malformed Gemini JSON triggers fallback
+  ---
+  duration_ms: 6.866796
+  type: 'test'
+  ...
+# Subtest: Recommendations exclude full events
+ok 320 - Recommendations exclude full events
+  ---
+  duration_ms: 7.092924
+  type: 'test'
+  ...
+# Subtest: Recommendations exclude past events
+ok 321 - Recommendations exclude past events
+  ---
+  duration_ms: 8.582045
+  type: 'test'
+  ...
+# Subtest: Recommendations recheck eligibility after AI response
+ok 322 - Recommendations recheck eligibility after AI response
+  ---
+  duration_ms: 8.210692
+  type: 'test'
+  ...
+# ◇ injected env (16) from .env
+# ◇ injected env (0) from .env
+# ◇ injected env (0) from .env
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Subtest: Recommendations API requires authentication
+ok 323 - Recommendations API requires authentication
+  ---
+  duration_ms: 582.414836
+  type: 'test'
+  ...
+# Subtest: Recommendations page redirects visitors to login
+ok 324 - Recommendations page redirects visitors to login
+  ---
+  duration_ms: 4.044963
+  type: 'test'
+  ...
+# Subtest: Authenticated member can open recommendations page
+ok 325 - Authenticated member can open recommendations page
+  ---
+  duration_ms: 14.450708
+  type: 'test'
+  ...
+# Subtest: Direct HTML access cannot bypass authentication
+ok 326 - Direct HTML access cannot bypass authentication
+  ---
+  duration_ms: 4.672573
+  type: 'test'
+  ...
+# Subtest: AC-13 authenticated API returns AI recommendations
+ok 327 - AC-13 authenticated API returns AI recommendations
+  ---
+  duration_ms: 25.24268
+  type: 'test'
+  ...
+# Subtest: AC-14 authenticated API returns fallback when AI fails
+ok 328 - AC-14 authenticated API returns fallback when AI fails
+  ---
+  duration_ms: 10.227663
+  type: 'test'
+  ...
+# ◇ injected env (14) from .env
+# ◇ injected env (0) from .env
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Subtest: Available places refuses nonexistent event
+ok 329 - Available places refuses nonexistent event
+  ---
+  duration_ms: 5.187899
+  type: 'test'
+  ...
+# Subtest: Organizer Service rejects regular member
+ok 330 - Organizer Service rejects regular member
+  ---
+  duration_ms: 0.932033
+  type: 'test'
+  ...
+# Subtest: Organizer Service rejects nonexistent user
+ok 331 - Organizer Service rejects nonexistent user
+  ---
+  duration_ms: 0.567459
+  type: 'test'
+  ...
+# Subtest: Organizer rejects invalid input: null
+ok 332 - Organizer rejects invalid input: null
+  ---
+  duration_ms: 0.753578
+  type: 'test'
+  ...
+# Subtest: Organizer rejects invalid input: undefined
+ok 333 - Organizer rejects invalid input: undefined
+  ---
+  duration_ms: 0.434212
+  type: 'test'
+  ...
+# Subtest: Organizer rejects invalid input:
+ok 334 - Organizer rejects invalid input:
+  ---
+  duration_ms: 0.476156
+  type: 'test'
+  ...
+# Subtest: Organizer rejects invalid input: invalid
+ok 335 - Organizer rejects invalid input: invalid
+  ---
+  duration_ms: 0.403494
+  type: 'test'
+  ...
+# Subtest: Organizer rejects empty title
+ok 336 - Organizer rejects empty title
+  ---
+  duration_ms: 0.604091
+  type: 'test'
+  ...
+# Subtest: Organizer rejects empty description
+ok 337 - Organizer rejects empty description
+  ---
+  duration_ms: 0.526624
+  type: 'test'
+  ...
+# Subtest: Organizer rejects empty event_date
+ok 338 - Organizer rejects empty event_date
+  ---
+  duration_ms: 0.439924
+  type: 'test'
+  ...
+# Subtest: Organizer rejects empty event_time
+ok 339 - Organizer rejects empty event_time
+  ---
+  duration_ms: 0.442535
+  type: 'test'
+  ...
+# Subtest: Organizer rejects empty location
+ok 340 - Organizer rejects empty location
+  ---
+  duration_ms: 0.439129
+  type: 'test'
+  ...
+# Subtest: Organizer rejects non-string title
+ok 341 - Organizer rejects non-string title
+  ---
+  duration_ms: 0.516588
+  type: 'test'
+  ...
+# Subtest: Organizer rejects invalid date format
+ok 342 - Organizer rejects invalid date format
+  ---
+  duration_ms: 0.524544
+  type: 'test'
+  ...
+# Subtest: Organizer rejects invalid calendar date
+ok 343 - Organizer rejects invalid calendar date
+  ---
+  duration_ms: 0.738041
+  type: 'test'
+  ...
+# Subtest: Organizer rejects invalid month
+ok 344 - Organizer rejects invalid month
+  ---
+  duration_ms: 0.473023
+  type: 'test'
+  ...
+# Subtest: Organizer rejects invalid event time
+ok 345 - Organizer rejects invalid event time
+  ---
+  duration_ms: 0.539893
+  type: 'test'
+  ...
+# Subtest: Organizer rejects fractional capacity
+ok 346 - Organizer rejects fractional capacity
+  ---
+  duration_ms: 0.570953
+  type: 'test'
+  ...
+# Subtest: Organizer rejects invalid published value
+ok 347 - Organizer rejects invalid published value
+  ---
+  duration_ms: 0.499749
+  type: 'test'
+  ...
+# Subtest: Organizer defaults published to one
+ok 348 - Organizer defaults published to one
+  ---
+  duration_ms: 2.431863
+  type: 'test'
+  ...
+# Subtest: OAuth rejects invalid authorization mode
+ok 349 - OAuth rejects invalid authorization mode
+  ---
+  duration_ms: 0.29551
+  type: 'test'
+  ...
+# Subtest: OAuth linking requires valid user ID
+ok 350 - OAuth linking requires valid user ID
+  ---
+  duration_ms: 0.237785
+  type: 'test'
+  ...
+# Subtest: OAuth authorization defaults to login
+ok 351 - OAuth authorization defaults to login
+  ---
+  duration_ms: 1.410953
+  type: 'test'
+  ...
+# Subtest: OAuth rejects missing or expired flow
+ok 352 - OAuth rejects missing or expired flow
+  ---
+  duration_ms: 0.308494
+  type: 'test'
+  ...
+# Subtest: OAuth rejects missing or expired flow
+ok 353 - OAuth rejects missing or expired flow
+  ---
+  duration_ms: 0.161032
+  type: 'test'
+  ...
+# Subtest: OAuth rejects missing or expired flow
+ok 354 - OAuth rejects missing or expired flow
+  ---
+  duration_ms: 0.13899
+  type: 'test'
+  ...
+# Subtest: OAuth rejects missing or expired flow
+ok 355 - OAuth rejects missing or expired flow
+  ---
+  duration_ms: 0.159729
+  type: 'test'
+  ...
+# Subtest: OAuth rejects non-string state
+ok 356 - OAuth rejects non-string state
+  ---
+  duration_ms: 0.252769
+  type: 'test'
+  ...
+# Subtest: OAuth rejects different state length
+ok 357 - OAuth rejects different state length
+  ---
+  duration_ms: 0.212125
+  type: 'test'
+  ...
+# Subtest: OAuth rejects invalid stored mode
+ok 358 - OAuth rejects invalid stored mode
+  ---
+  duration_ms: 0.214806
+  type: 'test'
+  ...
+# Subtest: OAuth rejects invalid linking identity
+ok 359 - OAuth rejects invalid linking identity
+  ---
+  duration_ms: 0.26998
+  type: 'test'
+  ...
+# Subtest: OAuth rejects invalid linking identity
+ok 360 - OAuth rejects invalid linking identity
+  ---
+  duration_ms: 0.150019
+  type: 'test'
+  ...
+# Subtest: OAuth rejects invalid linking identity
+ok 361 - OAuth rejects invalid linking identity
+  ---
+  duration_ms: 0.135911
+  type: 'test'
+  ...
+# Subtest: OAuth rejects missing authorization code
+ok 362 - OAuth rejects missing authorization code
+  ---
+  duration_ms: 0.68953
+  type: 'test'
+  ...
+# Subtest: OAuth rejects failed token exchange
+ok 363 - OAuth rejects failed token exchange
+  ---
+  duration_ms: 0.633673
+  type: 'test'
+  ...
+# Subtest: OAuth rejects missing ID token
+ok 364 - OAuth rejects missing ID token
+  ---
+  duration_ms: 0.417467
+  type: 'test'
+  ...
+# Subtest: OAuth rejects empty ID token
+ok 365 - OAuth rejects empty ID token
+  ---
+  duration_ms: 0.389633
+  type: 'test'
+  ...
+# Subtest: OAuth rejects invalid Google profile
+ok 366 - OAuth rejects invalid Google profile
+  ---
+  duration_ms: 0.334158
+  type: 'test'
+  ...
+# Subtest: OAuth rejects invalid Google profile
+ok 367 - OAuth rejects invalid Google profile
+  ---
+  duration_ms: 0.167313
+  type: 'test'
+  ...
+# Subtest: OAuth rejects invalid Google profile
+ok 368 - OAuth rejects invalid Google profile
+  ---
+  duration_ms: 0.145767
+  type: 'test'
+  ...
+# Subtest: OAuth rejects invalid Google profile
+ok 369 - OAuth rejects invalid Google profile
+  ---
+  duration_ms: 0.137123
+  type: 'test'
+  ...
+# Subtest: OAuth rejects invalid Google profile
+ok 370 - OAuth rejects invalid Google profile
+  ---
+  duration_ms: 0.149854
+  type: 'test'
+  ...
+# Subtest: OAuth rejects invalid issuer
+ok 371 - OAuth rejects invalid issuer
+  ---
+  duration_ms: 0.229343
+  type: 'test'
+  ...
+# Subtest: OAuth accepts alternate Google issuer
+ok 372 - OAuth accepts alternate Google issuer
+  ---
+  duration_ms: 1.025201
+  type: 'test'
+  ...
+# Subtest: OAuth rejects invalid audience
+ok 373 - OAuth rejects invalid audience
+  ---
+  duration_ms: 0.261881
+  type: 'test'
+  ...
+# Subtest: OAuth rejects expired or invalid token
+ok 374 - OAuth rejects expired or invalid token
+  ---
+  duration_ms: 0.27817
+  type: 'test'
+  ...
+# Subtest: OAuth rejects expired or invalid token
+ok 375 - OAuth rejects expired or invalid token
+  ---
+  duration_ms: 0.138955
+  type: 'test'
+  ...
+# Subtest: MCP rejects missing token hash
+ok 376 - MCP rejects missing token hash
+  ---
+  duration_ms: 0.40473
+  type: 'test'
+  ...
+# Subtest: MCP rejects malformed token hash
+ok 377 - MCP rejects malformed token hash
+  ---
+  duration_ms: 0.329512
+  type: 'test'
+  ...
+# Subtest: MCP rejects invalid user ID: invalid
+ok 378 - MCP rejects invalid user ID: invalid
+  ---
+  duration_ms: 0.347192
+  type: 'test'
+  ...
+# Subtest: MCP rejects invalid user ID: 0
+ok 379 - MCP rejects invalid user ID: 0
+  ---
+  duration_ms: 0.199008
+  type: 'test'
+  ...
+# Subtest: MCP rejects invalid user ID: -1
+ok 380 - MCP rejects invalid user ID: -1
+  ---
+  duration_ms: 0.209128
+  type: 'test'
+  ...
+# Subtest: MCP rejects invalid user ID: 1.5
+ok 381 - MCP rejects invalid user ID: 1.5
+  ---
+  duration_ms: 0.203804
+  type: 'test'
+  ...
+# Subtest: MCP rejects unsupported user role
+ok 382 - MCP rejects unsupported user role
+  ---
+  duration_ms: 0.622552
+  type: 'test'
+  ...
+# Subtest: AI rejects empty recommendation array
+ok 383 - AI rejects empty recommendation array
+  ---
+  duration_ms: 0.348745
+  type: 'test'
+  ...
+# Subtest: AI rejects more than three recommendations
+ok 384 - AI rejects more than three recommendations
+  ---
+  duration_ms: 0.27132
+  type: 'test'
+  ...
+# Subtest: AI rejects null response
+ok 385 - AI rejects null response
+  ---
+  duration_ms: 0.219056
+  type: 'test'
+  ...
+# Subtest: AI rejects non-integer event ID
+ok 386 - AI rejects non-integer event ID
+  ---
+  duration_ms: 0.332277
+  type: 'test'
+  ...
+# Subtest: AI uses fallback when all selected events become unavailable
+ok 387 - AI uses fallback when all selected events become unavailable
+  ---
+  duration_ms: 13.796129
+  type: 'test'
+  ...
+# ◇ injected env (16) from .env
+# ◇ injected env (0) from .env
+# ◇ injected env (0) from .env
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Subtest: AC-16 A visitor who opens /events without signing in is redirected to /login
+ok 388 - AC-16 A visitor who opens /events without signing in is redirected to /login
+  ---
+  duration_ms: 50.809627
+  type: 'test'
+  ...
+# Subtest: AC-19 A visitor who requests /api/events without a session receives HTTP 401 and no event data
+ok 389 - AC-19 A visitor who requests /api/events without a session receives HTTP 401 and no event data
+  ---
+  duration_ms: 9.239924
+  type: 'test'
+  ...
+# Subtest: AC-1 AC-3 AC-17 valid credentials allow sign-in and display three seeded events
+ok 390 - AC-1 AC-3 AC-17 valid credentials allow sign-in and display three seeded events
+  ---
+  duration_ms: 502.773091
+  type: 'test'
+  ...
+# Subtest: AC-2 A user who enters an incorrect password sees an error and receives no authenticated session
+ok 391 - AC-2 A user who enters an incorrect password sees an error and receives no authenticated session
+  ---
+  duration_ms: 558.630184
+  type: 'test'
+  ...
+# Subtest: AC-18 Deleting one seeded event from database and reloading events removes that event
+ok 392 - AC-18 Deleting one seeded event from database and reloading events removes that event
+  ---
+  duration_ms: 510.306596
+  type: 'test'
+  ...
+# Subtest: AC-20 A member who signs out is redirected to /login and cannot reopen the protected events page
+ok 393 - AC-20 A member who signs out is redirected to /login and cannot reopen the protected events page
+  ---
+  duration_ms: 577.498824
+  type: 'test'
+  ...
+# ◇ injected env (16) from .env
+# ◇ injected env (0) from .env
+# ◇ injected env (0) from .env
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Subtest: AC-4 AC-21 POST creates a registration and returns 201
+ok 394 - AC-4 AC-21 POST creates a registration and returns 201
+  ---
+  duration_ms: 711.536796
+  type: 'test'
+  ...
+# Subtest: AC-5 AC-22 POST refuses a full event with HTTP 409
+ok 395 - AC-5 AC-22 POST refuses a full event with HTTP 409
+  ---
+  duration_ms: 16.271935
+  type: 'test'
+  ...
+# Subtest: AC-6 AC-23 POST refuses duplicate registration
+ok 396 - AC-6 AC-23 POST refuses duplicate registration
+  ---
+  duration_ms: 14.17706
+  type: 'test'
+  ...
+# Subtest: AC-7 AC-24 DELETE allows owner cancellation
+ok 397 - AC-7 AC-24 DELETE allows owner cancellation
+  ---
+  duration_ms: 18.077957
+  type: 'test'
+  ...
+# Subtest: AC-25 DELETE refuses cancellation by another member
+ok 398 - AC-25 DELETE refuses cancellation by another member
+  ---
+  duration_ms: 14.034693
+  type: 'test'
+  ...
+# Subtest: AC-26 POST without authentication returns 401
+ok 399 - AC-26 POST without authentication returns 401
+  ---
+  duration_ms: 5.939832
+  type: 'test'
+  ...
+# Subtest: AC-26 DELETE without authentication returns 401
+ok 400 - AC-26 DELETE without authentication returns 401
+  ---
+  duration_ms: 14.307586
+  type: 'test'
+  ...
+# Subtest: AC-26 GET my registrations without authentication returns 401
+ok 401 - AC-26 GET my registrations without authentication returns 401
+  ---
+  duration_ms: 5.98676
+  type: 'test'
+  ...
+# Subtest: AC-27 POST nonexistent event returns 404
+ok 402 - AC-27 POST nonexistent event returns 404
+  ---
+  duration_ms: 4.010382
+  type: 'test'
+  ...
+# Subtest: AC-27 DELETE nonexistent registration returns 404
+ok 403 - AC-27 DELETE nonexistent registration returns 404
+  ---
+  duration_ms: 4.304558
+  type: 'test'
+  ...
+# Subtest: AC-28 POST and DELETE refuse invalid IDs with 422
+ok 404 - AC-28 POST and DELETE refuse invalid IDs with 422
+  ---
+  duration_ms: 24.577555
+  type: 'test'
+  ...
+# Subtest: AC-28 POST refuses a forged user ID
+ok 405 - AC-28 POST refuses a forged user ID
+  ---
+  duration_ms: 9.568866
+  type: 'test'
+  ...
+# Subtest: AC-29 POST refuses an unpublished event
+ok 406 - AC-29 POST refuses an unpublished event
+  ---
+  duration_ms: 5.452348
+  type: 'test'
+  ...
+# Subtest: AC-29 POST refuses a cancelled event
+ok 407 - AC-29 POST refuses a cancelled event
+  ---
+  duration_ms: 9.887136
+  type: 'test'
+  ...
+# Subtest: GET my registrations returns only the current member records
+ok 408 - GET my registrations returns only the current member records
+  ---
+  duration_ms: 16.585012
+  type: 'test'
+  ...
+# Subtest: My Registrations page redirects unauthenticated visitors to login
+ok 409 - My Registrations page redirects unauthenticated visitors to login
+  ---
+  duration_ms: 6.66037
+  type: 'test'
+  ...
+# Subtest: Authenticated member can open My Registrations page
+ok 410 - Authenticated member can open My Registrations page
+  ---
+  duration_ms: 8.489375
+  type: 'test'
+  ...
+# Subtest: Direct access to my-registrations.html cannot bypass authentication
+ok 411 - Direct access to my-registrations.html cannot bypass authentication
+  ---
+  duration_ms: 3.219351
+  type: 'test'
+  ...
+# Subtest: Direct access to events.html cannot bypass authentication
+ok 412 - Direct access to events.html cannot bypass authentication
+  ---
+  duration_ms: 2.694397
+  type: 'test'
+  ...
+# Subtest: Public CSS stylesheet remains accessible without authentication
+ok 413 - Public CSS stylesheet remains accessible without authentication
+  ---
+  duration_ms: 3.427694
+  type: 'test'
+  ...
+# ◇ injected env (18) from .env
+# ◇ injected env (0) from .env
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Applied migration: 002_create_registrations.sql
+# Applied migration: 003_add_event_cancelled.sql
+# Applied migration: 004_add_event_owner.sql
+# Applied migration: 005_create_oauth_accounts.sql
+# Applied migration: 006_create_clubs.sql
+# Database migration completed successfully.
+# Added user with role: user
+# Added user with role: admin
+# Added event: Winter Coding Meetup
+# Added event: Student Club Social
+# Added event: Project Showcase
+# Demonstration clubs seeded successfully.
+# Subtest: AC-21 Successful event registration creates registration and reduces available places
+ok 414 - AC-21 Successful event registration creates registration and reduces available places
+  ---
+  duration_ms: 952.138646
+  type: 'test'
+  ...
+# Subtest: AC-22 Registration for a full event is refused with EVENT_FULL error code
+ok 415 - AC-22 Registration for a full event is refused with EVENT_FULL error code
+  ---
+  duration_ms: 957.442242
+  type: 'test'
+  ...
+# Subtest: AC-23 Duplicate registration for the same event is refused with ALREADY_REGISTERED error code
+ok 416 - AC-23 Duplicate registration for the same event is refused with ALREADY_REGISTERED error code
+  ---
+  duration_ms: 884.125465
+  type: 'test'
+  ...
+# Subtest: AC-24 Successful cancellation by registration owner restores available capacity
+ok 417 - AC-24 Successful cancellation by registration owner restores available capacity
+  ---
+  duration_ms: 985.679276
+  type: 'test'
+  ...
+# Subtest: AC-25 Cancellation of another member registration is refused with FORBIDDEN error code
+ok 418 - AC-25 Cancellation of another member registration is refused with FORBIDDEN error code
+  ---
+  duration_ms: 883.887085
+  type: 'test'
+  ...
+# Subtest: AC-27 Request for nonexistent event or registration throws EVENT_NOT_FOUND or REGISTRATION_NOT_FOUND
+ok 419 - AC-27 Request for nonexistent event or registration throws EVENT_NOT_FOUND or REGISTRATION_NOT_FOUND
+  ---
+  duration_ms: 934.51671
+  type: 'test'
+  ...
+# Subtest: AC-29 Registration for unpublished events is refused with EVENT_UNAVAILABLE
+ok 420 - AC-29 Registration for unpublished events is refused with EVENT_UNAVAILABLE
+  ---
+  duration_ms: 919.734286
+  type: 'test'
+  ...
+# Subtest: AC-29 Registration for cancelled events is refused with EVENT_UNAVAILABLE
+ok 421 - AC-29 Registration for cancelled events is refused with EVENT_UNAVAILABLE
+  ---
+  duration_ms: 1054.715308
+  type: 'test'
+  ...
+# Subtest: AC-30 Concurrent registration requests cannot exceed capacity
+ok 422 - AC-30 Concurrent registration requests cannot exceed capacity
+  ---
+  duration_ms: 1162.767002
+  type: 'test'
+  ...
+1..422
+# tests 422
+# suites 0
+# pass 422
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58397.879205
+# start of coverage report
+# ------------------------------------------------------------------------------------------------------------------------------------------------------
+# file                           | line % | branch % | funcs % | uncovered lines
+# ------------------------------------------------------------------------------------------------------------------------------------------------------
+# src                            |        |          |         |
+#  clients                       |        |          |         |
+#   geminiClient.js              | 100.00 |   100.00 |  100.00 |
+#  config.js                     | 100.00 |   100.00 |  100.00 |
+#  data                          |        |          |         |
+#   clubRepository.js            | 100.00 |   100.00 |  100.00 |
+#   database.js                  |  80.43 |    60.00 |  100.00 | 9-14 41-43
+#   eventRepository.js           | 100.00 |   100.00 |  100.00 |
+#   migrate.js                   |  89.06 |    66.67 |  100.00 | 22-24 55-56 61-62
+#   oauthRepository.js           | 100.00 |   100.00 |  100.00 |
+#   organizerRepository.js       | 100.00 |   100.00 |  100.00 |
+#   postgres                     |        |          |         |
+#    clubRepository.js           | 100.00 |   100.00 |  100.00 |
+#    database.js                 |  88.57 |    80.00 |   80.00 | 12-15 25-28
+#    eventRepository.js          | 100.00 |   100.00 |  100.00 |
+#    migrate.js                  |  69.41 |    71.43 |   80.00 | 50-64 73-83
+#    oauthRepository.js          | 100.00 |   100.00 |  100.00 |
+#    organizerRepository.js      | 100.00 |   100.00 |  100.00 |
+#    registrationRepository.js   | 100.00 |    87.50 |  100.00 |
+#    userRepository.js           | 100.00 |   100.00 |  100.00 |
+#   registrationRepository.js    | 100.00 |   100.00 |  100.00 |
+#   seed.js                      |  91.60 |    90.00 |  100.00 | 236-257
+#   userRepository.js            | 100.00 |   100.00 |  100.00 |
+#  middleware                    |        |          |         |
+#   auth.js                      | 100.00 |   100.00 |  100.00 |
+#   errors.js                    |  93.75 |    80.00 |  100.00 | 10-11
+#  routes                        |        |          |         |
+#   auth.js                      |  79.75 |    73.33 |  100.00 | 23-26 33-36 45-48 54-57
+#   auth.postgres.js             |  84.81 |    81.25 |  100.00 | 23-26 33-36 54-57
+#   clubs.js                     |  81.25 |   100.00 |   50.00 | 37-45
+#   clubs.postgres.js            | 100.00 |   100.00 |  100.00 |
+#   events.js                    |  92.44 |    88.00 |   88.89 | 44-49 59-60 148-149 155-157
+#   events.postgres.js           |  99.08 |    97.44 |  100.00 | 194-195
+#   googleOAuth.js               |  87.94 |    80.30 |  100.00 | 28-29 33-40 53 66 112-115 125-129 142-143 198-201 244-245 282-285 292-295 302-305
+#   googleOAuth.postgres.js      |  74.37 |    76.79 |   92.31 | 28-29 33-40 53 66 80-81 93-149 157-158 171-172 259-260 297-300 307-310 317-320 350-351
+#   health.js                    | 100.00 |    85.71 |  100.00 |
+#   organizer.js                 |  93.67 |    80.00 |  100.00 | 36-41 73-74 102-103
+#   organizer.postgres.js        |  97.47 |    91.67 |  100.00 | 114-115 137-138
+#   recommendations.js           |  85.71 |    75.00 |  100.00 | 29-36
+#   recommendations.postgres.js  | 100.00 |   100.00 |  100.00 |
+#  server.js                     |  83.33 |    33.33 |    0.00 | 53 57-61 65-70
+#  server.postgres.js            |  67.08 |    63.64 |   50.00 | 7-8 44-45 108-129 131-148 151-159
+#  services                      |        |          |         |
+#   authService.js               | 100.00 |   100.00 |  100.00 |
+#   clubService.js               | 100.00 |   100.00 |  100.00 |
+#   eventService.js              | 100.00 |   100.00 |  100.00 |
+#   googleOAuthService.js        | 100.00 |   100.00 |  100.00 |
+#   mcpAuthService.js            | 100.00 |   100.00 |  100.00 |
+#   organizerService.js          | 100.00 |   100.00 |  100.00 |
+#   postgres                     |        |          |         |
+#    authService.js              | 100.00 |   100.00 |  100.00 |
+#    clubService.js              | 100.00 |   100.00 |  100.00 |
+#    eventService.js             | 100.00 |   100.00 |  100.00 |
+#    googleOAuthService.js       | 100.00 |   100.00 |  100.00 |
+#    mcpAuthService.js           | 100.00 |   100.00 |  100.00 |
+#    organizerService.js         | 100.00 |   100.00 |  100.00 |
+#    recommendationService.js    | 100.00 |   100.00 |  100.00 |
+#   recommendationService.js     | 100.00 |   100.00 |  100.00 |
+# ------------------------------------------------------------------------------------------------------------------------------------------------------
+# all files                      |  94.00 |    92.74 |   95.85 |
+# ------------------------------------------------------------------------------------------------------------------------------------------------------
+# end of coverage report

@@ -1,0 +1,60 @@
+TAP version 13
+# Migration already applied: 001_initial_schema.sql
+# PostgreSQL migration completed successfully.
+# Subtest: REQ-19: HTTP event details use the shared service
+ok 1 - REQ-19: HTTP event details use the shared service
+  ---
+  duration_ms: 1329.70318
+  type: 'test'
+  ...
+# Subtest: REQ-19: HTTP available places use the shared service
+ok 2 - REQ-19: HTTP available places use the shared service
+  ---
+  duration_ms: 401.939093
+  type: 'test'
+  ...
+# Subtest: REQ-19: Event detail endpoints require authentication
+ok 3 - REQ-19: Event detail endpoints require authentication
+  ---
+  duration_ms: 4.20957
+  type: 'test'
+  ...
+# Subtest: REQ-19: Event detail endpoints reject invalid IDs
+ok 4 - REQ-19: Event detail endpoints reject invalid IDs
+  ---
+  duration_ms: 535.448839
+  type: 'test'
+  ...
+# Subtest: REQ-19: Event detail endpoints hide nonexistent events
+ok 5 - REQ-19: Event detail endpoints hide nonexistent events
+  ---
+  duration_ms: 941.066259
+  type: 'test'
+  ...
+# Subtest: REQ-19: HTTP hides unpublished and cancelled events
+ok 6 - REQ-19: HTTP hides unpublished and cancelled events
+  ---
+  duration_ms: 1275.048894
+  type: 'test'
+  ...
+# Subtest: REQ-19: Real service returns visible event details
+ok 7 - REQ-19: Real service returns visible event details
+  ---
+  duration_ms: 448.608823
+  type: 'test'
+  ...
+# Subtest: REQ-19: Real service returns available places
+ok 8 - REQ-19: Real service returns available places
+  ---
+  duration_ms: 411.07635
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5631.676333

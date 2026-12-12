@@ -44,9 +44,9 @@ not ok 3 - REQ-19: Event detail endpoints require authentication
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly equal:
-    
+
     404 !== 401
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 401
@@ -67,9 +67,9 @@ not ok 4 - REQ-19: Event detail endpoints reject invalid IDs
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly equal:
-    
+
     404 !== 422
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 422
@@ -91,10 +91,10 @@ not ok 5 - REQ-19: Event detail endpoints hide nonexistent events
   error: |-
     Expected values to be strictly equal:
     + actual - expected
-    
+
     + undefined
     - 'EVENT_NOT_FOUND'
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 'EVENT_NOT_FOUND'
@@ -115,10 +115,10 @@ not ok 6 - REQ-19: HTTP hides unpublished and cancelled events
   error: |-
     Expected values to be strictly equal:
     + actual - expected
-    
+
     + undefined
     - 'EVENT_NOT_FOUND'
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 'EVENT_NOT_FOUND'

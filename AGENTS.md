@@ -167,3 +167,25 @@ PostgreSQL тестовете изискват изолирана локална
 - add MCP tools that bypass the service layer
 - log prompts containing personal data
 - claim a check passed without actual evidence
+
+## Shared HTTP and MCP service layer
+
+HTTP маршрутите и MCP инструментите трябва да
+използват едни и същи service функции.
+
+- listUpcomingEvents()
+- getVisibleEventDetails(eventId)
+- getVisibleAvailablePlaces(eventId)
+- listClubs()
+
+Бизнес правилата за видимост на събитията се
+реализират в src/services/postgres/eventService.js.
+
+Не дублирай тези правила в HTTP или MCP слоя.
+
+При промяна на общия service слой изпълнявай
+HTTP тестовете, MCP тестовете и пълната проверка
+на покритието.
+
+Минималното покритие на PostgreSQL service слоя
+остава 100% за редове, разклонения и функции.

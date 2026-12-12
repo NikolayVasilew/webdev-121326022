@@ -60,6 +60,52 @@ router.get('/api/events', requireAuth, async (req, res) => {
   }
 });
 
+
+// Retrieve visible event details.
+router.get('/api/events/:id', requireAuth, async (req, res) => {
+  const eventId = parseId(req.params.id);
+
+  if (eventId === null) {
+    return invalidId(res);
+  }
+
+  try {
+    const event =
+      await eventService.getVisibleEventDetails(eventId);
+
+    return res.status(200).json({ event });
+  } catch (err) {
+    return handleError(res, err);
+  }
+});
+
+// Retrieve available places for a visible event.
+router.get(
+  '/api/events/:id/available-places',
+  requireAuth,
+  async (req, res) => {
+    const eventId = parseId(req.params.id);
+
+    if (eventId === null) {
+      return invalidId(res);
+    }
+
+    try {
+      const availablePlaces =
+        await eventService.getVisibleAvailablePlaces(
+          eventId
+        );
+
+      return res.status(200).json({
+        eventId,
+        availablePlaces
+      });
+    } catch (err) {
+      return handleError(res, err);
+    }
+  }
+);
+
 // Register for an event.
 router.post(
   '/api/events/:id/registrations',

@@ -541,3 +541,51 @@ Email адресите се сравняват след премахване
 е 93.90%.
 
 Доказателствата са налични в docs/evidence/.
+
+## Requirement 19 – Shared HTTP and MCP service layer
+
+Изискване №19 е реализирано чрез използването на общ
+service слой от HTTP маршрутите и MCP инструментите.
+
+| MCP инструмент | HTTP маршрут | Service функция |
+|---|---|---|
+| list_upcoming_events | GET /api/events | eventService.listUpcomingEvents |
+| get_event_details | GET /api/events/:id | eventService.getVisibleEventDetails |
+| get_available_places | GET /api/events/:id/available-places | eventService.getVisibleAvailablePlaces |
+| list_clubs | GET /api/clubs | clubService.listClubs |
+
+Проверката за видимост на събитията се изпълнява
+в service слоя, а не в MCP транспортния слой.
+
+Непубликуваните, отменените и несъществуващите
+събития не се предоставят чрез новите HTTP маршрути.
+
+HTTP и MCP интерфейсите използват общите бизнес
+правила, без да дублират логиката за видимост.
+
+### Verification
+
+- RED: 6 очаквани неуспешни теста.
+- GREEN: 8 успешно преминали теста.
+- PostgreSQL: 203/203 успешно преминали теста.
+- SQLite: 219/219 успешно преминали теста.
+- Общо: 422/422 успешно преминали теста.
+- Service line coverage: 100%.
+- Service branch coverage: 100%.
+- Service function coverage: 100%.
+- Application line coverage: 94.00%.
+- Application branch coverage: 92.74%.
+- Application function coverage: 95.85%.
+- MCP checker: 12/12.
+- Exercise 2 checker: 32/32.
+- Exercise 3 checker: 18/18.
+
+### Evidence
+
+- docs/evidence/requirement19-red.txt
+- docs/evidence/requirement19-green.txt
+- docs/evidence/requirement19-service-coverage.txt
+- docs/evidence/requirement19-final-tests.txt
+- docs/evidence/requirement19-final-coverage.txt
+
+Изискване №19: PASS при локалните проверки.

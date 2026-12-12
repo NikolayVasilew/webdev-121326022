@@ -166,7 +166,54 @@ async function getAvailablePlaces(eventId) {
   });
 }
 
+
+function requireVisibleEvent(event) {
+  if (
+    !event ||
+    event.published !== 1 ||
+    event.cancelled === 1
+  ) {
+    throw new BusinessError(
+      'EVENT_NOT_FOUND',
+      'Event not found'
+    );
+  }
+
+  return event;
+}
+
+async function getVisibleEventDetails(eventId) {
+  const event = await getEventDetails(eventId);
+
+  return requireVisibleEvent(event);
+}
+
+async function getVisibleAvailablePlaces(eventId) {
+  return withTransaction(async (db) => {
+    const event = requireVisibleEvent(
+      await eventRepository.findById(
+        db,
+        eventId,
+        true
+      )
+    );
+
+    const count =
+      await registrationRepository.countByEvent(
+        db,
+        eventId
+      );
+
+    return Math.max(
+      0,
+      event.max_capacity - count
+    );
+  });
+}
+
 module.exports = {
+  getVisibleEventDetails,
+  getVisibleAvailablePlaces,
   BusinessError,
   listUpcomingEvents,
   getEventDetails,

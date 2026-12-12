@@ -164,22 +164,6 @@ function validateEventId(eventId) {
   }
 }
 
-async function getVisibleEvent(eventId) {
-  validateEventId(eventId);
-
-  const event = await eventService.getEventDetails(eventId);
-
-  if (
-    !event ||
-    event.published !== 1 ||
-    event.cancelled === 1
-  ) {
-    throw new Error('Event not found');
-  }
-
-  return event;
-}
-
 async function handleToolCall(id, name, args) {
   // Preserve the Exercise 1 tools.
 
@@ -267,10 +251,11 @@ async function handleToolCall(id, name, args) {
 
     if (name === 'get_event_details') {
       validateArguments(args, ['eventId']);
+      validateEventId(args.eventId);
 
       return jsonResult(
         id,
-        await getVisibleEvent(args.eventId)
+        await eventService.getVisibleEventDetails(args.eventId)
       );
     }
 
@@ -278,14 +263,15 @@ async function handleToolCall(id, name, args) {
 
     if (name === 'get_available_places') {
       validateArguments(args, ['eventId']);
+      validateEventId(args.eventId);
 
-      await getVisibleEvent(args.eventId);
+
 
       return jsonResult(id, {
         eventId: args.eventId,
 
         availablePlaces:
-          await eventService.getAvailablePlaces(
+          await eventService.getVisibleAvailablePlaces(
             args.eventId
           ),
       });

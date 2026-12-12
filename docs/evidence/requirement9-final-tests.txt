@@ -1017,8 +1017,8 @@ ok 130 - Organizer rejects invalid input: undefined
   duration_ms: 0.489777
   type: 'test'
   ...
-# Subtest: Organizer rejects invalid input: 
-ok 131 - Organizer rejects invalid input: 
+# Subtest: Organizer rejects invalid input:
+ok 131 - Organizer rejects invalid input:
   ---
   duration_ms: 0.490263
   type: 'test'

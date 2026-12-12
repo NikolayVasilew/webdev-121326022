@@ -1137,3 +1137,51 @@ test('REQ-19: HTTP hides unpublished and cancelled events', async () => {
     }
   }
 });
+
+test('REQ-19: Real service returns visible event details', async () => {
+  const cookie = await login(
+    'member@example.test',
+    'LocalTestMember123!'
+  );
+
+  const response = await request('/api/events/1', {
+    headers: {
+      Cookie: cookie
+    }
+  });
+
+  assert.equal(response.status, 200);
+
+  const result = await response.json();
+
+  assert.equal(result.event.id, 1);
+  assert.equal(result.event.published, 1);
+  assert.equal(result.event.cancelled, 0);
+});
+
+test('REQ-19: Real service returns available places', async () => {
+  const cookie = await login(
+    'member@example.test',
+    'LocalTestMember123!'
+  );
+
+  const response = await request(
+    '/api/events/1/available-places',
+    {
+      headers: {
+        Cookie: cookie
+      }
+    }
+  );
+
+  assert.equal(response.status, 200);
+
+  const result = await response.json();
+
+  assert.equal(result.eventId, 1);
+  assert.equal(
+    Number.isInteger(result.availablePlaces),
+    true
+  );
+  assert.ok(result.availablePlaces >= 0);
+});

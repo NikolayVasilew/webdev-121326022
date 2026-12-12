@@ -1218,18 +1218,18 @@ ok 195 - REC-15: Default model client
 # ----------------------------------------------------------------------------
 # file                        | line % | branch % | funcs % | uncovered lines
 # ----------------------------------------------------------------------------
-# src                         |        |          |         | 
-#  services                   |        |          |         | 
-#   postgres                  |        |          |         | 
-#    authService.js           | 100.00 |   100.00 |  100.00 | 
-#    clubService.js           | 100.00 |   100.00 |  100.00 | 
-#    eventService.js          | 100.00 |   100.00 |  100.00 | 
-#    googleOAuthService.js    | 100.00 |   100.00 |  100.00 | 
-#    mcpAuthService.js        | 100.00 |   100.00 |  100.00 | 
-#    organizerService.js      | 100.00 |   100.00 |  100.00 | 
-#    recommendationService.js | 100.00 |   100.00 |  100.00 | 
+# src                         |        |          |         |
+#  services                   |        |          |         |
+#   postgres                  |        |          |         |
+#    authService.js           | 100.00 |   100.00 |  100.00 |
+#    clubService.js           | 100.00 |   100.00 |  100.00 |
+#    eventService.js          | 100.00 |   100.00 |  100.00 |
+#    googleOAuthService.js    | 100.00 |   100.00 |  100.00 |
+#    mcpAuthService.js        | 100.00 |   100.00 |  100.00 |
+#    organizerService.js      | 100.00 |   100.00 |  100.00 |
+#    recommendationService.js | 100.00 |   100.00 |  100.00 |
 # ----------------------------------------------------------------------------
-# all files                   | 100.00 |   100.00 |  100.00 | 
+# all files                   | 100.00 |   100.00 |  100.00 |
 # ----------------------------------------------------------------------------
 # end of coverage report
 
@@ -3445,8 +3445,8 @@ ok 325 - Organizer rejects invalid input: undefined
   duration_ms: 0.583101
   type: 'test'
   ...
-# Subtest: Organizer rejects invalid input: 
-ok 326 - Organizer rejects invalid input: 
+# Subtest: Organizer rejects invalid input:
+ok 326 - Organizer rejects invalid input:
   ---
   duration_ms: 2.733654
   type: 'test'
@@ -4132,65 +4132,65 @@ ok 414 - AC-30 Concurrent registration requests cannot exceed capacity
 # ------------------------------------------------------------------------------------------------------------------------------------------------------
 # file                           | line % | branch % | funcs % | uncovered lines
 # ------------------------------------------------------------------------------------------------------------------------------------------------------
-# src                            |        |          |         | 
-#  clients                       |        |          |         | 
-#   geminiClient.js              | 100.00 |   100.00 |  100.00 | 
-#  config.js                     | 100.00 |   100.00 |  100.00 | 
-#  data                          |        |          |         | 
-#   clubRepository.js            | 100.00 |   100.00 |  100.00 | 
+# src                            |        |          |         |
+#  clients                       |        |          |         |
+#   geminiClient.js              | 100.00 |   100.00 |  100.00 |
+#  config.js                     | 100.00 |   100.00 |  100.00 |
+#  data                          |        |          |         |
+#   clubRepository.js            | 100.00 |   100.00 |  100.00 |
 #   database.js                  |  80.43 |    60.00 |  100.00 | 9-14 41-43
-#   eventRepository.js           | 100.00 |   100.00 |  100.00 | 
+#   eventRepository.js           | 100.00 |   100.00 |  100.00 |
 #   migrate.js                   |  89.06 |    66.67 |  100.00 | 22-24 55-56 61-62
-#   oauthRepository.js           | 100.00 |   100.00 |  100.00 | 
-#   organizerRepository.js       | 100.00 |   100.00 |  100.00 | 
-#   postgres                     |        |          |         | 
-#    clubRepository.js           | 100.00 |   100.00 |  100.00 | 
+#   oauthRepository.js           | 100.00 |   100.00 |  100.00 |
+#   organizerRepository.js       | 100.00 |   100.00 |  100.00 |
+#   postgres                     |        |          |         |
+#    clubRepository.js           | 100.00 |   100.00 |  100.00 |
 #    database.js                 |  88.57 |    80.00 |   80.00 | 12-15 25-28
-#    eventRepository.js          | 100.00 |   100.00 |  100.00 | 
+#    eventRepository.js          | 100.00 |   100.00 |  100.00 |
 #    migrate.js                  |  69.41 |    71.43 |   80.00 | 50-64 73-83
-#    oauthRepository.js          | 100.00 |   100.00 |  100.00 | 
-#    organizerRepository.js      | 100.00 |   100.00 |  100.00 | 
-#    registrationRepository.js   | 100.00 |    87.50 |  100.00 | 
-#    userRepository.js           | 100.00 |   100.00 |  100.00 | 
-#   registrationRepository.js    | 100.00 |   100.00 |  100.00 | 
+#    oauthRepository.js          | 100.00 |   100.00 |  100.00 |
+#    organizerRepository.js      | 100.00 |   100.00 |  100.00 |
+#    registrationRepository.js   | 100.00 |    87.50 |  100.00 |
+#    userRepository.js           | 100.00 |   100.00 |  100.00 |
+#   registrationRepository.js    | 100.00 |   100.00 |  100.00 |
 #   seed.js                      |  91.60 |    90.00 |  100.00 | 236-257
-#   userRepository.js            | 100.00 |   100.00 |  100.00 | 
-#  middleware                    |        |          |         | 
-#   auth.js                      | 100.00 |   100.00 |  100.00 | 
+#   userRepository.js            | 100.00 |   100.00 |  100.00 |
+#  middleware                    |        |          |         |
+#   auth.js                      | 100.00 |   100.00 |  100.00 |
 #   errors.js                    |  93.75 |    80.00 |  100.00 | 10-11
-#  routes                        |        |          |         | 
+#  routes                        |        |          |         |
 #   auth.js                      |  79.75 |    73.33 |  100.00 | 23-26 33-36 45-48 54-57
 #   auth.postgres.js             |  84.81 |    81.25 |  100.00 | 23-26 33-36 54-57
 #   clubs.js                     |  81.25 |   100.00 |   50.00 | 37-45
-#   clubs.postgres.js            | 100.00 |   100.00 |  100.00 | 
+#   clubs.postgres.js            | 100.00 |   100.00 |  100.00 |
 #   events.js                    |  92.44 |    88.00 |   88.89 | 44-49 59-60 148-149 155-157
 #   events.postgres.js           |  98.84 |    96.55 |  100.00 | 148-149
 #   googleOAuth.js               |  87.94 |    80.30 |  100.00 | 28-29 33-40 53 66 112-115 125-129 142-143 198-201 244-245 282-285 292-295 302-305
 #   googleOAuth.postgres.js      |  74.37 |    76.79 |   92.31 | 28-29 33-40 53 66 80-81 93-149 157-158 171-172 259-260 297-300 307-310 317-320 350-351
-#   health.js                    | 100.00 |    85.71 |  100.00 | 
+#   health.js                    | 100.00 |    85.71 |  100.00 |
 #   organizer.js                 |  93.67 |    80.00 |  100.00 | 36-41 73-74 102-103
 #   organizer.postgres.js        |  97.47 |    91.30 |  100.00 | 114-115 137-138
 #   recommendations.js           |  85.71 |    75.00 |  100.00 | 29-36
-#   recommendations.postgres.js  | 100.00 |   100.00 |  100.00 | 
+#   recommendations.postgres.js  | 100.00 |   100.00 |  100.00 |
 #  server.js                     |  83.33 |    33.33 |    0.00 | 53 57-61 65-70
 #  server.postgres.js            |  67.08 |    63.64 |   50.00 | 7-8 44-45 108-129 131-148 151-159
-#  services                      |        |          |         | 
-#   authService.js               | 100.00 |   100.00 |  100.00 | 
-#   clubService.js               | 100.00 |   100.00 |  100.00 | 
-#   eventService.js              | 100.00 |   100.00 |  100.00 | 
-#   googleOAuthService.js        | 100.00 |   100.00 |  100.00 | 
-#   mcpAuthService.js            | 100.00 |   100.00 |  100.00 | 
-#   organizerService.js          | 100.00 |   100.00 |  100.00 | 
-#   postgres                     |        |          |         | 
-#    authService.js              | 100.00 |   100.00 |  100.00 | 
-#    clubService.js              | 100.00 |   100.00 |  100.00 | 
-#    eventService.js             | 100.00 |   100.00 |  100.00 | 
-#    googleOAuthService.js       | 100.00 |   100.00 |  100.00 | 
-#    mcpAuthService.js           | 100.00 |   100.00 |  100.00 | 
-#    organizerService.js         | 100.00 |   100.00 |  100.00 | 
-#    recommendationService.js    | 100.00 |   100.00 |  100.00 | 
-#   recommendationService.js     | 100.00 |   100.00 |  100.00 | 
+#  services                      |        |          |         |
+#   authService.js               | 100.00 |   100.00 |  100.00 |
+#   clubService.js               | 100.00 |   100.00 |  100.00 |
+#   eventService.js              | 100.00 |   100.00 |  100.00 |
+#   googleOAuthService.js        | 100.00 |   100.00 |  100.00 |
+#   mcpAuthService.js            | 100.00 |   100.00 |  100.00 |
+#   organizerService.js          | 100.00 |   100.00 |  100.00 |
+#   postgres                     |        |          |         |
+#    authService.js              | 100.00 |   100.00 |  100.00 |
+#    clubService.js              | 100.00 |   100.00 |  100.00 |
+#    eventService.js             | 100.00 |   100.00 |  100.00 |
+#    googleOAuthService.js       | 100.00 |   100.00 |  100.00 |
+#    mcpAuthService.js           | 100.00 |   100.00 |  100.00 |
+#    organizerService.js         | 100.00 |   100.00 |  100.00 |
+#    recommendationService.js    | 100.00 |   100.00 |  100.00 |
+#   recommendationService.js     | 100.00 |   100.00 |  100.00 |
 # ------------------------------------------------------------------------------------------------------------------------------------------------------
-# all files                      |  93.90 |    92.57 |   95.75 | 
+# all files                      |  93.90 |    92.57 |   95.75 |
 # ------------------------------------------------------------------------------------------------------------------------------------------------------
 # end of coverage report
