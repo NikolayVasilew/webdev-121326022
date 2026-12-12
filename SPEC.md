@@ -403,3 +403,42 @@ AC-18 and the original Slice 1 results refer to the SQLite implementation from E
 PostgreSQL became the primary database during Exercise 4. SQLite remains available for regression testing.
 
 The Traceability table is subject to a separate verification of test titles and acceptance criterion IDs under requirement 28.
+
+## Requirement 29 – Code coverage
+
+Покритието на кода се измерва чрез единна команда:
+
+`npm run coverage`
+
+Командата изпълнява последователно проверките
+coverage:services и coverage:app.
+
+Минимални автоматично контролирани прагове:
+
+- Application line coverage: 80%.
+- PostgreSQL service line coverage: 100%.
+- PostgreSQL service branch coverage: 100%.
+- PostgreSQL service function coverage: 100%.
+
+Потвърдени резултати към 12.12.2026 г.:
+
+| Metric | Result |
+|---|---:|
+| Application lines | 94.12% |
+| Application branches | 92.50% |
+| Application functions | 95.75% |
+| PostgreSQL service lines | 100% |
+| PostgreSQL service branches | 100% |
+| PostgreSQL service functions | 100% |
+| Automated tests | 407/407 |
+
+Проверките се изпълняват и в GitHub Actions.
+При непокриване на зададените прагове CI завършва
+неуспешно.
+
+Измерването обхваща сървърния код в src/.
+То не представлява измерване на покритието на
+браузърния JavaScript или на всички MCP файлове.
+
+Доказателство:
+[Coverage verification](docs/evidence/requirement29-coverage.txt).

@@ -1421,3 +1421,24 @@ The final implementation was reviewed against the approved plan. Two architectur
 - Changed by hand: Created independent authenticated sessions inside AC-27, reran the HTTP suite, full regression suite and coverage checks.
 - Result: All automated tests and coverage gates passed. No production business logic, original acceptance criteria or coverage thresholds were changed.
 - Limitations: API and service tests do not replace browser-level verification. Separate MCP authentication and OAuth compliance requirements remain subject to review.
+
+## 2026-12-12 · Requirement 29: Code coverage verification
+
+- Goal: Verify compliance with the minimum code coverage requirement.
+- Delegated: Review coverage commands, thresholds and CI configuration.
+- Checkpoints:
+  - Verified the unified npm run coverage command.
+  - Application line coverage: 94.12%.
+  - Application branch coverage: 92.50%.
+  - Application function coverage: 95.75%.
+  - PostgreSQL service line coverage: 100%.
+  - PostgreSQL service branch coverage: 100%.
+  - PostgreSQL service function coverage: 100%.
+  - Automated tests: 407/407 passed.
+  - Coverage exit code: 0.
+  - Verified coverage gates in GitHub Actions.
+- Went wrong: No failures were observed during this verification.
+- Changed by hand: Saved coverage evidence and updated SPEC.md.
+- Evidence: docs/evidence/requirement29-coverage.txt.
+- Limitations: Coverage measures server-side source code under src/. Browser JavaScript and all MCP files are not included in this measurement.
+- Result: The minimum application line coverage threshold of 80% was exceeded. No production code or coverage thresholds were changed.
