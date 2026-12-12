@@ -1,0 +1,63 @@
+Requirement 6 - Repository secret audit
+Date: 2026-12-12
+Audited commit: b6a406e
+Branch: main
+
+1. Git repository inspection
+- Working tree was clean before the audit.
+- Local .env is ignored.
+- Only .env.example is tracked.
+- No .env file was found in the inspected Git history.
+- No private key files were found.
+- No database files were found.
+- No provider API keys were found by the checked patterns.
+
+2. PostgreSQL credentials
+- CI connection strings refer to local test databases.
+- Historical example URLs use placeholder hosts.
+- No Neon database URLs were identified in the inspected matches.
+
+3. Gitleaks v8.24.2
+- Git history scan: completed.
+- History exit code: 1.
+- History findings: 1.
+- Current snapshot scan: completed.
+- Current snapshot exit code: 10.
+- Current snapshot findings: 1.
+- Rule: generic-api-key.
+- File: test/config.test.js.
+- Line: 40.
+- Historical commit: 8894f68.
+- Classification: false positive, test-only SESSION_SECRET fixture.
+- No scanner rules were disabled.
+
+4. GitHub Secret Scanning
+- Open alerts: 0.
+- Closed alerts: 0.
+- Dashboard message: No secrets found.
+
+5. Environment example
+- SESSION_SECRET: empty.
+- DATABASE_URL: empty.
+- GOOGLE_CLIENT_SECRET: empty.
+- GEMINI_API_KEY: empty.
+- MCP_TOKEN: empty.
+- MCP_TOKEN_SHA256: empty.
+- SEED_MEMBER_PASSWORD: empty.
+- SEED_ORGANIZER_PASSWORD: empty.
+- Result: 8/8 passed.
+
+6. Preventive measures
+- Added ignore rules for private keys and certificates.
+- Added ignore rules for secret scanning reports.
+- All six new ignore rules were verified.
+
+7. Conclusion
+No confirmed production secrets were identified
+within the scope of the performed checks.
+
+8. Limitations
+Secret scanning cannot guarantee detection of every secret.
+Git history inspection covers locally available Git references.
+Push protection status requires separate verification.
+No raw secret values are included in this report.

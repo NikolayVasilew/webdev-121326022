@@ -24,3 +24,13 @@ coverage/
 .DS_Store
 
 *.log
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Secret scanning reports
+gitleaks-report.json
+secret-audit/

@@ -1442,3 +1442,25 @@ The final implementation was reviewed against the approved plan. Two architectur
 - Evidence: docs/evidence/requirement29-coverage.txt.
 - Limitations: Coverage measures server-side source code under src/. Browser JavaScript and all MCP files are not included in this measurement.
 - Result: The minimum application line coverage threshold of 80% was exceeded. No production code or coverage thresholds were changed.
+
+## 2026-12-12 · Requirement 6: Repository secret audit
+
+- Goal: Verify that the repository does not expose production secrets.
+- Delegated: Review Git history, configuration and secret scanning results.
+- Checkpoints:
+  - Verified that .env is ignored and not tracked.
+  - Inspected available Git history.
+  - Checked private keys and database files.
+  - Classified PostgreSQL URLs as local test or placeholder URLs.
+  - Ran Gitleaks v8.24.2 against Git history.
+  - Ran Gitleaks against the current repository snapshot.
+  - Reviewed the test-only SESSION_SECRET finding.
+  - Verified GitHub Secret Scanning: zero alerts.
+  - Verified eight empty sensitive environment variables.
+  - Verified six additional .gitignore rules.
+- Went wrong: Gitleaks flagged a test fixture as a potential secret.
+- Changed by hand: Updated .gitignore, SPEC.md and audit evidence.
+- Evidence: docs/evidence/requirement6-security-audit.txt.
+- Limitations: Automated scanning cannot prove absolute absence of secrets.
+- Result: No confirmed production secrets were identified within the audit scope.
+- No Git history was rewritten and no scanner rules were disabled.
