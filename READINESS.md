@@ -243,4 +243,23 @@ Google OAuth интеграционният тест използва симул
   на кода, а операцията за изчистване чрез тестове.
 - При първоначалното преминаване от MemoryStore
   потребителите трябва да влязат отново.
-- Production проверката предстои след deployment.
+- Production проверката е успешно изпълнена.
+
+### Production verification — Requirement 20
+
+- Deployment commit: 4933c84.
+- GitHub Actions CI #40: PASS.
+- Render deployment: Live.
+- Production health endpoint: PASS.
+- PostgreSQL migrations 002 and 003: PASS.
+- Local authentication: PASS.
+- Google OAuth authentication: PASS.
+- PostgreSQL session persistence: PASS.
+- Session identifier hashing: PASS.
+- Logout and session revocation: PASS.
+
+Production HTTP и PostgreSQL проверките са
+потвърдени от разработчика.
+
+MCP автентикацията е проверена чрез локални
+автоматизирани интеграционни тестове.

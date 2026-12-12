@@ -1567,3 +1567,18 @@ The final implementation was reviewed against the approved plan. Two architectur
   219 SQLite tests and 228 PostgreSQL tests.
 - Limitations: Google OAuth integration uses a mocked
   provider response. Production verification is pending.
+
+## 2026-12-12 · Requirement 20 production verification
+
+- Goal: Verify the deployed session authentication system.
+- Delegated: Production verification instructions.
+- Checkpoints: GitHub CI #40 passed, commit 4933c84
+  deployed successfully to Render.
+- Went wrong: No failures reported during final verification.
+- Changed by hand: Verified production health, database
+  migrations, local authentication, Google OAuth,
+  session persistence and logout revocation.
+- Result: Requirement 20 completed.
+- Limitation: MCP session authentication was verified
+  through local integration tests, not by exposing
+  production credentials to an external agent.
