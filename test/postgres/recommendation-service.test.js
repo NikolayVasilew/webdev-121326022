@@ -153,13 +153,18 @@ test('REC-07: Valid model response', () => {
 test('REC-08: No eligible events', async (t) => {
   setup(t, []);
 
+  let calls = 0;
+
   const result = await recommendations.getRecommendations(1, {
     client: {
       generateRecommendations: async () => {
-        assert.fail('Model must not be called');
+        calls++;
+        return { eventIds: [1] };
       }
     }
   });
+
+  assert.equal(calls, 0);
 
   assert.deepEqual(result, {
     source: 'fallback',
@@ -167,7 +172,7 @@ test('REC-08: No eligible events', async (t) => {
   });
 });
 
-test('REC-09: Successful AI recommendations', async (t) => {
+test('AC-13 REC-09: Successful AI recommendations', async (t) => {
   setup(t, [event(1), event(2)]);
 
   const result = await recommendations.getRecommendations(1, {
@@ -182,7 +187,7 @@ test('REC-09: Successful AI recommendations', async (t) => {
   );
 });
 
-test('REC-10: Model failure uses fallback', async (t) => {
+test('AC-14 REC-10: Model failure uses fallback', async (t) => {
   setup(t, [event(1)]);
 
   const result = await recommendations.getRecommendations(1, {
@@ -197,7 +202,7 @@ test('REC-10: Model failure uses fallback', async (t) => {
   assert.equal(result.recommendations[0].id, 1);
 });
 
-test('REC-11: Invalid model output uses fallback', async (t) => {
+test('AC-14 REC-11: Invalid model output uses fallback', async (t) => {
   setup(t, [event(1)]);
 
   const result = await recommendations.getRecommendations(1, {
@@ -257,25 +262,34 @@ test('REC-14: Model receives only public event fields', async (t) => {
     })
   ]);
 
-  await recommendations.getRecommendations(1, {
+  let receivedInput;
+
+  const result = await recommendations.getRecommendations(1, {
     client: {
       generateRecommendations: async input => {
-        assert.deepEqual(
-          Object.keys(input[0]).sort(),
-          [
-            'availablePlaces',
-            'date',
-            'description',
-            'id',
-            'time',
-            'title'
-          ]
-        );
-
+        receivedInput = input;
         return { eventIds: [1] };
       }
     }
   });
+
+  assert.ok(Array.isArray(receivedInput));
+  assert.equal(receivedInput.length, 1);
+
+  assert.deepEqual(
+    Object.keys(receivedInput[0]).sort(),
+    [
+      'availablePlaces',
+      'date',
+      'description',
+      'id',
+      'time',
+      'title'
+    ]
+  );
+
+  assert.equal(result.source, 'gemini');
+  assert.equal(result.recommendations[0].id, 1);
 });
 
 test('REC-15: Default model client', async (t) => {

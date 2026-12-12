@@ -341,7 +341,7 @@ test('GOOGLE-21: Verify Google identity', async () => {
   assert.equal(result.sub, 'google-test-subject');
 });
 
-test('GOOGLE-22: Successful account linking', async (t) => {
+test('AC-12 GOOGLE-22: Successful account linking', async (t) => {
   const user = { id: 1, role: 'user' };
 
   const link = t.mock.method(
@@ -366,7 +366,7 @@ test('GOOGLE-22: Successful account linking', async (t) => {
   assert.equal(link.mock.callCount(), 1);
 });
 
-test('GOOGLE-23: Login with linked account', async (t) => {
+test('AC-12 GOOGLE-23: Login with linked account', async (t) => {
   const user = { id: 1, role: 'user' };
 
   t.mock.method(

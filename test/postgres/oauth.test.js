@@ -76,7 +76,7 @@ after(async () => {
   }
 });
 
-test('PG-OAUTH-01: Link Google account', async () => {
+test('AC-12 PG-OAUTH-01: Link Google account', async () => {
   const userId = await createUser();
   const identity = profile();
 
@@ -96,7 +96,7 @@ test('PG-OAUTH-01: Link Google account', async () => {
   assert.equal(account.provider_email, identity.email);
 });
 
-test('PG-OAUTH-02: Find linked user', async () => {
+test('AC-12 PG-OAUTH-02: Find linked user', async () => {
   const userId = await createUser();
   const identity = profile();
 

@@ -1398,3 +1398,26 @@ The final implementation was reviewed against the approved plan. Two architectur
 - **Changed by hand:** Restored the isolated PostgreSQL test environment and reran the automated tests and coverage checks without modifying production database credentials.
 - **Result:** All final local automated checks passed.
 - **Remaining work:** Review staged changes, commit, push, verify GitHub Actions and confirm the latest Render deployment.
+## 2026-12-12 · Requirement 28: Acceptance criteria traceability
+
+- Goal: Improve traceability between all 30 acceptance criteria and automated tests.
+- Delegated: Review test files, identify coverage gaps, suggest additional assertions and update traceability documentation.
+- Checkpoints:
+  - Preserved all original acceptance criteria.
+  - Corrected the incorrect AC-16 identifier to AC-18.
+  - Improved REC-08 and REC-14 assertions.
+  - Added PostgreSQL concurrent HTTP registration test for AC-30.
+  - Added PostgreSQL nonexistent-record regression test for AC-27.
+  - Linked PostgreSQL test titles to acceptance criteria.
+  - Verified 407/407 automated tests.
+  - Verified 100% service line, branch and function coverage.
+  - Verified 94.12% application line coverage.
+  - Verified 92.50% application branch coverage.
+  - Verified 95.75% application function coverage.
+  - Exercise 2: 32/32 checks passed.
+  - Exercise 3: 18/18 checks passed.
+  - MCP checker: 12/12 checks passed.
+- Went wrong: The initial AC-27 test reused a member session that had already been destroyed by the logout test. This caused HTTP 401 instead of HTTP 201 when running the complete suite.
+- Changed by hand: Created independent authenticated sessions inside AC-27, reran the HTTP suite, full regression suite and coverage checks.
+- Result: All automated tests and coverage gates passed. No production business logic, original acceptance criteria or coverage thresholds were changed.
+- Limitations: API and service tests do not replace browser-level verification. Separate MCP authentication and OAuth compliance requirements remain subject to review.

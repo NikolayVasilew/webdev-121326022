@@ -187,7 +187,7 @@ test('HTTP-02: Anonymous home redirects to login', async () => {
   assert.equal(response.headers.get('location'), '/login');
 });
 
-test('HTTP-03: Authenticated home redirects to events', async () => {
+test('AC-1 HTTP-03: Authenticated home redirects to events', async () => {
   const response = await request('/', {
     cookie: memberCookie
   });
@@ -196,7 +196,7 @@ test('HTTP-03: Authenticated home redirects to events', async () => {
   assert.equal(response.headers.get('location'), '/events');
 });
 
-test('HTTP-04: Invalid login is rejected', async () => {
+test('AC-2 HTTP-04: Invalid login is rejected', async () => {
   const response = await request('/api/login', {
     method: 'POST',
     body: {
@@ -282,7 +282,7 @@ for (const [path, key] of [
   });
 }
 
-test('HTTP-07: Recommendations use fallback', async () => {
+test('AC-14 HTTP-07: Recommendations use fallback', async () => {
   const response = await request('/api/recommendations', {
     cookie: memberCookie
   });
@@ -331,7 +331,7 @@ test('HTTP-11: Organizer lists events', async () => {
   assert.ok(Array.isArray(data.events));
 });
 
-test('HTTP-12: Organizer creates event', async () => {
+test('AC-8 HTTP-12: Organizer creates event', async () => {
   const response = await request('/api/organizer/events', {
     method: 'POST',
     cookie: adminCookie,
@@ -348,7 +348,7 @@ test('HTTP-12: Organizer creates event', async () => {
   assert.ok(eventId);
 });
 
-test('HTTP-13: Organizer updates event', async () => {
+test('AC-9 HTTP-13: Organizer updates event', async () => {
   const response = await request(
     `/api/organizer/events/${eventId}`,
     {
@@ -370,7 +370,7 @@ test('HTTP-13: Organizer updates event', async () => {
   );
 });
 
-test('HTTP-14: Member registers for event', async () => {
+test('AC-4 AC-21 HTTP-14: Member registers for event', async () => {
   const response = await request(
     `/api/events/${eventId}/registrations`,
     {
@@ -390,7 +390,7 @@ test('HTTP-14: Member registers for event', async () => {
   assert.equal(data.registration.availablePlaces, 0);
 });
 
-test('HTTP-15: Duplicate registration is rejected', async () => {
+test('AC-6 AC-23 HTTP-15: Duplicate registration is rejected', async () => {
   const response = await request(
     `/api/events/${eventId}/registrations`,
     {
@@ -422,7 +422,7 @@ test('HTTP-16: Registration belongs to current user', async () => {
   );
 });
 
-test('HTTP-17: Another user cannot cancel registration', async () => {
+test('AC-25 HTTP-17: Another user cannot cancel registration', async () => {
   const response = await request(
     `/api/registrations/${registrationId}`,
     {
@@ -434,7 +434,7 @@ test('HTTP-17: Another user cannot cancel registration', async () => {
   assert.equal(response.status, 403);
 });
 
-test('HTTP-18: Anonymous cancellation is rejected', async () => {
+test('AC-26 HTTP-18: Anonymous cancellation is rejected', async () => {
   const response = await request(
     `/api/registrations/${registrationId}`,
     {
@@ -445,7 +445,7 @@ test('HTTP-18: Anonymous cancellation is rejected', async () => {
   assert.equal(response.status, 401);
 });
 
-test('HTTP-19: Owner cancels registration', async () => {
+test('AC-7 AC-24 HTTP-19: Owner cancels registration', async () => {
   const response = await request(
     `/api/registrations/${registrationId}`,
     {
@@ -457,7 +457,7 @@ test('HTTP-19: Owner cancels registration', async () => {
   assert.equal(response.status, 204);
 });
 
-test('HTTP-20: Invalid registration body', async () => {
+test('AC-28 HTTP-20: Invalid registration body', async () => {
   const response = await request(
     `/api/events/${eventId}/registrations`,
     {
@@ -504,7 +504,7 @@ for (const id of ['abc', '0', '2147483648']) {
   });
 }
 
-test('HTTP-21: Missing event returns 404', async () => {
+test('AC-27 HTTP-21: Missing event returns 404', async () => {
   const response = await request(
     '/api/events/2147483647/registrations',
     {
@@ -526,7 +526,7 @@ test('HTTP-22: Invalid event returns 422', async () => {
   assert.equal(response.status, 422);
 });
 
-test('HTTP-23: Organizer cancels event', async () => {
+test('AC-11 HTTP-23: Organizer cancels event', async () => {
   const response = await request(
     `/api/organizer/events/${eventId}`,
     {
@@ -542,7 +542,7 @@ test('HTTP-23: Organizer cancels event', async () => {
   assert.equal(data.event.cancelled, 1);
 });
 
-test('HTTP-24: Cancelled event rejects registration', async () => {
+test('AC-11 AC-29 HTTP-24: Cancelled event rejects registration', async () => {
   const response = await request(
     `/api/events/${eventId}/registrations`,
     {
@@ -680,7 +680,7 @@ test('HTTP-28: Invalid CSRF token is rejected', async () => {
   assert.equal(response.status, 403);
 });
 
-test('HTTP-29: Google linking callback', async t => {
+test('AC-12 HTTP-29: Google linking callback', async t => {
   const status = await request('/api/auth/google/status', {
     cookie: memberCookie
   });
@@ -730,7 +730,7 @@ test('HTTP-29: Google linking callback', async t => {
     .split(';')[0];
 });
 
-test('HTTP-30: Google login callback', async t => {
+test('AC-12 HTTP-30: Google login callback', async t => {
   const start = await request('/auth/google');
 
   assert.equal(start.status, 302);
@@ -769,7 +769,7 @@ test('HTTP-31: Missing OAuth flow is rejected', async () => {
   assert.equal(response.status, 400);
 });
 
-test('HTTP-32: Logout destroys session', async () => {
+test('AC-20 HTTP-32: Logout destroys session', async () => {
   const response = await request('/api/logout', {
     method: 'POST',
     cookie: memberCookie
@@ -783,3 +783,188 @@ test('HTTP-32: Logout destroys session', async () => {
 
   assert.equal(me.status, 401);
 });
+
+test(
+  'AC-30 PostgreSQL concurrent HTTP registrations return 201 and 409',
+  { timeout: 30000 },
+  async () => {
+    const firstCookie = await login(
+      'member@example.test',
+      'LocalTestMember123!'
+    );
+
+    const secondCookie = await login(
+      'admin@example.test',
+      'LocalTestAdmin123!'
+    );
+
+    const created = await request(
+      '/api/organizer/events',
+      {
+        method: 'POST',
+        cookie: secondCookie,
+        body: eventInput({
+          max_capacity: 1
+        })
+      }
+    );
+
+    assert.equal(created.status, 201);
+
+    const data = await created.json();
+    const concurrentEventId = data.event.id;
+
+    createdEvents.push(concurrentEventId);
+
+    const endpoint =
+      `/api/events/${concurrentEventId}/registrations`;
+
+    const responses = await Promise.all([
+      request(endpoint, {
+        method: 'POST',
+        cookie: firstCookie,
+        body: {}
+      }),
+      request(endpoint, {
+        method: 'POST',
+        cookie: secondCookie,
+        body: {}
+      })
+    ]);
+
+    assert.deepEqual(
+      responses.map(response => response.status)
+        .sort((a, b) => a - b),
+      [201, 409]
+    );
+
+    const successful = responses.find(
+      response => response.status === 201
+    );
+
+    const rejected = responses.find(
+      response => response.status === 409
+    );
+
+    const successData = await successful.json();
+    const errorData = await rejected.json();
+
+    assert.ok(
+      successData.registration.registrationId
+    );
+
+    assert.equal(
+      successData.registration.availablePlaces,
+      0
+    );
+
+    assert.equal(errorData.code, 'EVENT_FULL');
+
+    const stored = await query(`
+      SELECT COUNT(*)::integer AS count
+      FROM registrations
+      WHERE event_id = $1
+    `, [concurrentEventId]);
+
+    assert.equal(stored.rows[0].count, 1);
+
+    assert.equal(
+      await eventService.getAvailablePlaces(
+        concurrentEventId
+      ),
+      0
+    );
+  }
+);
+
+test(
+  'AC-27 PostgreSQL nonexistent records return 404 without database changes',
+  async () => {
+    const freshMemberCookie = await login(
+      'member@example.test',
+      'LocalTestMember123!'
+    );
+
+    const freshAdminCookie = await login(
+      'admin@example.test',
+      'LocalTestAdmin123!'
+    );
+
+    const created = await request(
+      '/api/organizer/events',
+      {
+        method: 'POST',
+        cookie: freshAdminCookie,
+        body: eventInput()
+      }
+    );
+
+    assert.equal(created.status, 201);
+
+    const data = await created.json();
+    const id = data.event.id;
+
+    createdEvents.push(id);
+
+    const registered = await request(
+      `/api/events/${id}/registrations`,
+      {
+        method: 'POST',
+        cookie: freshMemberCookie,
+        body: {}
+      }
+    );
+
+    assert.equal(registered.status, 201);
+
+    const before = await query(
+      'SELECT * FROM registrations WHERE event_id = $1 ORDER BY id',
+      [id]
+    );
+
+    assert.equal(before.rows.length, 1);
+
+    const missingEvent = await request(
+      '/api/events/2147483647/registrations',
+      {
+        method: 'POST',
+        cookie: freshMemberCookie,
+        body: {}
+      }
+    );
+
+    assert.equal(missingEvent.status, 404);
+
+    const eventError = await missingEvent.json();
+
+    assert.equal(
+      eventError.code,
+      'EVENT_NOT_FOUND'
+    );
+
+    const missingRegistration = await request(
+      '/api/registrations/2147483647',
+      {
+        method: 'DELETE',
+        cookie: freshMemberCookie
+      }
+    );
+
+    assert.equal(missingRegistration.status, 404);
+
+    const registrationError =
+      await missingRegistration.json();
+
+    assert.equal(
+      registrationError.code,
+      'REGISTRATION_NOT_FOUND'
+    );
+
+    const after = await query(
+      'SELECT * FROM registrations WHERE event_id = $1 ORDER BY id',
+      [id]
+    );
+
+    assert.deepEqual(after.rows, before.rows);
+  }
+);

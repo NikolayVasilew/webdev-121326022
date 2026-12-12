@@ -282,36 +282,68 @@ Known layering violation: the Google OAuth status route in src/routes/googleOAut
 <!-- Filled in from Exercise 3 onward: each AC id, and the test that names it. -->
 | Acceptance criterion | Automated test file | Status |
 |---|---|---|
-| AC-1 | test/slice1.test.js | PASS |
-| AC-2 | test/slice1.test.js | PASS |
-| AC-3 | test/slice1.test.js | PASS |
-| AC-4 | test/slice2_api.test.js | PASS |
-| AC-5 | test/slice2_api.test.js | PASS |
-| AC-6 | test/slice2_api.test.js | PASS |
-| AC-7 | test/slice2_api.test.js | PASS |
-| AC-8 | test/organizer.test.js | PASS |
-| AC-9 | test/organizer.test.js | PASS |
-| AC-10 | test/organizer.test.js | PASS |
-| AC-11 | test/organizer.test.js | PASS |
-| AC-12 | test/google_oauth.test.js |
-| AC-13 | test/recommendations.test.js, test/recommendations_api.test.js |
-| AC-14 | test/recommendations.test.js, test/recommendations_api.test.js |
-| AC-15 | test/mcp.test.js |
-| AC-16 | test/slice1.test.js | PASS |
-| AC-17 | test/slice1.test.js | PASS |
-| AC-18 | test/slice1.test.js | PASS |
-| AC-19 | test/slice1.test.js | PASS |
-| AC-20 | test/slice1.test.js | PASS |
-| AC-21 | test/slice2_service.test.js, test/slice2_api.test.js | PASS |
-| AC-22 | test/slice2_service.test.js, test/slice2_api.test.js | PASS |
-| AC-23 | test/slice2_service.test.js, test/slice2_api.test.js | PASS |
-| AC-24 | test/slice2_service.test.js, test/slice2_api.test.js | PASS |
-| AC-25 | test/slice2_service.test.js, test/slice2_api.test.js | PASS |
-| AC-26 | test/slice2_api.test.js | PASS |
-| AC-27 | test/slice2_service.test.js, test/slice2_api.test.js | PASS |
-| AC-28 | test/slice2_api.test.js | PASS |
-| AC-29 | test/slice2_service.test.js, test/slice2_api.test.js | PASS |
-| AC-30 | test/slice2_service.test.js | PASS |
+| AC-1 | test/slice1.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-2 | test/slice1.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-3 | test/slice1.test.js | PASS (automated tests) |
+| AC-4 | test/slice2_api.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-5 | test/slice2_api.test.js, test/postgres/events.test.js | PASS (automated tests) |
+| AC-6 | test/slice2_api.test.js, test/postgres/http.test.js, test/postgres/events.test.js | PASS (automated tests) |
+| AC-7 | test/slice2_api.test.js, test/postgres/http.test.js, test/postgres/events.test.js | PASS (automated tests) |
+| AC-8 | test/organizer.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-9 | test/organizer.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-10 | test/organizer.test.js | PASS (automated tests) |
+| AC-11 | test/organizer.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-12 | test/google_oauth.test.js, test/postgres/google-service.test.js, test/postgres/oauth.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-13 | test/recommendations.test.js, test/recommendations_api.test.js, test/postgres/recommendation-service.test.js | PASS (automated tests) |
+| AC-14 | test/recommendations.test.js, test/recommendations_api.test.js, test/postgres/recommendation-service.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-15 | test/mcp.test.js, test/postgres/mcp.test.js | PASS (automated tests) |
+| AC-16 | test/slice1.test.js | PASS (automated tests) |
+| AC-17 | test/slice1.test.js | PASS (automated tests) |
+| AC-18 | test/slice1.test.js, test/database.test.js | PASS (automated tests) |
+| AC-19 | test/slice1.test.js | PASS (automated tests) |
+| AC-20 | test/slice1.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-21 | test/slice2_service.test.js, test/slice2_api.test.js, test/postgres/events.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-22 | test/slice2_service.test.js, test/slice2_api.test.js, test/postgres/events.test.js | PASS (automated tests) |
+| AC-23 | test/slice2_service.test.js, test/slice2_api.test.js, test/postgres/events.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-24 | test/slice2_service.test.js, test/slice2_api.test.js, test/postgres/events.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-25 | test/slice2_service.test.js, test/slice2_api.test.js, test/postgres/events.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-26 | test/slice2_api.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-27 | test/slice2_service.test.js, test/slice2_api.test.js, test/postgres/events.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-28 | test/slice2_api.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-29 | test/slice2_service.test.js, test/slice2_api.test.js, test/postgres/events.test.js, test/postgres/http.test.js | PASS (automated tests) |
+| AC-30 | test/slice2_service.test.js, test/postgres/events.test.js, test/postgres/http.test.js | PASS (automated tests) |
+
+### Verification scope
+
+- SQLite тестовете запазват историческата проверка на упражненията.
+- PostgreSQL тестовете проверяват актуалната реализация.
+- HTTP тестовете проверяват API статуси, сесии и операции.
+- Service тестовете проверяват бизнес логиката.
+- AC-18 запазва оригиналното изискване за SQLite.
+- AC-30 включва конкурентни service и HTTP заявки.
+- API тестовете не заместват проверките на браузърния интерфейс.
+- AC-15 не доказва самостоятелно съответствие с всички
+  изисквания за MCP автентикация.
+
+### Final regression verification — 2026-12-12
+
+- SQLite tests: 219/219 PASS.
+- PostgreSQL tests: 188/188 PASS.
+- Total automated tests: 407/407 PASS.
+- Failed, skipped and cancelled tests: 0.
+- Service line, branch and function coverage: 100%.
+- Application line coverage: 94.12%.
+- Application branch coverage: 92.50%.
+- Application function coverage: 95.75%.
+- Exercise 2: 32/32 PASS.
+- Exercise 3: 18/18 PASS.
+- MCP protocol checker: 12/12 PASS.
+
+Статусът PASS обозначава успешно изпълнение на
+свързаните автоматизирани тестове. Той не означава,
+че всички браузърни сценарии са автоматизирани или
+че всички отделни изисквания към MCP и OAuth са
+напълно изпълнени.
 
 ## Spec vs result
 <!-- After the agent builds the slice: which criteria passed, which it missed or reinterpreted, and what you changed in this spec because of it. -->

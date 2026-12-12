@@ -127,7 +127,7 @@ function assertToolError(response, message) {
   );
 }
 
-test('PG-MCP-01: List upcoming events', async () => {
+test('AC-15 PG-MCP-01: List upcoming events', async () => {
   const events = readData(
     await callTool('list_upcoming_events')
   );
@@ -141,7 +141,7 @@ test('PG-MCP-01: List upcoming events', async () => {
   ));
 });
 
-test('PG-MCP-02: Get event details', async () => {
+test('AC-15 PG-MCP-02: Get event details', async () => {
   const event = readData(
     await callTool('get_event_details', {
       eventId: 1
@@ -151,7 +151,7 @@ test('PG-MCP-02: Get event details', async () => {
   assert.equal(event.id, 1);
 });
 
-test('PG-MCP-03: Get available places', async () => {
+test('AC-15 PG-MCP-03: Get available places', async () => {
   const result = readData(
     await callTool('get_available_places', {
       eventId: 1

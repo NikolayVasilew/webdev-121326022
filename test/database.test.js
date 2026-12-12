@@ -46,7 +46,7 @@ test('database seed creates a regular user, an administrator, and three upcoming
   }
 });
 
-test('AC-16 deleted event disappears after reload', () => {
+test('AC-18 deleted event disappears after reload', () => {
   const temp = temporaryDatabase();
   const db = openDatabase(temp.databasePath);
 
