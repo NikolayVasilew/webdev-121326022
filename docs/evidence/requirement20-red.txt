@@ -1,0 +1,144 @@
+TAP version 13
+# Subtest: REQ-20: Valid HTTP member session authenticates MCP
+not ok 1 - REQ-20: Valid HTTP member session authenticates MCP
+  ---
+  duration_ms: 451.374682
+  type: 'test'
+  location: '/workspaces/webdev-121326022/test/postgres/requirement20.test.js:103:1'
+  failureType: 'testCodeFailure'
+  error: 'MCP authentication required'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.authenticateMcpCaller (/workspaces/webdev-121326022/src/services/postgres/mcpAuthService.js:22:11)
+    TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/requirement20.test.js:112:34)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: REQ-20: Administrator session cannot authenticate MCP
+not ok 2 - REQ-20: Administrator session cannot authenticate MCP
+  ---
+  duration_ms: 353.100062
+  type: 'test'
+  location: '/workspaces/webdev-121326022/test/postgres/requirement20.test.js:123:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      Comparison {
+    +   message: 'MCP authentication required'
+    -   message: 'MCP access forbidden'
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    message: 'MCP access forbidden'
+  actual:
+  error: 'MCP authentication required'
+  stack: |-
+    Object.authenticateMcpCaller (/workspaces/webdev-121326022/src/services/postgres/mcpAuthService.js:22:11)
+    assert.rejects.message (/workspaces/webdev-121326022/test/postgres/requirement20.test.js:136:23)
+    waitForActual (node:assert:630:21)
+    Function.rejects (node:assert:767:31)
+    TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/requirement20.test.js:135:20)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/requirement20.test.js:135:7)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: REQ-20: Missing session token is rejected
+ok 3 - REQ-20: Missing session token is rejected
+  ---
+  duration_ms: 6.283124
+  type: 'test'
+  ...
+# Subtest: REQ-20: Invalid session token is rejected
+not ok 4 - REQ-20: Invalid session token is rejected
+  ---
+  duration_ms: 1.828827
+  type: 'test'
+  location: '/workspaces/webdev-121326022/test/postgres/requirement20.test.js:157:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      Comparison {
+    +   message: 'MCP authentication required'
+    -   message: 'Invalid MCP session'
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    message: 'Invalid MCP session'
+  actual:
+  error: 'MCP authentication required'
+  stack: |-
+    Object.authenticateMcpCaller (/workspaces/webdev-121326022/src/services/postgres/mcpAuthService.js:22:11)
+    assert.rejects.message (/workspaces/webdev-121326022/test/postgres/requirement20.test.js:165:23)
+    waitForActual (node:assert:630:21)
+    Function.rejects (node:assert:767:31)
+    TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/requirement20.test.js:164:20)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/requirement20.test.js:164:7)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: REQ-20: Logout revokes MCP session access
+not ok 5 - REQ-20: Logout revokes MCP session access
+  ---
+  duration_ms: 374.556537
+  type: 'test'
+  location: '/workspaces/webdev-121326022/test/postgres/requirement20.test.js:174:1'
+  failureType: 'testCodeFailure'
+  error: 'MCP authentication required'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.authenticateMcpCaller (/workspaces/webdev-121326022/src/services/postgres/mcpAuthService.js:22:11)
+    TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/requirement20.test.js:183:34)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: REQ-20: Legacy static credentials are rejected
+not ok 6 - REQ-20: Legacy static credentials are rejected
+  ---
+  duration_ms: 366.556089
+  type: 'test'
+  location: '/workspaces/webdev-121326022/test/postgres/requirement20.test.js:199:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    message: 'MCP authentication required'
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/requirement20.test.js:217:7)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 1
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1794.487261
