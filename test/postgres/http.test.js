@@ -968,3 +968,172 @@ test(
     assert.deepEqual(after.rows, before.rows);
   }
 );
+
+test('REQ-19: HTTP event details use the shared service', async t => {
+  const cookie = await login(
+    'member@example.test',
+    'LocalTestMember123!'
+  );
+
+  const expected = {
+    id: 1,
+    title: 'Shared service test'
+  };
+
+  const mocked = t.mock.method(
+    eventService,
+    'getVisibleEventDetails',
+    async () => expected
+  );
+
+  const response = await request('/api/events/1', {
+    cookie
+  });
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    event: expected
+  });
+
+  assert.equal(mocked.mock.callCount(), 1);
+  assert.deepEqual(
+    mocked.mock.calls[0].arguments,
+    [1]
+  );
+});
+
+test('REQ-19: HTTP available places use the shared service', async t => {
+  const cookie = await login(
+    'member@example.test',
+    'LocalTestMember123!'
+  );
+
+  const mocked = t.mock.method(
+    eventService,
+    'getVisibleAvailablePlaces',
+    async () => 7
+  );
+
+  const response = await request(
+    '/api/events/1/available-places',
+    { cookie }
+  );
+
+  assert.equal(response.status, 200);
+
+  assert.deepEqual(await response.json(), {
+    eventId: 1,
+    availablePlaces: 7
+  });
+
+  assert.equal(mocked.mock.callCount(), 1);
+  assert.deepEqual(
+    mocked.mock.calls[0].arguments,
+    [1]
+  );
+});
+
+test('REQ-19: Event detail endpoints require authentication', async () => {
+  for (const endpoint of [
+    '/api/events/1',
+    '/api/events/1/available-places'
+  ]) {
+    const response = await request(endpoint);
+    assert.equal(response.status, 401);
+  }
+});
+
+test('REQ-19: Event detail endpoints reject invalid IDs', async () => {
+  const cookie = await login(
+    'member@example.test',
+    'LocalTestMember123!'
+  );
+
+  for (const id of ['abc', '0', '2147483648']) {
+    for (const suffix of ['', '/available-places']) {
+      const response = await request(
+        `/api/events/${id}${suffix}`,
+        { cookie }
+      );
+
+      assert.equal(response.status, 422);
+    }
+  }
+});
+
+test('REQ-19: Event detail endpoints hide nonexistent events', async () => {
+  const cookie = await login(
+    'member@example.test',
+    'LocalTestMember123!'
+  );
+
+  for (const suffix of ['', '/available-places']) {
+    const response = await request(
+      `/api/events/2147483647${suffix}`,
+      { cookie }
+    );
+
+    assert.equal(response.status, 404);
+
+    const data = await response.json();
+
+    assert.equal(data.code, 'EVENT_NOT_FOUND');
+  }
+});
+
+test('REQ-19: HTTP hides unpublished and cancelled events', async () => {
+  const member = await login(
+    'member@example.test',
+    'LocalTestMember123!'
+  );
+
+  const admin = await login(
+    'admin@example.test',
+    'LocalTestAdmin123!'
+  );
+
+  for (const state of ['unpublished', 'cancelled']) {
+    const created = await request(
+      '/api/organizer/events',
+      {
+        method: 'POST',
+        cookie: admin,
+        body: eventInput({
+          published: state === 'unpublished' ? 0 : 1
+        })
+      }
+    );
+
+    assert.equal(created.status, 201);
+
+    const data = await created.json();
+    const id = data.event.id;
+
+    createdEvents.push(id);
+
+    if (state === 'cancelled') {
+      const cancelled = await request(
+        `/api/organizer/events/${id}`,
+        {
+          method: 'DELETE',
+          cookie: admin
+        }
+      );
+
+      assert.equal(cancelled.status, 200);
+    }
+
+    for (const suffix of ['', '/available-places']) {
+      const response = await request(
+        `/api/events/${id}${suffix}`,
+        { cookie: member }
+      );
+
+      assert.equal(response.status, 404);
+
+      const result = await response.json();
+
+      assert.equal(result.code, 'EVENT_NOT_FOUND');
+    }
+  }
+});

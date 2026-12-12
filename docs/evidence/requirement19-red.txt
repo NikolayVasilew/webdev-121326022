@@ -1,0 +1,140 @@
+TAP version 13
+# Migration already applied: 001_initial_schema.sql
+# PostgreSQL migration completed successfully.
+# Subtest: REQ-19: HTTP event details use the shared service
+not ok 1 - REQ-19: HTTP event details use the shared service
+  ---
+  duration_ms: 1170.871323
+  type: 'test'
+  location: '/workspaces/webdev-121326022/test/postgres/http.test.js:972:1'
+  failureType: 'testCodeFailure'
+  error: "The argument 'methodName' must be a method. Received undefined"
+  code: 'ERR_INVALID_ARG_VALUE'
+  name: 'TypeError'
+  stack: |-
+    MockTracker.method (node:internal/test_runner/mock/mock:514:13)
+    TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/http.test.js:983:25)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: REQ-19: HTTP available places use the shared service
+not ok 2 - REQ-19: HTTP available places use the shared service
+  ---
+  duration_ms: 433.559603
+  type: 'test'
+  location: '/workspaces/webdev-121326022/test/postgres/http.test.js:1005:1'
+  failureType: 'testCodeFailure'
+  error: "The argument 'methodName' must be a method. Received undefined"
+  code: 'ERR_INVALID_ARG_VALUE'
+  name: 'TypeError'
+  stack: |-
+    MockTracker.method (node:internal/test_runner/mock/mock:514:13)
+    TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/http.test.js:1011:25)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: REQ-19: Event detail endpoints require authentication
+not ok 3 - REQ-19: Event detail endpoints require authentication
+  ---
+  duration_ms: 5.182667
+  type: 'test'
+  location: '/workspaces/webdev-121326022/test/postgres/http.test.js:1036:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 401
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 401
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/http.test.js:1042:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: REQ-19: Event detail endpoints reject invalid IDs
+not ok 4 - REQ-19: Event detail endpoints reject invalid IDs
+  ---
+  duration_ms: 398.534969
+  type: 'test'
+  location: '/workspaces/webdev-121326022/test/postgres/http.test.js:1046:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 422
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 422
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/http.test.js:1059:14)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: REQ-19: Event detail endpoints hide nonexistent events
+not ok 5 - REQ-19: Event detail endpoints hide nonexistent events
+  ---
+  duration_ms: 375.916496
+  type: 'test'
+  location: '/workspaces/webdev-121326022/test/postgres/http.test.js:1064:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'EVENT_NOT_FOUND'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'EVENT_NOT_FOUND'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/http.test.js:1080:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: REQ-19: HTTP hides unpublished and cancelled events
+not ok 6 - REQ-19: HTTP hides unpublished and cancelled events
+  ---
+  duration_ms: 740.510721
+  type: 'test'
+  location: '/workspaces/webdev-121326022/test/postgres/http.test.js:1084:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'EVENT_NOT_FOUND'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'EVENT_NOT_FOUND'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspaces/webdev-121326022/test/postgres/http.test.js:1136:14)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 0
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3347.957677
