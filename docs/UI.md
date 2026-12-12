@@ -49,9 +49,9 @@ Touch targets are at least 44 pixels.
 ## The model feature
 
 - [x] **It shows that it is thinking.** A model call is slow and a free service may have been asleep; a frozen button is the worst possible answer.
-  - how I checked: Проверих състоянието на зареждане на Recommendations. Доказателство: ui/model-thinking.png.
+  - how I checked: Проверих състоянието на зареждане на Recommendations. Доказателство: ui/model-thinking.png.Requirement 26 – AI Model Thinking and Failure Verification
 - [x] **It shows when it failed,** and the rest of the screen still works.
-  - how I checked: Стартирах отделна инстанция с изключен Gemini API ключ и проверих резервните препоръки. Доказателство: ui/model-failure.png. Експериментът симулира липсващ ключ, а не реален срив на Google.
+  - how I checked: Стартирах отделна инстанция с изключен Gemini API ключ и проверих резервните препоръки. Доказателство: ui/model-failure.png. Експериментът симулира липсващ ключ, а не реален срив на Google.Requirement 26 – AI Model Thinking and Failure Verification
 - [x] **The user can tell the model's suggestion from a fact.** It is labelled as a suggestion, not presented as data the app knows.
   - how I checked: Проверих обозначението Recommended by Gemini AI. Резервните препоръки имат отделно обозначение.
 
@@ -410,3 +410,123 @@ URL: https://webdev-121326022.onrender.com
 - [organizer-contrast-loading](ui/requirement25/organizer-contrast-loading.png)
 - [organizer-contrast-metadata](ui/requirement25/organizer-contrast-metadata.png)
 - [organizer-contrast-published](ui/requirement25/organizer-contrast-published.png)
+
+
+## Requirement 26 – AI Model Thinking and Failure Verification
+
+### Цел на проверката
+
+Целта е да се потвърди, че функционалността за препоръчване на събития чрез Gemini AI предоставя разбираема обратна връзка при обработване на заявка, успешно получаване на резултат, възникване на грешка и преминаване към резервен механизъм.
+
+### Среда за проверка
+
+- Дата: 12.12.2026 г.
+- Приложение: EventHub – Club Events.
+- Production URL: https://webdev-121326022.onrender.com/recommendations
+- Браузър: Google Chrome.
+- Инструменти: Chrome DevTools, Console, Fetch API и Node.js Test Runner.
+- Допълнителна тестова среда: GitHub Codespaces, порт 3006.
+
+### 1. AI Success
+
+Проверена е успешната работа на функционалността за препоръки чрез Gemini AI в production средата.
+
+Интерфейсът визуализира съобщението „Recommended by Gemini AI“, а API заявката връща source: gemini и две препоръчани събития.
+
+Доказателства:
+
+- [AI Success – UI](ui/requirement26/model-success.png)
+- [AI Success – API](ui/requirement26/model-success-api.png)
+
+Резултат: PASS.
+
+### 2. AI Thinking
+
+Чрез временно контролирано забавяне на Fetch API заявката в Chrome DevTools е проверено поведението на интерфейса при изчакване на резултат.
+
+Установено е, че:
+
+- Показва се съобщението „Loading recommendations...“.
+- Бутонът Refresh Recommendations е деактивиран.
+- Предишният индикатор за източник на препоръките е изчистен.
+- Потребителят получава визуална обратна връзка за текущата операция.
+
+Доказателство: [AI Thinking](ui/requirement26/model-thinking.png).
+
+Резултат: PASS.
+
+### 3. AI Failure
+
+Чрез контролирано симулиране на мрежова грешка в Chrome DevTools е проверена обработката на неуспешна заявка към API за препоръки.
+
+Установено е, че:
+
+- Интерфейсът показва съобщение за възникналата грешка.
+- Визуализира се текстът „Could not load recommendations.“.
+- Бутонът Refresh Recommendations отново е активен.
+- Потребителят може да повтори заявката.
+
+Доказателство: [AI Failure](ui/requirement26/model-failure.png).
+
+Резултат: PASS.
+
+### 4. AI Fallback
+
+В GitHub Codespaces е проверена работата на резервния механизъм чрез стартиране на отделна инстанция без активен Gemini API ключ.
+
+Установено е, че:
+
+- API връща HTTP 200 OK.
+- Източникът на препоръките е fallback.
+- Върнати са две подходящи събития.
+- Интерфейсът показва „Standard recommendations — fallback mode“.
+- Основната функционалност остава достъпна.
+
+Доказателства:
+
+- [AI Fallback – UI](ui/requirement26/model-fallback.png)
+- [AI Fallback – API](ui/requirement26/model-fallback-api.png)
+
+Резултат: PASS.
+
+### 5. Автоматизирани тестове
+
+Изпълнени са автоматизираните тестове за приложението, включително тестовете за Gemini клиента, услугата за препоръки и резервния механизъм.
+
+| Показател | Резултат |
+|---|---:|
+| Общ брой тестове | 405 |
+| Успешни тестове | 405 |
+| Неуспешни тестове | 0 |
+| Пропуснати тестове | 0 |
+| Application line coverage | 94.12% |
+| Application branch coverage | 92.50% |
+| Application function coverage | 95.75% |
+| Service layer line coverage | 100% |
+| Service layer branch coverage | 100% |
+| Service layer function coverage | 100% |
+| Gemini client line coverage | 100% |
+| Gemini client branch coverage | 100% |
+| Gemini client function coverage | 100% |
+
+Проверени са успешни отговори, липсващ API ключ, мрежови грешки, timeout, HTTP 429, HTTP 500, невалидни отговори и преминаване към резервния механизъм.
+
+### 6. Обобщение
+
+| Проверка | Резултат |
+|---|---|
+| AI Success | PASS |
+| AI Thinking | PASS |
+| AI Failure | PASS |
+| AI Fallback | PASS |
+| Автоматизирани тестове | PASS |
+| Покритие на кода | PASS |
+| Документирани доказателства | 6/6 |
+
+### 7. Ограничения на проверката
+
+Състоянията Thinking и Failure са проверени чрез контролирани симулации в браузъра, без постоянни промени в изходния код. Fallback механизмът е проверен в отделна инстанция на приложението в GitHub Codespaces, без изключване на Gemini API ключа в production средата.
+
+Проверките доказват поведението на приложението при разгледаните сценарии, но не гарантират постоянна достъпност на външния AI доставчик.
+
+**Общ резултат за изискване №26: PASS.**
