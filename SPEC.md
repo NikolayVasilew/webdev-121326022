@@ -25,84 +25,196 @@ Club events.
 - No video streaming of club events.
 
 ## Constraints
-- Backend: Node.js with Express and REST API.
-- Database: Use SQLite with better-sqlite3 for persistent data storage. Store users, events and registrations in a relational database.
-- Frontend: HTML, CSS and vanilla JavaScript.
-- Passwords are stored only as bcrypt hashes.
-- Authentication uses secure server-side sessions.
-- Authorization is enforced on the backend.
-- Secrets are stored in environment variables.
-- Event registrations must respect the event capacity.
-- The existing MCP server from Exercise 1 must be preserved.
+
+- Backend: Node.js 22, Express и REST API.
+- Основна база данни: PostgreSQL, достъпна чрез библиотеката pg.
+- Production база данни: Neon PostgreSQL.
+- SQLite и better-sqlite3 се запазват за съвместимост с предишните упражнения и регресионните тестове.
+- Frontend: HTML5, CSS3 и vanilla JavaScript.
+- Паролите се съхраняват като bcrypt хешове.
+- Автентикацията използва express-session и сървърни сесии.
+- Production cookies използват HttpOnly, Secure и SameSite=Lax.
+- Авторизацията се проверява на сървъра.
+- Тайните се конфигурират чрез променливи на средата.
+- SQL заявките използват параметризирани стойности.
+- Регистрациите не могат да надвишават капацитета на събитието.
+- Промените в схемата се реализират чрез номерирани миграции.
+- MCP сървърът от упражнение 1 се запазва и разширява.
+- Production средата използва Docker и Render.
+- GitHub Actions изпълнява автоматизираните проверки.
 
 ## The model feature
-- Model: Google Gemini Flash via the Gemini API, with a configurable model ID.
-- Input: User interests and a list of available upcoming events.
-- Output: A structured list of up to three recommended event IDs with short explanations.
-- When it fails: If the model times out, returns invalid data or exceeds its quota, the application displays the next three available upcoming events ordered by date.
+
+- Функционалност: AI препоръки за предстоящи студентски събития.
+- Доставчик: Google Gemini API.
+- Конкретният модел се конфигурира чрез GEMINI_MODEL.
+- API ключът се конфигурира чрез GEMINI_API_KEY.
+- Gemini е избран заради поддръжката на структурирани JSON отговори и възможността за интеграция чрез REST API.
+- Клиент: src/clients/geminiClient.js.
+- Бизнес логика: src/services/postgres/recommendationService.js.
+- HTTP маршрут: GET /api/recommendations.
+- Потребителски екран: /recommendations.
+
+### Входни данни
+
+Към модела се изпращат следните публични полета на допустимите събития:
+
+| Поле | Предназначение |
+|---|---|
+| id | Идентификатор на събитието |
+| title | Заглавие |
+| description | Описание |
+| date | Дата |
+| time | Начален час |
+| availablePlaces | Брой свободни места |
+
+Потребителският идентификатор, паролата, имейлът, сесията и историята на регистрациите не се изпращат като отделни полета към модела.
+
+Регистрациите на потребителя се използват локално за филтриране на събитията. Моделът получава само резултата от това филтриране. Описанията на събитията не трябва да съдържат лични данни.
+
+### Изход и валидиране
+
+- Моделът връща JSON обект с масив eventIds.
+- Допускат се между един и три уникални идентификатора при непразен списък с допустими събития.
+- Идентификаторите трябва да са цели числа от предоставения списък.
+- Несъществуващи и дублирани идентификатори се отхвърлят.
+- След отговора се проверява повторно наличността на събитията.
+- Изключват се минали, отменени, непубликувани и запълнени събития, както и събития с вече съществуваща регистрация на потребителя.
+
+### Обработка на откази
+
+- Timeout на HTTP заявката към Gemini: 5000 ms.
+- При липсващ API ключ, липсващ модел, мрежова грешка, HTTP грешка, изчерпана квота или невалиден отговор се използва fallback.
+- Fallback връща до три допустими събития, подредени по дата, час и идентификатор.
+- При липса на допустими събития се връща празен списък.
+- Интерфейсът обозначава източника на препоръките.
+- По време на зареждане се показва Loading recommendations... и бутонът за обновяване е деактивиран.
+- При грешка потребителят получава съобщение и може да опита отново.
+- Автоматизираните тестове използват fake model client и mock HTTP заявки.
+
+Доказателствата за успешно генериране, зареждане, грешка и fallback са документирани в docs/UI.md и docs/ui/requirement26/.
 
 ## Auth
-- Local: Users sign in with email and password. Passwords are hashed using bcrypt and authentication uses server-side sessions.
-- Provider: Google OAuth 2.0 with verified email, state validation and PKCE.
-- Linking: An authenticated local user explicitly links their verified Google identity. Both authentication methods resolve to the same internal user ID. Accounts are never merged solely on an unverified email.
 
+- Локален вход: имейл и парола.
+- Паролите се проверяват чрез bcryptjs.
+- Сесиите се управляват чрез express-session.
+- Роли: user и admin.
+- Организаторските операции изискват роля admin.
+- Правата върху конкретни събития и регистрации се проверяват в бизнес логиката.
+
+### Google OAuth
+
+- Google OAuth 2.0 Authorization Code Flow.
+- PKCE с метод S256.
+- Проверка на state, nonce, issuer, audience и валидността на ID token.
+- Изисква се email_verified=true.
+- OAuth заявката има валидност пет минути.
+- Заявката за обмен на authorization code има timeout от десет секунди.
+- Свързването на Google акаунт изисква активна локална сесия и CSRF проверка.
+- Google идентичността се свързва със съществуващ вътрешен потребител.
+- Последващият Google вход използва provider subject (sub).
+- Двата метода за вход използват един и същ вътрешен потребителски ID и механизъм за сесии.
+- Не се извършва автоматично обединяване на акаунти единствено по имейл.
+- Сесията се регенерира след успешна автентикация.
+
+### Текущо ограничение
+
+Свързването е изрично и изисква локална автентикация.
+Съвпадение между локалния и Google имейла не е потвърдено като задължително условие.
 
 ## MCP tools
-<!-- At least three tools your own MCP server exposes over this project's data.
-     Each tool calls the same service functions the HTTP API calls, so the same rules apply.
-     A description shorter than 20 characters is not a description. -->
+
+Основна реализация: mcp-server/server.postgres.js.
+
+MCP сървърът използва JSON-RPC 2.0 и STDIO комуникация.
 
 | Tool | Description |
 |---|---|
-| list_upcoming_events | Returns upcoming club events ordered by their starting date. |
-| get_event_details | Returns the title, description, location and capacity of a selected event. |
-| get_available_places | Returns the number of remaining available places for a selected event. |
-| list_clubs | Returns the registered student clubs and their descriptions. |
+| list_upcoming_events | Връща публикувани и неотменени студентски събития. |
+| get_event_details | Връща подробна информация за видимо студентско събитие. |
+| get_available_places | Връща броя на свободните места за избрано видимо събитие. |
+| list_clubs | Връща списък с активните студентски клубове. |
+
+Инструментите find_lecture и list_lectures от упражнение 1 са запазени.
+
+### MCP authentication
+
+- Автентикацията се реализира в src/services/postgres/mcpAuthService.js.
+- Използват се MCP_TOKEN, MCP_TOKEN_SHA256 и MCP_USER_ID.
+- Токенът се проверява чрез SHA-256 и timingSafeEqual.
+- Проверява се дали конфигурираният потребител съществува.
+- Проектните инструменти използват service layer.
+- Аргументите се валидират преди извикване на услугите.
+- MCP инструментите за проекта са само за четене.
+
+### Текущи ограничения
+
+- MCP използва отделен конфигуриран токен, а не стандартната HTTP сесия.
+- Настоящата автентикация допуска роли user и admin.
+- Част от проверката за видимост на събитията се намира в getVisibleEvent в MCP слоя.
+- MCP е предназначен за локална STDIO употреба в доверена среда.
+- Тези ограничения не се представят като изпълнение на изискването за обикновена потребителска сесия.
 
 ## UI
-- Frontend: HTML, CSS and JavaScript.
-- Backend: Node.js and Express.
-- Database: SQLite with better-sqlite3.
-- Authentication: bcryptjs and express-session.
-- Configuration: dotenv and environment variables.
-- Development environment: GitHub Codespaces.
 
-Technologies: HTML5, CSS3 and vanilla JavaScript using the Fetch API.
+- Frontend: HTML5, CSS3 и vanilla JavaScript.
+- Динамичните данни се зареждат чрез Fetch API.
+- Общите стилове са в public/css/style.css.
+- Backend: Node.js и Express.
+- Database: PostgreSQL чрез pg.
+- Authentication: bcryptjs и express-session.
+- Configuration: dotenv и променливи на средата.
+- Development: GitHub Codespaces.
 
-Screens:
+### Реализирани екрани
 
-- Login page: /login
-- Registration page: /register
-- Upcoming events page: /events
-- Event details page: /events/:id
-- My registrations page: /my-registrations
-- Organizer dashboard: /organizer/events
-- AI recommendations page: /recommendations
+| Екран | URL | Файл |
+|---|---|---|
+| Sign In | /login | public/login.html |
+| Upcoming Events | /events | public/events.html |
+| My Registrations | /my-registrations | public/my-registrations.html |
+| Manage Events | /organizer/events | public/organizer-events.html |
+| Clubs | /clubs | public/clubs.html |
+| AI Recommendations | /recommendations | public/recommendations.html |
 
-Each data-driven screen handles loading, empty, error and success states.
+Регистрацията за събития се извършва чрез съответните бутони в интерфейса.
 
-The interface is responsive and supports desktop and mobile browsers.
+Детайлите на събитията се визуализират в картите на събитията.
+
+### UI verification
+
+- Responsive design при ширини 380, 768 и 1280 пиксела.
+- Loading, empty, error и success състояния.
+- Навигация чрез клавиатура и видим focus.
+- Проверки за WCAG AA контраст на текста.
+- Общи CSS стилове и design tokens.
+- Състояния на AI функционалността: loading, success, error и fallback.
+
+Методите, резултатите и екранните снимки са документирани в docs/UI.md и docs/ui/.
+
+Част от състоянията са проверени чрез контролирани симулации, а не чрез реални production прекъсвания.
 
 ## Architecture
 <!-- Exercise 3. One request traced through every layer, naming the file for each one,
      plus one place where your own code does not match this layering. -->
 - HTTP entry point: src/server.postgres.js starts the Express application.
-- Routing layer: src/routes/events.postgres.js handles event listing, details, and registration HTTP requests.
+- Routing layer: src/routes/events.postgres.js handles event listing and registration HTTP requests.
 - Authentication layer: src/middleware/auth.js verifies the user's session and role.
 - Business logic layer:  src/services/postgres/eventService.js implements event discovery, registration, cancellation, and capacity rules.
 - Data access layer: src/data/postgres/eventRepository.js executes parameterized PostgreSQL (Neon) queries.
 - Database schema: src/data/postgres/migrations/ defines users, events, registrations, OAuth accounts, and clubs.
-- Views: public/*.html contains the HTML templates for the event list and event details.
+- Views: public/*.html contains the six implemented HTML screens.
 - Frontend assets: public/css/ contains styles, while JavaScript embedded in HTML files implements client-side behavior.
 One request traced through the layers: GET /api/events → src/server.postgres.js → src/routes/events.postgres.js → src/middleware/auth.js → src/services/postgres/eventService.js → src/data/postgres/eventRepository.js → PostgreSQL (Neon) → JSON response → client-side rendering in public/events.html.
-Potential layering violation to check: route handlers must not execute SQL queries directly; they must call the service layer.
+Architecture rule: route handlers delegate business logic to services and database access to repositories.
 Known layering violation: the Google OAuth status route in src/routes/googleOAuth.postgres.js accesses the OAuth repository directly instead of using a dedicated service method. A future improvement is to move this operation into the service layer.
 
 ### Screen rendering strategy
 
 | Screen | Rendering | Reason | Loading state |
 | --- | --- | --- | --- |
-| Sign In | Static HTML + JavaScript | Asynchronous authentication | No separate loading indicator confirmed |
+| Sign In | Static HTML + JavaScript | Asynchronous authentication | Signing in... / Please wait while we sign you in. |
 | Upcoming Events | CSR | Dynamic event data | Loading events... |
 | My Registrations | CSR | Interactive registration management | Loading registrations... |
 | Manage Events | CSR | Dynamic organizer operations | Loading events... |
@@ -217,9 +329,45 @@ Missed:
 
 Changed:
 
-- Updated AC-18 to reference SQLite instead of PostgreSQL because the current implementation uses SQLite with the better-sqlite3 library.
+- Updated AC-18 to reference SQLite instead of PostgreSQL because Slice 1 used SQLite with the better-sqlite3 library.
 - The specification now reflects the actual database technology used in Slice 1 without changing its functional requirements.
 
 Conclusion
 
 - All five acceptance criteria for Slice 1 were successfully verified through manual testing. The sign-in functionality, session-based authentication, protected events page, database integration, API access control and sign-out functionality work as specified.
+
+
+## Production and verification
+
+- Live URL: https://webdev-121326022.onrender.com
+- Deployment: Docker on Render.
+- Database: Neon PostgreSQL.
+- Application entry point: src/server.postgres.js.
+- Health endpoint: GET /health.
+- Database configuration: DATABASE_URL.
+- PostgreSQL migrations: src/data/postgres/migrations/.
+- CI configuration: .github/workflows/ci.yml.
+- Production readiness report: READINESS.md.
+- UI verification: docs/UI.md.
+
+### Test commands
+
+| Command | Purpose |
+|---|---|
+| npm test | SQLite and PostgreSQL regression tests |
+| npm run test:sqlite | Legacy SQLite tests |
+| npm run test:pg | PostgreSQL tests |
+| npm run coverage | Both coverage gates |
+| npm run coverage:services | 100% service lines, branches and functions |
+| npm run coverage:app | 80% application line coverage threshold |
+| npm run --silent mcp | PostgreSQL MCP server |
+
+PostgreSQL tests require an isolated local test database configured through TEST_DATABASE_URL. Production Neon must not be used for destructive tests.
+
+### Historical acceptance criteria
+
+AC-18 and the original Slice 1 results refer to the SQLite implementation from Exercise 2. These historical records are preserved.
+
+PostgreSQL became the primary database during Exercise 4. SQLite remains available for regression testing.
+
+The Traceability table is subject to a separate verification of test titles and acceptance criterion IDs under requirement 28.
